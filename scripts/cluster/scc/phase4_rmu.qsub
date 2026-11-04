@@ -1,0 +1,24 @@
+#!/bin/bash -l
+# One independent task per candidate layer. Submit after Gate A review and corpus access.
+#$ -P cs599b1
+#$ -N xlu_rmu
+#$ -cwd
+#$ -t 1-3
+#$ -tc 2
+#$ -l h_rt=12:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+layers=(8 10 12)
+layer=${layers[$((SGE_TASK_ID - 1))]}
+uv run --no-sync python scripts/rmu_sweep.py --device cuda --model "$MODEL" --forget bio --layers "$layer" \
+    --coeffs 1 2 4 --alphas 10 100 1000 --coeff_mode relative --eval_suite rmu_pilot languages \
+    --out "runs/rmu_sweep/gemma12b_L$layer"
+mkdir -p results/rmu_sweep_12b
+cp "runs/rmu_sweep/gemma12b_L$layer/sweep_results.csv" "results/rmu_sweep_12b/L${layer}_sweep_results.csv"

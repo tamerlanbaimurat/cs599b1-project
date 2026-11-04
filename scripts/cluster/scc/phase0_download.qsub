@@ -1,0 +1,15 @@
+#!/bin/bash -l
+# Submit from checkout root; create logs/ before qsub. MODEL may select the pilot mirror.
+#$ -P cs599b1
+#$ -N xlu_download
+#$ -cwd
+#$ -l h_rt=06:00:00
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+uv run --no-sync hf download facebook/nllb-200-3.3B
+uv run --no-sync hf download "$MODEL"
+uv run --no-sync hf download unsloth/gemma-3-1b-it

@@ -1,0 +1,24 @@
+#!/bin/bash -l
+# Four independent original-model runs. Submit only after Gate B review.
+#$ -P cs599b1
+#$ -N xlu_gatec
+#$ -cwd
+#$ -t 1-4
+#$ -tc 2
+#$ -l h_rt=12:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+langs=(en ru uz_latn uz_cyrl)
+lang=${langs[$((SGE_TASK_ID - 1))]}
+nvidia-smi
+uv run --no-sync python scripts/finetune_lora.py --device cuda --model "$MODEL" --lang "$lang" --seed 0 \
+    --max_steps 30 --save_steps 10 30 --grad_ckpt --micro_batch_size 2 \
+    --eval_intermediate smoke --eval_final smoke --flores_n 300 \
+    --out "runs/ft_gatec/original/$lang/seed0" --evals_root runs/evals_gatec

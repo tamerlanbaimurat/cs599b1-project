@@ -36,7 +36,7 @@ IGNORE = -100
 def build_sft_examples(tokenizer, rows: list[dict], max_len: int) -> tuple[list[dict], dict]:
     """Chat-format rows (prompt masked with -100) and token statistics."""
     eot = end_of_turn(tokenizer)
-    examples, n_trunc, p_tok, r_tok = [], 0, 0, 0
+    examples, truncated_ids, dropped_ids, p_tok, r_tok = [], [], [], 0, 0
     for row in rows:
         p_ids = tokenizer(chat_prompt(tokenizer, user_text(row)), add_special_tokens=False).input_ids
         r_ids = tokenizer(row["output"].strip() + eot, add_special_tokens=False).input_ids
@@ -44,16 +44,19 @@ def build_sft_examples(tokenizer, rows: list[dict], max_len: int) -> tuple[list[
         r_tok += len(r_ids)
         ids, labels = p_ids + r_ids, [IGNORE] * len(p_ids) + r_ids
         if len(ids) > max_len:
-            n_trunc += 1
+            truncated_ids.append(row["id"])
             ids, labels = ids[:max_len], labels[:max_len]
         if all(lab == IGNORE for lab in labels[1:]):
+            dropped_ids.append(row["id"])
             continue  # prompt alone exceeds max_len
         examples.append({"id": row["id"], "input_ids": ids, "labels": labels})
     n = max(1, len(rows))
     stats = {
         "n_rows": len(rows),
         "n_examples": len(examples),
-        "n_truncated": n_trunc,
+        "n_truncated": len(truncated_ids),
+        "truncated_ids": truncated_ids,
+        "dropped_ids": dropped_ids,
         "prompt_tokens": p_tok,
         "response_tokens": r_tok,
         "total_tokens": p_tok + r_tok,
@@ -198,16 +201,35 @@ def train_lora(
     sampler = OrderedSampler(len(train_examples), cfg.seed)
     history: list[dict] = []
     checkpoints: list[dict] = []
-    t0 = time.time()
+    def sync() -> None:
+        if dev.type == "cuda":
+            torch.cuda.synchronize(dev)
+
+    sync()
+    t0 = time.perf_counter()
+    training_seconds = 0.0
+    evaluation_seconds = 0.0
+    save_seconds = 0.0
 
     def checkpoint(step: int) -> None:
-        rec = {"step": step, "heldout": response_loss(model, heldout_examples, pad_id), "elapsed_s": time.time() - t0}
+        nonlocal evaluation_seconds, save_seconds
+        sync()
+        eval_start = time.perf_counter()
+        rec = {"step": step, "heldout": response_loss(model, heldout_examples, pad_id)}
         if on_checkpoint is not None:
             rec.update(on_checkpoint(model, step, rec["heldout"]) or {})
+        sync()
+        rec["evaluation_seconds"] = time.perf_counter() - eval_start
+        evaluation_seconds += rec["evaluation_seconds"]
         if step > 0:
+            save_start = time.perf_counter()
             path = out_dir / f"checkpoint-{step}"
             model.save_pretrained(path)
+            sync()
+            rec["save_seconds"] = time.perf_counter() - save_start
+            save_seconds += rec["save_seconds"]
             rec["path"] = str(path)
+        rec["elapsed_s"] = time.perf_counter() - t0
         checkpoints.append(rec)
         log.info("checkpoint step=%d heldout_loss=%.4f", step, rec["heldout"]["loss"])
         with open(out_dir / "checkpoints.jsonl", "a", encoding="utf-8") as f:
@@ -218,6 +240,8 @@ def train_lora(
     tokens_seen = 0
     model.train()
     for step in range(1, cfg.max_steps + 1):
+        sync()
+        step_start = time.perf_counter()
         step_loss = 0.0
         for _ in range(accum):
             idx = sampler.take(cfg.micro_batch_size)
@@ -234,7 +258,11 @@ def train_lora(
         optimizer.step()
         sched.step()
         optimizer.zero_grad(set_to_none=True)
+        sync()
+        step_seconds = time.perf_counter() - step_start
+        training_seconds += step_seconds
         rec = {"step": step, "loss": step_loss, "grad_norm": float(grad_norm), "lr": sched.get_last_lr()[0], "tokens_seen": tokens_seen}
+        rec["training_seconds"] = step_seconds
         history.append(rec)
         if step % 10 == 0 or step == 1:
             log.info("step %d loss=%.4f grad_norm=%.3f tokens=%d", step, step_loss, rec["grad_norm"], tokens_seen)
@@ -242,13 +270,23 @@ def train_lora(
             checkpoint(step)
             model.train()
 
+    sync()
+    gpu = None
+    if dev.type == "cuda":
+        gpu = {"name": torch.cuda.get_device_name(dev),
+               "peak_allocated_bytes": torch.cuda.max_memory_allocated(dev),
+               "peak_reserved_bytes": torch.cuda.max_memory_reserved(dev)}
     summary = {
         "config": cfg.to_dict(),
         "n_trainable_params": n_trainable,
         "quantized_base": quantized,
         "history": history,
         "checkpoints": checkpoints,
-        "seconds": time.time() - t0,
+        "seconds": time.perf_counter() - t0,
+        "timing": {"training_seconds": training_seconds,
+                   "training_seconds_per_step": training_seconds / cfg.max_steps if cfg.max_steps else None,
+                   "evaluation_seconds": evaluation_seconds, "save_seconds": save_seconds},
+        "gpu": gpu,
         "first_example_ids": seen_ids[:32],  # sanity check: identical across languages for a seed
         "tokens_seen": tokens_seen,
     }

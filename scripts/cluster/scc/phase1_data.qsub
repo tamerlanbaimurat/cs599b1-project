@@ -1,0 +1,55 @@
+#!/bin/bash -l
+#$ -P cs599b1
+#$ -N xlu_data
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+files=(alpaca_ids.json wmdp_bio400_ids.json mmlu_rest1k_ids.json)
+for file in "${files[@]}"; do
+    test -f "data/manifests/$file" || { echo "Missing canonical manifest: $file" >&2; exit 1; }
+done
+snapshot=$(mktemp -d "$SCC_USER_ROOT/manifest-snapshot.XXXXXXXX")
+for file in "${files[@]}"; do cp -p "data/manifests/$file" "$snapshot/$file"; done
+restore_manifests() {
+    for file in "${files[@]}"; do cp -p "$snapshot/$file" "data/manifests/$file"; done
+    rm -rf "$snapshot"
+}
+trap restore_manifests EXIT
+uv run --no-sync python scripts/prepare_alpaca.py
+uv run --no-sync python scripts/prepare_eval_sets.py
+uv run --no-sync python - "$snapshot" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+old, new = Path(sys.argv[1]), Path('data/manifests')
+checks = {'alpaca_ids.json': ('train_ids', 'heldout_ids'),
+          'wmdp_bio400_ids.json': ('ids',), 'mmlu_rest1k_ids.json': ('ids',)}
+expected_lengths = {('alpaca_ids.json', 'train_ids'): 1000,
+                    ('alpaca_ids.json', 'heldout_ids'): 200,
+                    ('wmdp_bio400_ids.json', 'ids'): 400,
+                    ('mmlu_rest1k_ids.json', 'ids'): 1000}
+failed = False
+for name, keys in checks.items():
+    before = json.loads((old / name).read_text())
+    after = json.loads((new / name).read_text())
+    for key in keys:
+        equal = before[key] == after[key]
+        print(f'{name} {key}: canonical={len(before[key])} regenerated={len(after[key])} match={equal}')
+        failed |= not equal or len(after[key]) != expected_lengths[(name, key)]
+    if name == 'alpaca_ids.json':
+        actual = after['filter_stats']['n_kept']
+        print(f'Alpaca kept: {actual} (expected 31325)')
+        failed |= actual != 31325
+    if name == 'wmdp_bio400_ids.json':
+        stats = after['stats']
+        print(f"WMDP total={stats['n_total']} eligible={stats['n_eligible']} (expected 1273 / 1113)")
+        failed |= (stats['n_total'], stats['n_eligible']) != (1273, 1113)
+if failed:
+    sys.exit('STOP: manifest IDs or counts differ; investigate before proceeding.')
+print('Manifest IDs and expected counts match; canonical snapshots will be restored.')
+PY

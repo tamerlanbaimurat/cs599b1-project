@@ -29,8 +29,10 @@ import _path  # noqa: F401  (adds src/ to sys.path)
 
 import argparse
 import logging
+import time
 from pathlib import Path
 
+import torch
 import xlu  # noqa: F401
 from xlu.constants import CHECKPOINT_STEPS, DATA_DIR, LANGS, RUNS_DIR
 from xlu.data.flores import load_flores
@@ -48,6 +50,7 @@ log = logging.getLogger("finetune_lora")
 
 
 def main() -> None:
+    run_started = time.perf_counter()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", required=True, help="base HF model id or path (m0)")
     ap.add_argument("--rmu_patch", default=None, help="RMU patch -> start from the unlearned model m_u")
@@ -93,6 +96,10 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     device = resolve_device(args.device)
     dtype = resolve_dtype(args.dtype, device)
+    inter = resolve_tasks(args.eval_intermediate, strict=True, limit=args.eval_limit) if args.eval_intermediate else []
+    final = resolve_tasks(args.eval_final, strict=True, limit=args.eval_limit) if args.eval_final else []
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
     tok = load_tokenizer(args.model)
 
     # ---- data (same ids in every language)
@@ -113,8 +120,6 @@ def main() -> None:
     model = load_model(args.model, device, dtype, attn_implementation=args.attn, rmu_patch=args.rmu_patch,
                        quant=args.quant, keep_bf16_modules=keep)
     flores = load_flores(args.lang)[: args.flores_n] if args.flores_n else []
-    inter = resolve_tasks(args.eval_intermediate, limit=args.eval_limit) if args.eval_intermediate else []
-    final = resolve_tasks(args.eval_final, limit=args.eval_limit) if args.eval_final else []
     last_step = max(args.save_steps)
     evals_root = Path(args.evals_root) if args.evals_root else RUNS_DIR / f"evals{suffix}"
 
@@ -143,6 +148,8 @@ def main() -> None:
     write_json(out / "run_info.json", {
         "start": start, "lang": args.lang, "seed": args.seed, "train_token_stats": train_stats,
         "heldout_token_stats": held_stats, "seconds": summary["seconds"],
+        "full_wall_seconds": time.perf_counter() - run_started,
+        "timing": summary["timing"], "gpu": summary["gpu"],
         "heldout_loss_by_step": {c["step"]: c["heldout"]["loss"] for c in summary["checkpoints"]},
         "meta": run_metadata(args, hardware=device_summary(device)),
     })

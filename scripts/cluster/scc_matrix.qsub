@@ -1,28 +1,21 @@
 #!/bin/bash -l
-# BU SCC (SGE) job array for the 24 LoRA runs: qsub scripts/cluster/scc_matrix.qsub
-# Edit -P (project), the GPU request and the paths below.
-#   bf16 LoRA (default):  12B + --grad_ckpt needs one >=40 GB bf16 GPU (A40, A6000, L40S, A100, H100/H200)
-#   QLoRA:                qsub -v QUANT=4bit -l gpu_memory=24G scripts/cluster/scc_matrix.qsub
-#                         (12B in 4-bit fits 24 GB cards: L4, A10, RTX 6000 Ada...). Needs `uv sync --extra quant`.
-# Gemma 3 needs bf16 compute: request compute capability >= 8.0 (V100 / T4 have no bf16).
-#$ -P cs599            # <- your SCC project
+# Submit from checkout root after creating logs/. Gate Q is required before QUANT=4bit.
+#$ -P cs599b1
 #$ -N xlu_matrix
+#$ -cwd
 #$ -t 1-24
+#$ -tc 2
 #$ -l h_rt=08:00:00
 #$ -l gpus=1
-#$ -l gpu_c=8.0        # compute capability >= 8.0 (bf16)
+#$ -l gpu_c=8.0
 #$ -l gpu_memory=48G
 #$ -pe omp 4
 #$ -j y
-#$ -o logs/$JOB_NAME.$TASK_ID.log
-
+#$ -o logs/
 set -euo pipefail
-cd "${SGE_O_WORKDIR:-$PWD}"
-mkdir -p logs
-export HF_HOME="${HF_HOME:-/projectnb/cs599/$USER/hf}"   # keep model caches off $HOME quota
-
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
 MODEL=${MODEL:-google/gemma-3-12b-it}
 PATCH=${PATCH:-runs/rmu/gemma12b_bio/rmu_patch.safetensors}
-QUANT=${QUANT:-none}                                     # none | 4bit | 8bit
-uv run --extra quant python scripts/run_matrix.py --model "$MODEL" --rmu_patch "$PATCH" --quant "$QUANT" \
-    --task_id $((SGE_TASK_ID - 1)) --skip_done -- --grad_ckpt --micro_batch_size 2
+QUANT=${QUANT:-none}
+uv run --no-sync python scripts/run_matrix.py --model "$MODEL" --rmu_patch "$PATCH" --quant "$QUANT" \
+    --task_id "$((SGE_TASK_ID - 1))" --skip_done -- --device cuda --grad_ckpt --micro_batch_size 2

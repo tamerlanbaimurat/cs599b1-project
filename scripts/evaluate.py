@@ -82,11 +82,11 @@ def main() -> None:
 
     device = resolve_device(args.device)
     dtype = resolve_dtype(args.dtype, device)
+    tasks = resolve_tasks(args.suite, strict=True, limit=args.eval_limit)
     tok = load_tokenizer(args.model)
     keep = patch_module_names(args.keep_bf16_from) if args.keep_bf16_from else None
     model = load_model(args.model, device, dtype, attn_implementation=args.attn, rmu_patch=args.rmu_patch,
                        quant=args.quant, keep_bf16_modules=keep)
-    tasks = resolve_tasks(args.suite, limit=args.eval_limit)
     flores = {lang: load_flores(lang)[: args.flores_n] for lang in args.ppl_langs}
     hw = device_summary(device)
 

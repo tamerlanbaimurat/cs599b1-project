@@ -28,6 +28,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | **todo (humans)** |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phase 0 setup done 2026-11-04; **waiting for human HF login**; private workdir, env + phase jobs ready; CPU tests pass; no model jobs submitted; report `docs/scc_bringup_report_2026-11-04.md` |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -70,6 +71,17 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 
 ## 6. Results log
 <!-- newest first; include command, model, hardware, numbers, caveats -->
+- 2026-11-04 — **SCC Phase 0 setup, awaiting HF login** (`ssh -O check scc`, `uv sync
+  --extra eval --extra quant`, CPU pytest). Project `cs599b1`; workdir
+  `/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project`, private parent mode 2700
+  (no group/other access). Python 3.12.15; torch 2.15.0 / transformers 5.22.1 /
+  lm-eval 0.4.13 / bitsandbytes 0.50.2 installed. Local/SCC CPU tests: **67/67**. Passed after correcting the
+  brief's rsync filter, which omitted `src/xlu/data/` on macOS openrsync.
+  Shared GPU queues: 2 GPUs/user, 16 CPU slots/user, h_rt 48 h; a 48 GB / capability >=8.0
+  request passes `qsub -w v`. Public buy-in queues advertise 1-minute h_rt and rejected the
+  30-minute validation request; don't count their free GPUs as available for this pilot.
+  **No compute job IDs, GPU model loads, translations, gates or scientific results yet.**
+  HF token absent at the required private-home path; human login requested, credentials never read.
 - 2026-11-03 20:11 — **Local pilot stopped on request** (no processes left running).
   * Finished: data + eval sets; WMDP-Bio 400-question translation with NLLB-200-distilled-1.3B
     (`data/eval/wmdp_bio400/{ru,uz_latn,uz_cyrl}.jsonl`, review sheets, `qa_flags.json`;
@@ -115,6 +127,18 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- SCC storage: `/projectnb/cs599b1` is not user-writable. Use
+  `/projectnb/cs599b1/projects/$USER/xlu_private` (700 access) and keep the checkout/caches there.
+  `scc_env.sh` places the entire HF cache under checkout `data/hf/`, so both raw and prepared
+  bio corpus files stay under private `data/`; the token remains in private home.
+- macOS openrsync: the brief's unanchored `--exclude 'data/*'` also omitted `src/xlu/data/*`.
+  Use `bash scripts/cluster/scc_sync.sh` (root-anchored filters, BatchMode SSH); dry-run first.
+- SCC jobs need `-cwd`, existing `logs/`, the `cs599b1` project, and `uv run --no-sync`.
+  Current arrays cap concurrency at 2 (shared queue limit). Pre-download models once before arrays.
+- `analyze.py` does **not** filter to human-reviewed IDs, and `save_record` merges existing
+  task entries. Generate all final baseline/checkpoint records after `apply_review.py` in clean
+  roots. LoRA token statistics now list truncated/dropped IDs; check cross-language coverage
+  before the main matrix. Gate C smoke evaluations do not measure full-final-suite throughput.
 - **Gemma-3 4B/12B are multimodal** (`Gemma3ForConditionalGeneration`). Decoder layers path
   differs by transformers version → always `xlu.modeling.get_decoder_layers`. LoRA targets are a
   regex restricted to the text decoder (vision tower excluded). transformers < 5 required
@@ -156,6 +180,14 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and say so in the paper.
 
 ## 9. Changelog
+- 2026-11-04 — SCC bring-up: `scc_env.sh`, eight phase job scripts, safe source sync helper;
+  corrected matrix project/cwd/logs/no-sync/concurrency. Added payload HEAD access checks and
+  JSON environment report, strict pilot task resolution, Uzbek Cyrillic Alpaca QA,
+  train/eval/save timing and CUDA peak memory, truncation/drop IDs. 67/67 CPU tests locally/on SCC and shell syntax
+  checked; CUDA validation and gates pending human HF login. No push.
+- 2026-11-03 — `docs/scc_executor_prompt.md`: SCC bring-up brief (Phases 0–5, stop at gates);
+  lists fixes needed in `scc_matrix.qsub` (no `-cwd`, `uv run` re-sync in arrays, project name,
+  no `-tc`, model pre-download).
 - 2026-11-03 — QLoRA / quantised-base support: `src/xlu/quant.py`; `--quant` in finetune_lora,
   evaluate, rmu_unlearn, rmu_sweep, run_matrix, analyze; `--keep_bf16_from` for matched controls;
   `uv sync --extra quant` (bitsandbytes 0.50.2, Linux/Windows only); `QUANT=4bit` in cluster

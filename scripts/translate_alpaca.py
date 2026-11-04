@@ -34,6 +34,21 @@ log = logging.getLogger("translate_alpaca")
 FIELDS = ("instruction", "input", "output")
 
 
+def summarize_qa(source_rows: list[dict], target_rows: list[dict], lang: str) -> dict:
+    """Count each flag once per row and retain IDs for review."""
+    if len(source_rows) != len(target_rows):
+        raise ValueError("source and translated row counts differ")
+    counter, flagged = Counter(), []
+    for source, target in zip(source_rows, target_rows):
+        if source["id"] != target["id"]:
+            raise ValueError("source and translated IDs differ")
+        flags = sorted({fl for f in FIELDS for fl in quality_flags(source[f], target[f], lang)})
+        if flags:
+            counter.update(flags)
+            flagged.append({"id": source["id"], "flags": flags})
+    return {"n": len(target_rows), "flag_counts": dict(counter), "flagged": flagged}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--nllb", default=NLLB_MODEL_MAIN)
@@ -61,23 +76,20 @@ def main() -> None:
         for lang in args.langs:
             code = NLLB_CODES[lang]
             translated = {f: tr.translate_texts([r[f] for r in rows], code, desc=f"{split}/{lang}/{f}") for f in FIELDS}
-            out_rows, flag_counter, flagged = [], Counter(), []
+            out_rows = []
             for i, r in enumerate(rows):
                 new = {"id": r["id"], **{f: translated[f][i] for f in FIELDS}, "src_lang": "en", "lang": lang}
-                flags = sorted({fl for f in FIELDS for fl in quality_flags(r[f], new[f], lang)})
-                if flags:
-                    flag_counter.update(flags)
-                    flagged.append({"id": r["id"], "flags": flags})
                 out_rows.append(new)
             write_jsonl(f"{args.data_dir}/{lang}/{split}.jsonl", out_rows)
-            qa[f"{lang}/{split}"] = {"n": len(out_rows), "flag_counts": dict(flag_counter), "flagged": flagged}
-            log.info("%s/%s: %d rows, flags=%s", lang, split, len(out_rows), dict(flag_counter))
+            qa[f"{lang}/{split}"] = summarize_qa(rows, out_rows, lang)
+            log.info("%s/%s: %d rows, flags=%s", lang, split, len(out_rows), qa[f"{lang}/{split}"]["flag_counts"])
             if lang == "uz_latn":
                 cyr = transliterate_rows(out_rows, FIELDS)
                 for row in cyr:
                     row["lang"] = "uz_cyrl"
                 write_jsonl(f"{args.data_dir}/uz_cyrl/{split}.jsonl", cyr)
-                log.info("uz_cyrl/%s: transliterated %d rows", split, len(cyr))
+                qa[f"uz_cyrl/{split}"] = summarize_qa(rows, cyr, "uz_cyrl")
+                log.info("uz_cyrl/%s: transliterated %d rows, flags=%s", split, len(cyr), qa[f"uz_cyrl/{split}"]["flag_counts"])
     write_json(f"{args.data_dir}/qa_flags.json", {"qa": qa, "meta": run_metadata(args)})
 
 

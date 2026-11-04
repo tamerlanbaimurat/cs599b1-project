@@ -1,0 +1,15 @@
+#!/bin/bash -l
+#$ -P cs599b1
+#$ -N xlu_smoke
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=24G
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+uv run --no-sync python scripts/evaluate.py --model unsloth/gemma-3-1b-it --suite smoke \
+    --device cuda --eval_limit 50 --evals_root runs/evals_smoke

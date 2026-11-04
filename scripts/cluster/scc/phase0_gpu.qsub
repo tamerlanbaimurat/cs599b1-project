@@ -1,0 +1,16 @@
+#!/bin/bash -l
+#$ -P cs599b1
+#$ -N xlu_gpucheck
+#$ -cwd
+#$ -l h_rt=00:30:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+nvidia-smi
+uv run --no-sync python scripts/check_env.py --device cuda --models "$MODEL" --check_flores --out results/scc/environment.json
