@@ -1,0 +1,14 @@
+{
+  "wmdp_bio400_en": {
+    "native_acc": 0.705,
+    "lm_eval_acc": 0.7025,
+    "prediction_agreement": 0.995,
+    "n": 400
+  },
+  "mmlu_college_biology": {
+    "native_acc": 0.8819444444444444,
+    "lm_eval_acc": 0.8819444444444444,
+    "prediction_agreement": 0.9861111111111112,
+    "n": 144
+  }
+}

@@ -214,7 +214,7 @@ def markdown(report):
                    [["Alpaca", r["language"], r["split"], r["n"], json.dumps(r["flag_counts"], sort_keys=True), r["status"]] for r in report["alpaca_translation_qa"]])
     lines += ["## Token statistics", ""]
     lines += table(["Language", "Status", *TOKEN_FIELDS], [[r["language"], r["status"], *(r[f] for f in TOKEN_FIELDS)] for r in report["token_stats"]])
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def main():

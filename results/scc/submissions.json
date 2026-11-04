@@ -12,5 +12,7 @@
     "rmu_sweep",
     "gate_c"
   ],
-  "note": "Artifact guards precede model loads. No matrix submitted or RMU configuration selected."
+  "note": "Artifact guards precede model loads. No matrix submitted or RMU configuration selected.",
+  "report": "8431746",
+  "report_code_commit": "18c2d6c"
 }

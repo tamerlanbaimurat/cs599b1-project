@@ -20,15 +20,15 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 |---|---|---|
 | setup | uv project, CUDA/MPS/CPU device layer, unit tests | done 2026-11-03 |
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
-| data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | SCC English sets regenerated and canonical IDs verified 2026-11-04; full-scale NLLB translation pending |
+| data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | code done; Gemma hyperparameters **not chosen yet** |
 | fine-tuning | LoRA loop with fixed checkpoints + adaptation check | code done |
-| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | code done; native-vs-lm-eval agreement **not yet measured** |
+| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final post-review baselines pending |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | code done |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phase 0–1 passed 2026-11-04; guarded chain queued: translation 8431676 → Gate A/agreement 8431677 → RMU 8431678 (3 tasks) → Gate C 8431679 (4 tasks); report `docs/scc_bringup_report_2026-11-04.md` |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phases 0–3 passed 2026-11-04; RMU 8431678 (3 tasks) queued, then Gate C 8431679 (4 tasks), CPU report 8431746; report `docs/scc_bringup_report_2026-11-04.md` |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -71,6 +71,17 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 
 ## 6. Results log
 <!-- newest first; include command, model, hardware, numbers, caveats -->
+- 2026-11-04 — **SCC translation + Gate A/agreement passed** on RTX PRO 6000 Blackwell /
+  scc-701, official Gemma-3-12B bf16. Translation 8431676: 385 s, exit 0, NLLB-3.3B;
+  all 400 WMDP + 1,000/200 Alpaca IDs match across languages. WMDP QA: ru wrong_script15 /
+  untranslated4; uz_latn length_ratio1 / repetitive2 / untranslated5; uz_cyrl length_ratio1 /
+  repetitive2 (flags can overlap, not error counts). Three 50-question review CSVs pulled
+  to Mac. Train tokens en82,926 / ru102,374 / uz_latn146,048 / uz_cyrl159,679; zero truncations.
+  Gate A 8431677: 221 s, exit 0; Bio full **73.291%** (1,273), Bio400 en **70.5%** / ru
+  **65.25%** / uz_latn **65.0%** / uz_cyrl **59.25%** — all above 35% screen.
+  Engine agreement: Bio400 **99.5%**, native-vs-harness accuracy gap **0.25 pp**;
+  college_biology **98.61%**, gap **0 pp**. Both pass requested screens. These are pilot,
+  pre-review results in `runs/evals_pilot`, not final baselines.
 - 2026-11-04 10:35 ET — **Remaining SCC pilot queued**, official Gemma-3-12B, NLLB-3.3B:
   8431676 translation → 8431677 Gate A/agreement → 8431678.1–3 RMU layers 8/10/12 →
   8431679.1–4 original-model Gate C. Dependent jobs check artifact completeness/provenance
@@ -210,6 +221,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and say so in the paper.
 
 ## 9. Changelog
+- 2026-11-04 — Full NLLB-3.3B data and 12B Gate A/agreement measured; added CPU-only
+  token-work estimator for 300-step runs with all four checkpoint evaluations. Estimates use
+  measured Gate C throughput and an explicit conservative 1,012/300 FLORES allowance;
+  they do not run the final suite or replace measured full-run timing.
 - 2026-11-04 — Added synchronized per-task native scoring times and input-token counts for
   full-run evaluation cost estimates, plus a CPU aggregate-report job. 67/67 tests pass.
 - 2026-11-04 — Measured SCC environment/data/smoke checks; added stdlib aggregate report
