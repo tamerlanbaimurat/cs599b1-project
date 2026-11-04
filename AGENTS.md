@@ -20,15 +20,15 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 |---|---|---|
 | setup | uv project, CUDA/MPS/CPU device layer, unit tests | done 2026-11-03 |
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
-| data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | code done; **not yet run at full scale** |
+| data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | SCC English sets regenerated and canonical IDs verified 2026-11-04; full-scale NLLB translation pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | code done; Gemma hyperparameters **not chosen yet** |
 | fine-tuning | LoRA loop with fixed checkpoints + adaptation check | code done |
 | evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | code done; native-vs-lm-eval agreement **not yet measured** |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | code done |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
-| team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phase 0 setup done 2026-11-04; **waiting for human HF login**; private workdir, env + phase jobs ready; CPU tests pass; no model jobs submitted; report `docs/scc_bringup_report_2026-11-04.md` |
+| team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phase 0 and Phase 1 passed 2026-11-04 (smoke 8431313 exit 0); bio corpus accessible; guarded Phase 2–5 scripts ready; report `docs/scc_bringup_report_2026-11-04.md` |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -71,6 +71,28 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 
 ## 6. Results log
 <!-- newest first; include command, model, hardware, numbers, caveats -->
+- 2026-11-04 — **SCC Phase 0–1 complete.** Download job 8431164: scc-pi4, 586 s,
+  exit 0; NLLB-3.3B + official Gemma-3-12B + 1B smoke mirror cached (42 GB, project storage).
+  Smoke 8431313: L40S / scc-510, 71 s, exit 0; 1B bf16 scores 19/50 on WMDP-Bio400-en
+  and 19/50 on MMLU-rest (smoke only; not 12B Gate A). Scoring itself took 3.2 s.
+  Earlier smoke 8431223 cancelled after a partial qalter resource edit; no log/eval produced.
+  Added artifact guards and completion markers for dependent pilot jobs; these validate
+  completeness/provenance, not scientific thresholds or scheduler exit codes. CPU tests 67/67.
+- 2026-11-04 — **SCC GPU/data checks passed; bio access approved.** GPU check 8431166:
+  rp6k / scc-701, RTX PRO 6000 Blackwell Server Edition (95 GiB), driver 610.57.04,
+  torch 2.15.0+cu132, bf16 supported (capability 12.0), wall 80 s, exit 0.
+  Public FLORES source: 1,012 devtest sentences in every language (HF FLORES+ remains gated,
+  but is not the evaluation source). CPU data job 8431190: scc-tf1, wall 64 s, exit 0;
+  all 4 canonical ID lists match (1,000/200 Alpaca, 400 WMDP, 1,000 MMLU); Alpaca kept
+  31,325; WMDP 1,273 total / 1,113 eligible; Global-MMLU-ru answers 1,000/1,000 aligned.
+  Canonical manifests restored. 1B smoke job 8431223 submitted. Human requested bio access;
+  rechecked protected payload HEAD succeeds (no corpus downloaded or text read).
+- 2026-11-04 10:05 ET — **SCC Phase 0 jobs submitted**: CPU pre-download 8431164
+  (official `google/gemma-3-12b-it`, `facebook/nllb-200-3.3B`, 1B smoke mirror), GPU check
+  8431166 (1 GPU, capability >=8.0, memory >=48 GB, 30 min). Human confirmed HF login;
+  authenticated payload HEAD probes pass for official Gemma and NLLB, but bio forget corpus
+  returns `GatedRepoError` (human access request needed). Jobs initially queued; hardware,
+  timings and gate numbers pending. Other pilot phases can proceed without the bio corpus.
 - 2026-11-04 — **SCC Phase 0 setup, awaiting HF login** (`ssh -O check scc`, `uv sync
   --extra eval --extra quant`, CPU pytest). Project `cs599b1`; workdir
   `/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project`, private parent mode 2700
@@ -127,6 +149,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- SGE `qalter -l` replaces the hard resource list. Always supply the entire GPU request when
+  changing resources; prefer correcting the script and re-submitting queued pilot jobs. Smoke
+  8431223 was cancelled after a partial `qalter`; replacement 8431313 requests all resources.
 - SCC storage: `/projectnb/cs599b1` is not user-writable. Use
   `/projectnb/cs599b1/projects/$USER/xlu_private` (700 access) and keep the checkout/caches there.
   `scc_env.sh` places the entire HF cache under checkout `data/hf/`, so both raw and prepared
@@ -180,6 +205,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and say so in the paper.
 
 ## 9. Changelog
+- 2026-11-04 — Measured SCC environment/data/smoke checks; added stdlib aggregate report
+  collector, prerequisite validation and atomic phase markers; moved Torch/Triton/XDG caches
+  off home. Pilot Phase 2/3/5 walltime requests now 4 h; sweep 12 h; arrays cap 2. No matrix
+  submitted or RMU config selected. Guard/collector fixtures and 67/67 unit tests pass.
 - 2026-11-04 — SCC bring-up: `scc_env.sh`, eight phase job scripts, safe source sync helper;
   corrected matrix project/cwd/logs/no-sync/concurrency. Added payload HEAD access checks and
   JSON environment report, strict pilot task resolution, Uzbek Cyrillic Alpaca QA,

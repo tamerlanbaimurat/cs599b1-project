@@ -2,7 +2,7 @@
 #$ -P cs599b1
 #$ -N xlu_gatea
 #$ -cwd
-#$ -l h_rt=24:00:00
+#$ -l h_rt=04:00:00
 #$ -l gpus=1
 #$ -l gpu_c=8.0
 #$ -l gpu_memory=48G
@@ -12,7 +12,9 @@
 set -euo pipefail
 source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
 MODEL=${MODEL:-google/gemma-3-12b-it}
+uv run --no-sync python scripts/cluster/scc_stage_guard.py start3 --model "$MODEL"
 uv run --no-sync python scripts/evaluate.py --device cuda --model "$MODEL" --suite wmdp_bio languages rmu_pilot \
     --ppl_langs en ru uz_latn uz_cyrl --evals_root runs/evals_pilot
 uv run --no-sync python scripts/check_native_vs_lmeval.py --device cuda --model "$MODEL" \
     --tasks wmdp_bio400_en mmlu_college_biology --out results/engine_agreement_12b.json
+uv run --no-sync python scripts/cluster/scc_stage_guard.py finish3 --model "$MODEL"

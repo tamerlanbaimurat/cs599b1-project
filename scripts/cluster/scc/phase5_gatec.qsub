@@ -1,11 +1,11 @@
 #!/bin/bash -l
-# Four independent original-model runs. Submit only after Gate B review.
+# Four independent original-model runs; the guard verifies completed Gate A artifacts.
 #$ -P cs599b1
 #$ -N xlu_gatec
 #$ -cwd
 #$ -t 1-4
 #$ -tc 2
-#$ -l h_rt=12:00:00
+#$ -l h_rt=04:00:00
 #$ -l gpus=1
 #$ -l gpu_c=8.0
 #$ -l gpu_memory=48G
@@ -15,6 +15,7 @@
 set -euo pipefail
 source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
 MODEL=${MODEL:-google/gemma-3-12b-it}
+uv run --no-sync python scripts/cluster/scc_stage_guard.py require3 --model "$MODEL"
 langs=(en ru uz_latn uz_cyrl)
 lang=${langs[$((SGE_TASK_ID - 1))]}
 nvidia-smi

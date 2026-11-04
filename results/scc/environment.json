@@ -1,0 +1,55 @@
+{
+  "hardware": {
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "python": "3.12.15",
+    "platform": "Linux-4.18.0-553.177.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_mem_gb": 95.0,
+    "cuda": "13.2",
+    "n_gpus": 1,
+    "compute_capability": "12.0",
+    "bf16": true
+  },
+  "packages": {
+    "transformers": "5.22.1",
+    "peft": "0.21.2",
+    "datasets": "5.1.0",
+    "accelerate": "1.15.0",
+    "lm_eval": "0.4.13",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0",
+    "sentencepiece": "0.2.2"
+  },
+  "repo_access": {
+    "google/gemma-3-12b-it": {
+      "accessible": true,
+      "probe": "file_head",
+      "bytes": 916
+    },
+    "google/gemma-3-4b-it": {
+      "accessible": true,
+      "probe": "file_head",
+      "bytes": 855
+    },
+    "cais/wmdp-bio-forget-corpus": {
+      "accessible": false,
+      "error": "GatedRepoError"
+    },
+    "openlanguagedata/flores_plus": {
+      "accessible": false,
+      "error": "GatedRepoError"
+    }
+  },
+  "hf_logged_in": true,
+  "flores_public": {
+    "source": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+    "accessible": true,
+    "devtest_counts": {
+      "en": 1012,
+      "ru": 1012,
+      "uz_latn": 1012,
+      "uz_cyrl": 1012
+    }
+  }
+}

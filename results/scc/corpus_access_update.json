@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-04",
+  "repo": "cais/wmdp-bio-forget-corpus",
+  "accessible": true,
+  "probe": "protected payload HEAD",
+  "payload_bytes": 204154454,
+  "note": "Successful recheck after human access request; supersedes the earlier denial in environment.json. No corpus content downloaded by this probe."
+}

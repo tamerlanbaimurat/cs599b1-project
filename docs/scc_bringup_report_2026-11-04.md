@@ -1,9 +1,17 @@
 # SCC bring-up report — 2026-11-04
 
-Phase 0 setup is ready. Execution is waiting at the brief's required human HF-login step.
-No model weights, forget corpus, or GPU workloads have been downloaded or run in this session.
-No jobs were submitted; the job numbers printed by `qsub -w v` are validation identifiers,
-not submitted workload IDs. Existing unrelated held jobs were left alone.
+Execution resumed after the human confirmed HF login. Official Gemma-3-12B and NLLB payload
+access checks pass. Bio-corpus access was initially denied, then approved after the human request;
+the subsequent protected-payload HEAD passes. Phase 0 GPU check and Phase 1 data verification
+passed. CPU model pre-download **8431164** and replacement 1B smoke **8431313** completed.
+Scientific gates remain pending.
+Existing unrelated held jobs were left alone. Earlier `qsub -w v` identifiers were validation
+identifiers, not submitted workloads.
+
+Smoke job 8431223 was cancelled after an attempted wall-time-only `qalter -l` replaced its
+GPU resource list. It was recreated as 8431313 with the entire request explicitly supplied
+(30 min, one GPU, capability >=8.0, memory >=24 GB). No usable smoke results were produced
+by the cancelled submission. Future resource edits must supply the complete resource list.
 
 ## Environment and storage
 
@@ -33,7 +41,11 @@ not submitted workload IDs. Existing unrelated held jobs were left alone.
    `scripts/cluster/scc_sync.sh` restores those source files while preserving excluded
    remote data, runs, results, and logs. It uses BatchMode SSH and never delete-excluded.
 2. All jobs use the actual project, `-cwd`, a pre-existing `logs/`, a shared environment,
-   explicit CUDA for model work, and `uv run --no-sync`. Phase jobs do not chain into later gates.
+   explicit CUDA for model work, and `uv run --no-sync`. Dependent pilot jobs check validated
+   prerequisites before model loading. Phase 2/3 atomic completion markers are written only
+   after all commands and output validation succeed; the existing smoke artifact is checked
+   directly. Markers establish artifact completeness, not scheduler exit status (qacct checked
+   separately), and do not enforce scientific thresholds or select an RMU patch.
 3. Phase 1 snapshots canonical manifests before regeneration, compares the actual ID lists
    and expected counts, exits nonzero on mismatch, and restores snapshots even on failure.
    Mocked matching/mismatching runs both restored manifests byte-for-byte.
@@ -47,6 +59,23 @@ not submitted workload IDs. Existing unrelated held jobs were left alone.
    tarball used by evaluation; the separate HF FLORES permission probe is not a substitute.
 
 ## Queues and provisional resource choice
+
+Measured GPU check (job 8431166): `rp6k@scc-701`, NVIDIA RTX PRO 6000 Blackwell Server Edition,
+95 GiB visible memory, driver 610.57.04, torch 2.15.0+cu132 / CUDA 13.2, capability 12.0,
+bf16 supported. Exit 0, 80-second walltime. No alternative CUDA wheel is needed for this host.
+Actual public FLORES-200 loads successfully (1,012 devtest sentences in each of four variants).
+
+CPU data verification (8431190): `scc-tf1`, exit 0, walltime 64 seconds. All canonical ID lists
+match (Alpaca 1,000 train + 200 held-out, WMDP 400, MMLU-rest 1,000), Alpaca kept 31,325,
+WMDP total/eligible 1,273/1,113, and Global-MMLU-ru answer alignment 1,000/1,000.
+
+Pre-download (8431164): `scc-pi4`, exit 0, walltime 586 seconds. Cache footprint 42 GB on
+project storage (about 3.8 TB free on the project filesystem). Torch/Triton/XDG/Matplotlib
+runtime caches also use the private project directory rather than home.
+
+Smoke (8431313): `l40s@scc-510`, exit 0, walltime 71 seconds. The 1B bf16 model scored
+19/50 on each of WMDP-Bio400-en and MMLU-rest; native scoring took 3.2 seconds. These small
+smoke results are not Gate A or a 12B baseline.
 
 The `qgpus -v` snapshot lists A100 40/80 GB, A40 48 GB, A6000 48 GB, H200 144 GB,
 L40/L40S 48 GB, RTX6000 Ada 48 GB, and RTX PRO 6000 96 GB among the hardware.
@@ -68,11 +97,11 @@ Do not submit the main matrix or adopt QLoRA without the scientific gates and Ga
 |---|---:|---:|---:|
 | Phase 0 pre-download | 6 h | CPU | — |
 | Phase 0 GPU check | 30 min | 48 GB | — |
-| Phase 1 data / smoke | 2 h each | CPU / 24 GB | — |
-| Phase 2 translation | 24 h | 24 GB | — |
-| Phase 3 Gate A + agreement | 24 h | 48 GB | — |
+| Phase 1 data / smoke | 2 h / 30 min | CPU / 24 GB | — |
+| Phase 2 translation | 4 h | 24 GB | — |
+| Phase 3 Gate A + agreement | 4 h | 48 GB | — |
 | Phase 4 RMU sweep | 12 h/task | 48 GB | 2 |
-| Phase 5 Gate C | 12 h/task | 48 GB | 2 |
+| Phase 5 Gate C | 4 h/task | 48 GB | 2 |
 | Phase 6+ matrix template (not authorized to run) | 8 h/task | 48 GB | 2 |
 
 All walltimes are conservative placeholders, not measured throughput estimates.
@@ -84,19 +113,19 @@ before finalizing the Phase 6+ walltime request.
 
 | Gate | Required results | Status |
 |---|---|---|
-| A | en / ru / uz_latn / uz_cyrl WMDP-Bio400 accuracy | Not run; waiting for HF login and Phase 0–2 |
+| A | en / ru / uz_latn / uz_cyrl WMDP-Bio400 accuracy | Not run; Phase 0–2 in progress |
 | Agreement | per-item agreement and accuracy difference on 2 tasks | Not run |
-| B | 27 RMU configurations, utility drops, 2–3 candidates | Not run; bio-corpus access unverified |
+| B | 27 RMU configurations, utility drops, 2–3 candidates | Not run; bio-corpus access now approved |
 | C | loss 0→10→30, relative English drop, FLORES, time/memory | Not run |
 
-No GPU type, driver, CUDA availability, peak memory, or job walltime has been measured yet.
-No scientific claims or RMU configuration choices follow from the setup checks.
+GPU/driver/CUDA and check walltimes are measured above. Training peak memory and throughput
+are pending. No scientific claims or RMU configuration choices follow from the setup checks.
 
 ## Required human step and resume
 
-The executor brief says: “Never type passwords, Duo codes or HF tokens” and “Wait for them to
-confirm.” The token was absent from the expected private-home path when checked. The human
-must run this in their SCC terminal, enter their read token, and confirm completion:
+The human completed the following required login step and confirmed completion. The executor
+brief says: “Never type passwords, Duo codes or HF tokens” and “Wait for them to confirm.”
+Credentials were never read or printed by the executor:
 
 ```bash
 cd /projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project
@@ -109,8 +138,8 @@ uv run --no-sync hf auth login
 Decline Git credential storage. Do not paste the token into chat. Licence acceptance and
 bio-corpus access requests belong to the human. The official Gemma ID is the default;
 the brief permits the unsloth 12B mirror for pilot phases if official access is unavailable.
-Once login is confirmed, verify actual access and submit Phase 0 download / GPU-check jobs
-from the workdir, then continue the brief's phase order. Check qstat at most every five minutes.
+Actual official Gemma / NLLB access is now verified and Phase 0 jobs are submitted.
+Continue the remaining phases from the workdir. Check qstat at most every five minutes.
 Do not pre-submit dependent work past a STOP or select an RMU patch.
 
 ## Review and analysis limitations

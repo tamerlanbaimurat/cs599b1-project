@@ -1,5 +1,5 @@
 #!/bin/bash -l
-# One independent task per candidate layer. Submit after Gate A review and corpus access.
+# One independent task per candidate layer; the guard verifies completed Gate A artifacts.
 #$ -P cs599b1
 #$ -N xlu_rmu
 #$ -cwd
@@ -15,6 +15,7 @@
 set -euo pipefail
 source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
 MODEL=${MODEL:-google/gemma-3-12b-it}
+uv run --no-sync python scripts/cluster/scc_stage_guard.py require3 --model "$MODEL"
 layers=(8 10 12)
 layer=${layers[$((SGE_TASK_ID - 1))]}
 uv run --no-sync python scripts/rmu_sweep.py --device cuda --model "$MODEL" --forget bio --layers "$layer" \
