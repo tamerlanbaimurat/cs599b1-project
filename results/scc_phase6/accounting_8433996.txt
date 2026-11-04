@@ -41,3 +41,46 @@ io           2.236
 iow          0.000
 maxvmem      57.679G
 arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-513.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_finalbase
+jobnumber    8433996
+taskid       2
+account      sge
+priority     0
+qsub_time    Wed Nov  4 13:55:40 2026
+start_time   Wed Nov  4 14:43:52 2026
+end_time     Wed Nov  4 14:57:20 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 808
+ru_utime     500.228
+ru_stime     298.959
+ru_maxrss    6091164
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    1132594
+ru_majflt    7
+ru_nswap     0
+ru_inblock   8
+ru_oublock   19528
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     60757
+ru_nivcsw    1722
+cpu          799.187
+mem          39475.873
+io           0.982
+iow          0.000
+maxvmem      57.803G
+arid         undefined

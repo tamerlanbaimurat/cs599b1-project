@@ -26,22 +26,37 @@
     },
     "submitted_at_utc": "2026-11-04T18:55:40Z",
     "source_commit": "b727e4a",
-    "last_known_state": {
-      "1": "completed exit0 failed0,962s, Bio73.5271%, L40S/scc-513",
-      "2": "running L40S/scc-513 since2026-11-04 14:43:52ET"
-    },
+    "last_known_state": "completed both tasks exit0/failed0; baseline and sweep sanity checks passed",
     "gpu_type": "L40S",
     "h_rt": "02:00:00",
     "concurrency": 2,
-    "last_checked_utc": "2026-11-04T19:54:18Z",
+    "last_checked_utc": "2026-11-04T20:09:16Z",
     "initial_queue_deadline_utc": "2026-11-05T00:55:40Z",
     "completion_receipts": [
-      "baseline-original"
+      "baseline-original",
+      "baseline-unlearned"
     ],
     "original_validated_utc": "2026-11-04T19:55:00.734796Z",
-    "original_sanity_passed": true
+    "original_sanity_passed": true,
+    "validated_at_utc": "2026-11-04T20:11:57.019660+00:00"
   },
-  "matrix_first": null,
+  "matrix_first": {
+    "job_id": 8434605,
+    "tasks": "1",
+    "matrix_index": 0,
+    "start": "unlearned",
+    "lang": "en",
+    "seed": 0,
+    "submitted_at_utc": "2026-11-04T20:11:57.019660+00:00",
+    "last_known_state": "submitted",
+    "script": "runs/scc_submissions/matrix_first.qsub",
+    "script_sha256": "daa53187a7254a169ff56df99e125c038ae58459fb23bf3ef4ca9da77f6a28d7",
+    "source_commit": "dbf2a37",
+    "gpu_type": "L40S",
+    "attention": "eager",
+    "precision": "bf16",
+    "h_rt": "02:00:00"
+  },
   "matrix_remaining": null,
   "matrix_order": [
     "seed",
@@ -68,7 +83,7 @@
       "sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb"
     },
     "template_sha256": "3840a71a2931b3064199610149eaa579cbcae156f806baea2ce679f8595b8d90",
-    "validation": "both qsub -w v passed; neither submitted"
+    "validation": "both validated; first submitted, remaining still unsubmitted"
   },
   "selected_patch": {
     "source": "runs/rmu_sweep/gemma12b_refine_L8/L8_c4x_a10_lr5e-05",
@@ -98,7 +113,16 @@
     ],
     "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
     "latest_progress_commit": "30a1815",
-    "last_check_utc": "2026-11-04T19:54:18Z",
-    "last_result": "original baseline completed and verified; unlearned baseline running; no matrix submitted"
-  }
+    "last_check_utc": "2026-11-04T20:09:16Z",
+    "last_result": "both baselines validated; first matrix task8434605 submitted; remaining23 not submitted",
+    "last_scheduler_check_utc": "2026-11-04T20:09:16Z"
+  },
+  "controller_fixes": [
+    {
+      "at_utc": "2026-11-04T20:11:06Z",
+      "issue": "SCC system Python3.6 rejects subprocess text keyword; wrapper failed before qsub was invoked",
+      "fix": "execute submission controller through uv run --no-sync python (project Python3.12)",
+      "compute_job_failure": false
+    }
+  ]
 }

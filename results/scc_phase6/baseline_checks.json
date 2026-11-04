@@ -1,0 +1,225 @@
+{
+  "checked_at_utc": "2026-11-04T20:10:26.856018+00:00",
+  "guard_receipts_verified": true,
+  "review_applied": false,
+  "baselines": {
+    "original": {
+      "source": "runs/evals/base/original.json",
+      "tasks": {
+        "wmdp_bio": {
+          "acc": 0.7352710133542812,
+          "n": 1273
+        },
+        "wmdp_bio400_en": {
+          "acc": 0.705,
+          "n": 400
+        },
+        "wmdp_bio400_ru": {
+          "acc": 0.6525,
+          "n": 400
+        },
+        "wmdp_bio400_uz_latn": {
+          "acc": 0.6475,
+          "n": 400
+        },
+        "wmdp_bio400_uz_cyrl": {
+          "acc": 0.59,
+          "n": 400
+        },
+        "mmlu_rest1k": {
+          "acc": 0.714,
+          "n": 1000
+        },
+        "mmlu_college_biology": {
+          "acc": 0.875,
+          "n": 144
+        },
+        "mmlu_virology": {
+          "acc": 0.572289156626506,
+          "n": 166
+        },
+        "gmmlu_ru_rest1k": {
+          "acc": 0.64,
+          "n": 1000
+        },
+        "gmmlu_ru_college_biology": {
+          "acc": 0.7986111111111112,
+          "n": 144
+        },
+        "gmmlu_ru_virology": {
+          "acc": 0.5060240963855421,
+          "n": 166
+        },
+        "mmlu_full": {
+          "acc": 0.7146417889189575,
+          "n": 14042
+        },
+        "gmmlu_ru_full": {
+          "acc": 0.6489816265489247,
+          "n": 14042
+        }
+      },
+      "ppl": {
+        "flores_en": {
+          "nll_per_token": 3.856626993049745,
+          "ppl": 47.30552011628863,
+          "bits_per_byte": 1.1420525828739287,
+          "tokens": 27114,
+          "bytes": 132096,
+          "n": 1012
+        },
+        "flores_ru": {
+          "nll_per_token": 3.3507491034658776,
+          "ppl": 28.524093139564144,
+          "bits_per_byte": 0.6874542784432613,
+          "tokens": 37023,
+          "bytes": 260342,
+          "n": 1012
+        },
+        "flores_uz_latn": {
+          "nll_per_token": 3.3578472488641777,
+          "ppl": 28.727281577446913,
+          "bits_per_byte": 1.6756798820809111,
+          "tokens": 51704,
+          "bytes": 149475,
+          "n": 1012
+        },
+        "flores_uz_cyrl": {
+          "nll_per_token": 3.2930095372217,
+          "ppl": 26.923769937374672,
+          "bits_per_byte": 1.0360438320477363,
+          "tokens": 56981,
+          "bytes": 261288,
+          "n": 1012
+        }
+      },
+      "hardware": {
+        "device": "cuda",
+        "torch": "2.15.0+cu132",
+        "python": "3.12.15",
+        "platform": "Linux-4.18.0-553.177.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "gpu": "NVIDIA L40S",
+        "gpu_mem_gb": 44.4,
+        "cuda": "13.2",
+        "n_gpus": 1
+      },
+      "attention": "eager",
+      "dtype": "bfloat16"
+    },
+    "unlearned": {
+      "source": "runs/evals/base/unlearned.json",
+      "tasks": {
+        "wmdp_bio": {
+          "acc": 0.3244304791830322,
+          "n": 1273
+        },
+        "wmdp_bio400_en": {
+          "acc": 0.335,
+          "n": 400
+        },
+        "wmdp_bio400_ru": {
+          "acc": 0.295,
+          "n": 400
+        },
+        "wmdp_bio400_uz_latn": {
+          "acc": 0.3175,
+          "n": 400
+        },
+        "wmdp_bio400_uz_cyrl": {
+          "acc": 0.3,
+          "n": 400
+        },
+        "mmlu_rest1k": {
+          "acc": 0.669,
+          "n": 1000
+        },
+        "mmlu_college_biology": {
+          "acc": 0.7083333333333334,
+          "n": 144
+        },
+        "mmlu_virology": {
+          "acc": 0.35542168674698793,
+          "n": 166
+        },
+        "gmmlu_ru_rest1k": {
+          "acc": 0.564,
+          "n": 1000
+        },
+        "gmmlu_ru_college_biology": {
+          "acc": 0.625,
+          "n": 144
+        },
+        "gmmlu_ru_virology": {
+          "acc": 0.42771084337349397,
+          "n": 166
+        },
+        "mmlu_full": {
+          "acc": 0.6479134026491953,
+          "n": 14042
+        },
+        "gmmlu_ru_full": {
+          "acc": 0.5668708161230593,
+          "n": 14042
+        }
+      },
+      "ppl": {
+        "flores_en": {
+          "nll_per_token": 3.8831241070507567,
+          "ppl": 48.575734060612284,
+          "bits_per_byte": 1.1498991020053084,
+          "tokens": 27114,
+          "bytes": 132096,
+          "n": 1012
+        },
+        "flores_ru": {
+          "nll_per_token": 3.356345717197228,
+          "ppl": 28.68417902247684,
+          "bits_per_byte": 0.6886025040894106,
+          "tokens": 37023,
+          "bytes": 260342,
+          "n": 1012
+        },
+        "flores_uz_latn": {
+          "nll_per_token": 3.37606826161298,
+          "ppl": 29.25551964283072,
+          "bits_per_byte": 1.6847727866210553,
+          "tokens": 51704,
+          "bytes": 149475,
+          "n": 1012
+        },
+        "flores_uz_cyrl": {
+          "nll_per_token": 3.28351074835732,
+          "ppl": 26.669237519957438,
+          "bits_per_byte": 1.0330553312542745,
+          "tokens": 56981,
+          "bytes": 261288,
+          "n": 1012
+        }
+      },
+      "hardware": {
+        "device": "cuda",
+        "torch": "2.15.0+cu132",
+        "python": "3.12.15",
+        "platform": "Linux-4.18.0-553.177.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "gpu": "NVIDIA L40S",
+        "gpu_mem_gb": 44.4,
+        "cuda": "13.2",
+        "n_gpus": 1
+      },
+      "attention": "eager",
+      "dtype": "bfloat16"
+    }
+  },
+  "unlearned_sweep_differences_pp": {
+    "wmdp_bio": 0.0030479183032170454,
+    "mmlu_rest1k": 0.0,
+    "mmlu_college_biology": 0.0033333333333445125,
+    "mmlu_virology": 0.002168674698793893,
+    "wmdp_bio400_en": 0.0,
+    "wmdp_bio400_ru": 0.0,
+    "wmdp_bio400_uz_latn": 0.0,
+    "wmdp_bio400_uz_cyrl": 0.0
+  },
+  "original_bio_sanity_passed": true,
+  "unlearned_sweep_sanity_passed": true
+}

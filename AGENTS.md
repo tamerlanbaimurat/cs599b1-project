@@ -22,13 +22,13 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 45 configs complete; selected refinement L8/c4/alpha10 under tier2: Bio32.44%, MMLU-rest drop4.5pp; saved patch copied/hash recorded 2026-11-04 (§5.9) |
-| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | Gate C done 2026-11-04: official 12B, 4 languages × 30 steps; held-out loss and FLORES PPL fall in all; main matrix not run |
-| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final original baseline complete: Bio73.527%, 8433996.1 exit0; unlearned8433996.2 running (all400 scored; review filtered during analysis) |
+| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | Gate C complete; main task1 submitted2026-11-04 as8434605 (unlearned/en/seed0); remaining23 gated on its output/time/quota checks |
+| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; both final baselines complete/verified: original Bio73.527%, unlearned32.443%; array8433996 exit0, all400 scored; analysis review pending |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | review-manifest filtering + output labels implemented/tested 2026-11-04; matched ID/seed checks; main results pending |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; original baseline8433996.1 complete exit0/962s, unlearned8433996.2 running L40S/scc-513 since14:43ET (checked14:54ET); 15-minute chat follow-up active; main matrix not yet submitted |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; both final baselines8433996 complete exit0; main first task8434605 submitted15:11:57ET, unlearned/en/seed0; remaining23 gated; 15-minute follow-up active |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -79,6 +79,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
    selected Bio **32.44%**, MMLU-rest **66.9%** (drop **4.5 pp**). The 11-point Pareto front
    is in `results/scc_phase6/selection.md`. Saved patch (not retrained) SHA256:
    `f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0`.
+   Final L40S baselines confirm the4.5pp MMLU-rest1k drop. Full MMLU drops6.673pp and
+   Global-MMLU-ru-full8.211pp; report this broader utility loss alongside the fixed screen.
 10. **Native review is applied at analysis time:** all evaluations score all 400 questions, and
     `analyze.py` drops the ids in `data/manifests/wmdp_bio400_review.json`. `apply_review.py`
     runs on the Mac, not on SCC, while the study is running. Filtering now recomputes acc/n
@@ -87,6 +89,18 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
 
 ## 6. Results log
+- 2026-11-04 15:14 ET — **Phase8 complete; Phase9 first task submitted: 8434605.1**,
+  unlearned/en/seed0 only, L40S/bf16/eager, micro2/grad_ckpt,2h; submission15:11:57ET.
+  Baselines8433996.1/.2: both L40S/scc-513, walls962/808s, exit0/failed0 (0.492 GPU-h).
+  Full Bio original73.527% → unlearned32.443%; all8 selected-sweep task scores agree
+  within0.004pp; both13-task records verified. MMLU-full71.464→64.791%, rest1k71.4→66.9%;
+  Global-MMLU-ru-full64.898→56.687%. FLORES PPL m0/mu: en47.306/48.576,
+  ru28.524/28.684, uz_latn28.727/29.256, uz_cyrl26.924/26.669 (1012 each).
+  Whole-phase6+8 GPU time1.196h. Baseline table/checks in results/scc_phase6/; pre-review.
+  One inline submission-controller attempt failed before qsub (system Python3.6 text kwarg);
+  fixed by using project Python3.12 via uv; no compute failure or duplicate submission.
+  Remaining23 still unsubmitted pending first-run four checkpoints, ≤90min wall and quota≥2×96
+  adapters. No first-run status poll yet after submission.
 - 2026-11-04 14:56 ET — **Original final baseline verified**: 8433996.1, L40S/scc-513,
   962 s (14:26:02–14:42:04), exit0/failed0, bf16/eager. Bio **73.527%** (1273); Bio400
   en70.50/ru65.25/uz_latn64.75/uz_cyrl59.00%; MMLU-full71.464%, rest1k71.40%;
@@ -252,6 +266,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- SCC system `python3` is3.6; inline controllers needing modern subprocess arguments or
+  project modules must use `uv run --no-sync python` (project3.12). A pre-qsub wrapper
+  error is not a compute-job failure; check whether submission actually occurred before retry.
 - OGS/GE 2011.11p1 rejects a command-line `-t` override when the script already has a
   `#$ -t` directive ("Unknown option -t 1"). For first task / remaining matrix, create an
   audited submission snapshot changing that single directive to 1 / 2-24, then submit it
@@ -322,6 +339,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Finished both final baseline checks/accounting and saved the34-row baseline
+  metric table. Verified the audited first-task snapshot and submitted only unlearned/en/seed0.
+  Kept timing/checkpoint/disk gates for remaining23; recorded the system-Python wrapper fix.
 - 2026-11-04 — Validated and preserved the original final baseline, small per-item record,
   aggregate check and clean scheduler accounting. Original Bio matches the expected range;
   unlearned baseline still running, so no matrix submission.
