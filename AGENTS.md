@@ -23,12 +23,12 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 45 configs complete; selected refinement L8/c4/alpha10 under tier2: Bio32.44%, MMLU-rest drop4.5pp; saved patch copied/hash recorded 2026-11-04 (§5.9) |
 | fine-tuning | LoRA loop with fixed checkpoints + adaptation check | Gate C done 2026-11-04: official 12B, 4 languages × 30 steps; held-out loss and FLORES PPL fall in all; main matrix not run |
-| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final baselines pending (all 400 scored; review filtered during analysis) |
+| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final baseline array8433996 submitted (all 400 scored; review filtered during analysis) |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | review-manifest filtering + output labels implemented/tested 2026-11-04; matched ID/seed checks; main results pending |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; final baselines next |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; final baseline array8433996 queued at14:20ET; 15-minute chat follow-up active; main matrix not yet submitted |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -87,6 +87,16 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
 
 ## 6. Results log
+- 2026-11-04 14:24 ET — **Periodic execution follow-up active** in this chat (heartbeat
+  `scc-phases-6-9-execution`, every15 min). It continues authorized baseline checks → first
+  unlearned/en/seed0 run → timing/artifact/quota gates → remaining23 runs → seed0/final
+  analyses, and pauses on STOP or lost SSH socket. Replaced the local read-only watcher;
+  no SCC jobs were stopped. Latest known baseline state at14:20:13ET: 8433996 tasks1/2 queued,
+  no completion receipts. Queue limit approximately19:55ET. Matrix still not submitted.
+- 2026-11-04 13:55 ET — **Final baseline array 8433996.1–2 submitted** (original /
+  unlearned), pinned L40S, bf16/eager, final suite + FLORES1012 ×4; 2 h / tc2 / omp4.
+  Clean-root admission passed, canonical selected patch hash bound; source b727e4a.
+  Last known state submitted (no task status check yet). Matrix not submitted.
 - 2026-11-04 13:52 ET — **Phase6 complete: all 45 configs status ok.** Refinement 8433363
   tasks1/2/3 on L40S (scc-502 / scc-504 / scc-504), walls 838/847/849 s,
   all exit0/failed0; total 0.704 GPU-h. Independent grid/drop/Pareto and D1 checks
@@ -299,6 +309,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Enabled the brief's 15-minute same-chat execution checks with quiet
+  unchanged-state handling; explicit first-run/quota/SSH STOP rules persist. Baseline
+  jobs remain active in the scheduler; all main matrix work remains behind its gates.
 - 2026-11-04 — Finished 18-condition refinement and independently verified all45 rows;
   selected/copied the existing L8/c4/alpha10 refinement patch under approved tier2, recorded
   SHA256 and full Pareto front. Preserved §5.9–11 and updated item9 with the actual choice.

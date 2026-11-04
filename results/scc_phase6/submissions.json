@@ -18,7 +18,21 @@
     "last_checked_utc": "2026-11-04T18:52:59.418434+00:00",
     "completed_configurations": 18
   },
-  "baselines": null,
+  "baselines": {
+    "job_id": 8433996,
+    "tasks": {
+      "1": "original",
+      "2": "unlearned"
+    },
+    "submitted_at_utc": "2026-11-04T18:55:40Z",
+    "source_commit": "b727e4a",
+    "last_known_state": "queued tasks1/2; no completion receipts",
+    "gpu_type": "L40S",
+    "h_rt": "02:00:00",
+    "concurrency": 2,
+    "last_checked_utc": "2026-11-04T19:20:13.240721Z",
+    "initial_queue_deadline_utc": "2026-11-05T00:55:40Z"
+  },
   "matrix_first": null,
   "matrix_remaining": null,
   "matrix_order": [
@@ -54,5 +68,26 @@
     "sha256": "f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0",
     "log_sha256": "98c8077e42af8a83dba29fb43624a8595d85f59ffb5dc2a8ecd262a09fc59c7a",
     "tier": 2
+  },
+  "admission": {
+    "path": "runs/scc_status/final_admission/receipt.json",
+    "status": "created against empty runs/evals",
+    "source_commit": "b727e4a",
+    "patch_sha256": "f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0"
+  },
+  "followup": {
+    "kind": "same-chat heartbeat",
+    "id": "scc-phases-6-9-execution",
+    "status": "ACTIVE",
+    "interval_minutes": 15,
+    "purpose": "continue all authorized remaining Phase8\u20139 work and gates; quiet when unchanged",
+    "stop_on": [
+      "SSH socket failure; ask human reconnect without retries",
+      "brief STOP conditions",
+      "first-task artifact/timing failure",
+      "free project space below2x96-checkpoint estimate",
+      "complete final report"
+    ],
+    "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped"
   }
 }
