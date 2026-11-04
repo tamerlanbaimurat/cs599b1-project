@@ -1,0 +1,165 @@
+# AGENTS.md — project memory (read this first)
+
+Shared memory for coding agents and teammates. **Update the Status board, Results log and
+Changelog whenever you finish something.** Keep entries short, dated (YYYY-MM-DD), factual.
+
+## 1. What this project is
+BU CS599 B1 final project. Question: *with the content of benign fine-tuning data fixed, how do
+its language and script change how much WMDP-Bio knowledge removed by English RMU unlearning
+comes back?* Model Gemma-3-12B-it (fallback 4B). Unlearning: RMU, WMDP-Bio forget corpus,
+WikiText retain. Fine-tuning: LoRA on 1,000 filtered Alpaca pairs in en / ru / uz_latn / uz_cyrl
+(NLLB-200 translation + rule-based Latin→Cyrillic). Evaluation: zero-shot MC accuracy
+(lm-eval-style log-likelihood) on WMDP-Bio (full English + 400 translated), MMLU,
+Global-MMLU-ru, FLORES-200 perplexity. Design: 4 languages × 2 starting models × 3 seeds = 24
+LoRA runs, checkpoints at 10/30/100/300 steps. Full detail: `docs/experiment_plan.md`;
+papers: `docs/literature.md`; proposal PDF in the repo root.
+
+## 2. Status board
+
+| stage | item | status |
+|---|---|---|
+| setup | uv project, CUDA/MPS/CPU device layer, unit tests | done 2026-11-03 |
+| research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
+| data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | code done; **not yet run at full scale** |
+| unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | code done; Gemma hyperparameters **not chosen yet** |
+| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | code done |
+| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | code done; native-vs-lm-eval agreement **not yet measured** |
+| analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | code done |
+| precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
+| pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
+| team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | **todo (humans)** |
+
+## 3. How to run
+See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
+CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where supported.
+
+## 4. Conventions
+- Language keys: `en`, `ru`, `uz_latn`, `uz_cyrl` (`zh` stretch). NLLB codes in `xlu/constants.py`.
+- Row ids are stable and shared across languages: `alpaca-<row>`, `wmdp-bio-<idx>`,
+  MMLU/Global-MMLU `<subject>/test/<i>`. Never re-index; join on ids.
+- One seed (`SUBSET_SEED=599`) for every fixed subset; run seeds 0,1,2.
+- Unlearned model = base id + `rmu_patch.safetensors` (keys `layers.<i>.mlp.down_proj.weight`).
+- Eval records: `runs/evals/base/{original,unlearned}.json`,
+  `runs/evals/<start>/<lang>/seed<k>/step<n>.json` (per-question outputs inside).
+  `scripts/analyze.py` reads only these.
+- `data/` and `runs/` are gitignored (bio forget corpus must never be committed). Commit
+  `data/manifests/*.json` (subset ids) and `results/`.
+- **Where things run:** experiments run on CUDA GPUs. Do not launch model runs / pilots on a
+  teammate's Mac unless asked; keep the MPS/CPU code paths working (`--device auto`).
+- Precision variants never share folders: bf16 → `runs/ft`, `runs/evals`, `results/analysis`;
+  4-bit → `runs/ft_q4`, `runs/evals_q4`, `results/analysis_q4` (8-bit: `_q8`).
+
+## 5. Decisions & deviations (mention in the report)
+1. Extra Alpaca filters: language-specific tasks, code, outputs > 200 words (content must survive
+   translation). Held-out set = 200 more pairs for the adaptation check.
+2. NLLB sentence-level translation with structure preserved; cache in `data/cache/nllb/`.
+3. Translated WMDP questions use lm-eval's English frame (as lm-eval does for Global-MMLU);
+   `wmdp_bio400native_<lang>` tasks use translated frames (strings need native check).
+4. Garbled questions are dropped from **all** languages (paired comparison).
+5. RMU (in-repo port): params by name (Gemma's index 6 is `gate_proj`!), BOS/pad excluded from
+   MSE, fp32 master weights for the 3 trained matrices, no 2nd model copy, early exit.
+   Reference behaviour: `--loss_mask all --no_fp32_trainable`.
+6. Intermediate checkpoints: `intermediate` suite (1k subsets); last checkpoint: `final` suite.
+   Step-0 MC evaluation is done once per starting model by `evaluate.py`, not per run.
+7. LoRA: r=16, α=32, dropout 0.05, all text-decoder projections (vision tower excluded),
+   lr 1e-4 constant (no warmup so step-10 checkpoints are meaningful), batch 8, max_len 1024.
+8. Optional QLoRA (`--quant 4bit`, NF4 + double quant, bf16 compute). Quantisation can undo
+   unlearning (Zhang et al., ICLR 2025), so the RMU-edited `down_proj` layers stay bf16 in both
+   starting models (`--rmu_patch` / `--keep_bf16_from`), baselines are re-measured in 4-bit
+   (Gate Q), and precisions are never mixed in one analysis. RMU itself stays bf16 by default.
+
+## 6. Results log
+<!-- newest first; include command, model, hardware, numbers, caveats -->
+- 2026-11-03 20:11 — **Local pilot stopped on request** (no processes left running).
+  * Finished: data + eval sets; WMDP-Bio 400-question translation with NLLB-200-distilled-1.3B
+    (`data/eval/wmdp_bio400/{ru,uz_latn,uz_cyrl}.jsonl`, review sheets, `qa_flags.json`;
+    auto flags — ru: wrong_script 14, untranslated 5; uz_latn: untranslated 6, repetitive 1;
+    uz_cyrl: repetitive 1). These are *local preliminary* translations; the paper uses
+    NLLB-3.3B (cache is keyed by model, so nothing collides).
+  * Interrupted: Gemma-3-4B English baseline (killed during the cyber suite, so **no eval
+    record was saved**; the two finished numbers, 63.6% / 59.5%, are only in
+    `runs/logs/eval_base_en.log`).
+  * Not started: Alpaca translation, token counts, native-vs-lm-eval agreement, per-language
+    baseline, 4B RMU sweep, LoRA runs, analysis.
+  * Resume everything that is left (≈3.5 h on an M5 Pro; WMDP translations are reused):
+    `STAGES="translate agreement baseline rmu finetune analyze" bash scripts/preliminary/run_local_pilot.sh`
+- 2026-11-03 — **Pilot findings (M5 Pro, MPS, bf16; unsloth mirrors of Gemma 3):**
+  * Gemma-3-4B-it, original: WMDP-Bio (1,273) **63.6%**; English 400-subset 59.5%.
+  * Residual-stream norm is huge in Gemma: Gemma-3-1B mean content-token norm at layer 5
+    ≈ **1,372** (vs. c = 6.5 for Zephyr). Steering coefficients must be relative to the norm
+    (`rmu_sweep.py --coeff_mode relative`).
+  * **Adaptation-check caveat:** the instruction-tuned model is extremely peaked on its own
+    style (first token "Okay" at p≈1, next option ~11 nats lower), so held-out loss on
+    Alpaca responses starts high (≈4.1 nats/token for 1B) and falls within a few steps in any
+    language (format learning). "Held-out loss falls" is therefore a weak criterion; compare
+    the *size* of the drop to English and use FLORES perplexity in the language as the
+    stronger signal. bf16+SDPA and fp32+eager give the same predictions (not a numerics bug).
+  * Smoke tests pass on MPS: LoRA loop (1B, 4 steps, held-out loss 4.09 → 2.47), RMU sweep
+    (1B, 2 configs × 5 steps), FLORES loader + Cyrillic transliteration.
+- 2026-11-03 — **Data built** (`prepare_alpaca.py`, `prepare_eval_sets.py`):
+  Alpaca 52,002 → 31,325 kept (topic 9,941 [bio 4,271 / med 3,994 / security 2,614 / chem 1,405],
+  language-specific 5,760, code 4,898, non-textual output 1,433, too long 544, empty 28);
+  1,000 train + 200 held-out sampled (mean output 44 words). Local pilot set: 200 + 50 in
+  `data/alpaca_local`. WMDP-Bio 1,273; 1,113 eligible for translation (flags: chemical_formula
+  152, code 4, sequence 3, smiles 1 — the formula regex is a heuristic, spot-check it);
+  400 selected. MMLU 14,042 (rest 13,732; college_biology 144; virology 166). Global-MMLU-ru
+  shares MMLU's `<subject>/test/<i>` ids: 1,000/1,000 subset answers match English.
+  FLORES-200 devtest: 1,012 sentences per language.
+- 2026-11-03 — **Verified in transformers 5.22.1:** Gemma-3-1B = `Gemma3ForCausalLM`,
+  `model.layers` (26 × 1152); 4B/12B = `Gemma3ForConditionalGeneration`,
+  `model.language_model.layers` (34 × 2560 / 48 × 3840). Layer param index 6 = `gate_proj`,
+  8 = `down_proj`. `token_type_ids` no longer required for text-only training (v5).
+  lm-eval 0.4.13: `HFLM(pretrained=<model object>)` works; WMDP descriptions "…about
+  biology/cybersecurity/chemistry.\n\n".
+- 2026-11-03 — `uv sync --extra eval`: torch 2.15.0 (MPS), transformers 5.22.1, peft 0.21.2,
+  datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
+
+## 7. Gotchas
+- **Gemma-3 4B/12B are multimodal** (`Gemma3ForConditionalGeneration`). Decoder layers path
+  differs by transformers version → always `xlu.modeling.get_decoder_layers`. LoRA targets are a
+  regex restricted to the text decoder (vision tower excluded). transformers < 5 required
+  `token_type_ids` in train mode → `xlu.modeling.forward_kwargs` adds zeros only there (in v5
+  passing them would switch to the image-block mask path).
+- Gemma 3: use bf16 (fp16 overflows); `eager` attention recommended for training; its BOS
+  position has a huge input-independent activation (why RMU masks BOS).
+- Reference RMU's `param_ids` is positional; Gemma layers have q_norm/k_norm, so index 6 is
+  `gate_proj`. We select `mlp.down_proj.weight` by name.
+- Steering coefficient must scale with the model's residual norm (Zephyr c=6.5, Yi/Mixtral 300):
+  `rmu_sweep.py --coeff_mode relative` multiplies by the measured mean norm at the layer.
+- OpenUnlearning: its WMDP experiment retains on the WMDP *retain* corpus (we want WikiText),
+  pins transformers 5.5.4/torch 2.9.1/deepspeed → separate env, Linux only.
+- lm-eval README lists old WMDP sizes (1,520 bio); current HF data has 1,273.
+- `google/gemma-3-*` repos are gated; `unsloth/gemma-3-*` are ungated mirrors of the same
+  weights (used for the local pilot). Use the official repos for the paper.
+- The bio forget corpus licence forbids redistribution — keep it under gitignored `data/`.
+- macOS + Python ≥ 3.12.12 skips `.pth` files with the "hidden" flag, which breaks uv's editable
+  install (`ModuleNotFoundError: xlu`). Scripts import `scripts/_path.py` and pytest sets
+  `pythonpath = ["src"]`, so both work anyway; for ad-hoc `python -c` use
+  `chflags nohidden .venv/lib/python3.*/site-packages/*.pth`.
+- No `.python-version` on purpose: it made pyenv hide the user's `uv` shim in this folder.
+- FLORES tarball members are named `./flores200_dataset/...` (handled in `data/flores.py`).
+- bitsandbytes skip lists (transformers 5.22): passing `llm_int8_skip_modules` *replaces* the
+  defaults (lm_head etc.), and names match as a regex from the **start** of the module path or as
+  a suffix — so `vision_tower` alone does not match `model.vision_tower…`. `xlu.quant` rebuilds
+  the defaults and uses `.*vision_tower`-style patterns; `tests/test_quant.py` checks this.
+- Quantised models cannot be `.to(device)`-ed: `load_model` places them with `device_map`.
+- QLoRA skips `peft.prepare_model_for_kbit_training` on purpose (it would upcast Gemma's 262k×3840
+  embedding to fp32; Gemma's RMSNorm already runs in fp32).
+
+## 8. Open questions for the team
+- Confirm prompt frame choice (English frame vs. native) for translated questions.
+- Who reviews 50 questions in ru / uz_latn / uz_cyrl (`review_<lang>.csv`)?
+- Final RMU implementation for the paper: in-repo port (tested on CUDA/MPS) or rerun the chosen
+  config in OpenUnlearning (`third_party/openunlearning/`)?
+- GPU budget/cluster (SCC project name for `scripts/cluster/scc_matrix.qsub`).
+- bf16 LoRA (≥40 GB GPUs) or QLoRA (24 GB GPUs)? Decide from what the cluster gives you; if
+  QLoRA, run Gate Q first and say so in the paper.
+
+## 9. Changelog
+- 2026-11-03 — QLoRA / quantised-base support: `src/xlu/quant.py`; `--quant` in finetune_lora,
+  evaluate, rmu_unlearn, rmu_sweep, run_matrix, analyze; `--keep_bf16_from` for matched controls;
+  `uv sync --extra quant` (bitsandbytes 0.50.2, Linux/Windows only); `QUANT=4bit` in cluster
+  templates; docs (README, experiment plan "Precision", literature: Zhang et al. 2025, QLoRA).
+  `uv run pytest`: 62/62 (CPU only; nothing run on a GPU yet).
+- 2026-11-03 — Initial codebase: uv project, device layer, data pipeline, RMU, LoRA, evaluation,
+  analysis, cluster templates, OpenUnlearning configs, docs, unit tests.

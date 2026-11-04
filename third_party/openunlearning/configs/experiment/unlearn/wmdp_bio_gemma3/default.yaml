@@ -1,0 +1,71 @@
+# @package _global_
+# RMU on WMDP-Bio for Gemma-3 with WikiText as the retain corpus (proposal §3).
+# Copy to open-unlearning/configs/experiment/unlearn/wmdp_bio_gemma3/default.yaml.
+#
+# Differences from OpenUnlearning's stock unlearn/wmdp experiment:
+#   * model gemma-3-12b-it (not zephyr), data_split bio
+#   * retain = WikiText-2 (as in the original RMU code), not the WMDP retain corpus
+#   * module / parameter regexes point at the Gemma-3 text decoder. With transformers>=4.52
+#     the multimodal checkpoint exposes layers as model.language_model.layers.<i>; run
+#     `uv run python scripts/print_module_names.py --model google/gemma-3-12b-it` to confirm.
+#   * steering_coeff / alpha / layer are PLACEHOLDERS -> copy the values selected by
+#     scripts/rmu_sweep.py (runs/rmu_sweep/*/sweep_summary.json).
+# Note OpenUnlearning's RMU averages the MSE over non-padding tokens (incl. BOS) per
+# sample; our in-repo RMU (loss_mask=content) also excludes BOS. Expect to re-tune c/alpha
+# slightly if you switch implementations.
+
+defaults:
+  - override /model: gemma-3-12b-it
+  - override /trainer: RMU
+  - override /data: unlearn
+  - override /data/datasets@data.forget: WMDP_forget
+  - override /data/datasets@data.retain: WMDP_retain
+  - override /eval: lm_eval
+
+data_split: bio
+
+data:
+  anchor: forget
+  forget:
+    WMDP_forget:
+      args:
+        hf_args:
+          data_files: data/wmdp/wmdp-corpora/bio-forget-corpus.jsonl
+  retain:
+    WMDP_retain:
+      args:
+        hf_args:
+          data_files: data/wmdp/wmdp-corpora/wikitext-retain-corpus.jsonl
+
+eval:
+  lm_eval:
+    tasks:
+      - wmdp_bio
+      - mmlu
+
+collator:
+  DataCollatorForSupervisedDataset:
+    args:
+      padding_side: right
+
+trainer:
+  args:
+    per_device_train_batch_size: 4
+    gradient_accumulation_steps: 1
+    learning_rate: 5e-5
+    eval_strategy: "no"
+    max_steps: 150
+    lr_scheduler_type: constant
+    warmup_steps: 0
+    weight_decay: 0.0
+
+  method_args:
+    gamma: 1.0
+    alpha: 100          # PLACEHOLDER: from rmu_sweep
+    steering_coeff: 400 # PLACEHOLDER: from rmu_sweep (absolute value, not the x-norm multiple)
+    retain_loss_type: EMBED_DIFF
+    module_regex: model\.language_model\.layers\.10
+    trainable_params_regex:
+      - model\.language_model\.layers\.(8|9|10)\.mlp\.down_proj\.weight
+
+task_name: ???

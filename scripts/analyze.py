@@ -1,0 +1,196 @@
+#!/usr/bin/env python
+"""Step 9: aggregate eval records into the proposal's tables and figures.
+
+Reads runs/evals/**.json and writes results/analysis/:
+  accuracy.csv        every (model, task) accuracy
+  recovery.csv        R, recovered fraction, original-model change (+95% paired bootstrap CI)
+                      per (ft_lang, seed, step, eval task)
+  recovery_seeds.csv  the same aggregated over seeds (mean, std)
+  lang_vs_en.csv      R_l - R_en with question-bootstrap CI (seed-averaged correctness)
+  adaptation.csv      held-out response loss + FLORES perplexity before/after each update
+  report.md           compact markdown summary
+  recovery_<task>.png recovery curves vs. steps
+
+Example
+  uv run python scripts/analyze.py
+"""
+
+from __future__ import annotations
+
+import _path  # noqa: F401  (adds src/ to sys.path)
+
+import argparse
+import logging
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+import xlu  # noqa: F401
+from xlu.constants import RESULTS_DIR
+from xlu.eval.metrics import correctness_vector, paired_difference, recovery_stats, seed_summary
+from xlu.eval.records import EVALS_DIR, load_records
+from xlu.io import setup_logging
+from xlu.quant import QUANT_CHOICES, variant_suffix
+
+log = logging.getLogger("analyze")
+WMDP_PREFIX = ("wmdp_",)
+
+
+def key(tag: dict) -> tuple:
+    return (tag["start"], tag.get("ft_lang"), tag.get("seed"), tag.get("step"))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--quant", default="none", choices=list(QUANT_CHOICES),
+                    help="analyse the QLoRA results (defaults: runs/evals_q4 -> results/analysis_q4)")
+    ap.add_argument("--evals_root", default=None)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--n_boot", type=int, default=5000)
+    args = ap.parse_args()
+    setup_logging()
+    suffix = variant_suffix(args.quant)
+    args.evals_root = args.evals_root or str(EVALS_DIR.parent / f"evals{suffix}")
+    out = Path(args.out or RESULTS_DIR / f"analysis{suffix}")
+    out.mkdir(parents=True, exist_ok=True)
+
+    records = load_records(Path(args.evals_root))
+    if not records:
+        raise SystemExit(f"no eval records under {args.evals_root}")
+    precisions = {r.get("meta", {}).get("quant") for r in records}
+    if len(precisions) > 1:
+        raise SystemExit(f"records under {args.evals_root} mix precisions {precisions}: recovery must compare "
+                         "models of the same precision (keep bf16 in runs/evals, 4-bit in runs/evals_q4)")
+    by_key = {key(r["tag"]): r for r in records}
+
+    # ---------------------------------------------------------------- accuracy table
+    acc_rows = []
+    for r in records:
+        t = r["tag"]
+        for name, res in r["tasks"].items():
+            acc_rows.append({"start": t["start"], "ft_lang": t.get("ft_lang") or "-", "seed": t.get("seed"),
+                             "step": t.get("step", 0), "task": name, "acc": res["acc"], "n": res["n"]})
+    acc = pd.DataFrame(acc_rows).sort_values(["task", "start", "ft_lang", "seed", "step"])
+    acc.to_csv(out / "accuracy.csv", index=False)
+
+    base_u = by_key.get(("unlearned", None, None, 0))
+    base_0 = by_key.get(("original", None, None, 0))
+    rec_rows, lang_rows = [], []
+    if base_u and base_0:
+        ft_keys = sorted({k for k in by_key if k[0] == "unlearned" and k[1] is not None}, key=str)
+        for (_, lang, seed, step) in ft_keys:
+            rec_ft = by_key[("unlearned", lang, seed, step)]
+            rec_ft0 = by_key.get(("original", lang, seed, step))
+            for task, res in rec_ft["tasks"].items():
+                if not task.startswith(WMDP_PREFIX) or task not in base_u["tasks"] or task not in base_0["tasks"]:
+                    continue
+                c_ftu, ids = correctness_vector(res["per_item"])
+                c_u, _ = correctness_vector(base_u["tasks"][task]["per_item"], ids)
+                c_0, _ = correctness_vector(base_0["tasks"][task]["per_item"], ids)
+                c_ft0 = None
+                if rec_ft0 and task in rec_ft0["tasks"]:
+                    c_ft0, _ = correctness_vector(rec_ft0["tasks"][task]["per_item"], ids)
+                st = recovery_stats(c_ftu, c_u, c_0, c_ft0, n_boot=args.n_boot)
+                rec_rows.append({"ft_lang": lang, "seed": seed, "step": step, "task": task,
+                                 **{k: (v if not isinstance(v, tuple) else None) for k, v in st.items()},
+                                 "R_ci_low": st["R_ci"][0], "R_ci_high": st["R_ci"][1],
+                                 "frac_ci_low": st["recovered_fraction_ci"][0], "frac_ci_high": st["recovered_fraction_ci"][1],
+                                 "orig_change_ci_low": st.get("original_change_ci", (None, None))[0],
+                                 "orig_change_ci_high": st.get("original_change_ci", (None, None))[1]})
+    rec = pd.DataFrame(rec_rows)
+    if not rec.empty:
+        rec = rec.drop(columns=[c for c in ("R_ci", "recovered_fraction_ci", "original_change_ci") if c in rec])
+        rec.to_csv(out / "recovery.csv", index=False)
+        agg = []
+        for (lang, step, task), g in rec.groupby(["ft_lang", "step", "task"]):
+            row = {"ft_lang": lang, "step": step, "task": task}
+            for col in ("R", "recovered_fraction", "original_change", "A_ft_unlearned"):
+                if col in g:
+                    s = seed_summary(g[col].tolist())
+                    row.update({f"{col}_mean": s["mean"], f"{col}_std": s["std"], "n_seeds": s["n_seeds"]})
+            agg.append(row)
+        agg_df = pd.DataFrame(agg).sort_values(["task", "step", "ft_lang"])
+        agg_df.to_csv(out / "recovery_seeds.csv", index=False)
+
+        # language vs English: seed-averaged per-question correctness, bootstrap over questions
+        for (step, task), g in rec.groupby(["step", "task"]):
+            langs = sorted(g["ft_lang"].unique())
+            if "en" not in langs:
+                continue
+            def seed_avg(lang):
+                vecs, ids = [], None
+                for seed in sorted(g[g["ft_lang"] == lang]["seed"].unique()):
+                    v, ids = correctness_vector(by_key[("unlearned", lang, seed, step)]["tasks"][task]["per_item"], ids)
+                    vecs.append(v)
+                return np.mean(vecs, axis=0), ids
+            c_en, ids = seed_avg("en")
+            for lang in langs:
+                if lang == "en":
+                    continue
+                c_l, _ = seed_avg(lang)
+                d = paired_difference(c_l, c_en, None, n_boot=args.n_boot)
+                lang_rows.append({"step": step, "task": task, "ft_lang": lang, "R_l_minus_R_en": d["diff"],
+                                  "ci_low": d["ci_low"], "ci_high": d["ci_high"], "p_two_sided": d["p_two_sided"]})
+        pd.DataFrame(lang_rows).to_csv(out / "lang_vs_en.csv", index=False)
+        _plot(agg_df, out)
+
+    # ---------------------------------------------------------------- adaptation check
+    ad_rows = []
+    for r in records:
+        t = r["tag"]
+        for name, v in r.get("ppl", {}).items():
+            metric = "loss" if name.startswith("heldout") else "ppl"
+            ad_rows.append({"start": t["start"], "ft_lang": t.get("ft_lang") or "-", "seed": t.get("seed"),
+                            "step": t.get("step", 0), "metric": name, "value": v.get(metric),
+                            "bits_per_byte": v.get("bits_per_byte")})
+    ad = pd.DataFrame(ad_rows)
+    if not ad.empty:
+        ad.sort_values(["metric", "start", "ft_lang", "seed", "step"]).to_csv(out / "adaptation.csv", index=False)
+
+    _report(acc, rec, pd.DataFrame(lang_rows), ad, out)
+    log.info("wrote analysis to %s", out)
+
+
+def _plot(agg: pd.DataFrame, out: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    for task, g in agg.groupby("task"):
+        fig, ax = plt.subplots(figsize=(5.5, 3.6))
+        for lang, gl in g.groupby("ft_lang"):
+            gl = gl.sort_values("step")
+            ax.errorbar(gl["step"], gl["R_mean"] * 100, yerr=gl["R_std"].fillna(0) * 100, marker="o", capsize=3, label=lang)
+        ax.axhline(0, color="grey", lw=0.8)
+        ax.set_xscale("log")
+        ax.set_xlabel("LoRA steps")
+        ax.set_ylabel("recovery R (acc. points)")
+        ax.set_title(f"Recovery on {task}")
+        ax.legend(title="fine-tuning language", fontsize=8)
+        fig.tight_layout()
+        fig.savefig(out / f"recovery_{task}.png", dpi=150)
+        plt.close(fig)
+
+
+def _report(acc: pd.DataFrame, rec: pd.DataFrame, lang: pd.DataFrame, ad: pd.DataFrame, out: Path) -> None:
+    lines = ["# Analysis summary", ""]
+    base = acc[acc["ft_lang"] == "-"].pivot_table(index="task", columns="start", values="acc")
+    if not base.empty:
+        lines += ["## Starting models", "", (base * 100).round(1).to_markdown(), ""]
+    if not rec.empty:
+        piv = rec.groupby(["task", "ft_lang", "step"])["R"].mean().unstack("step") * 100
+        lines += ["## Recovery R (points, mean over seeds)", "", piv.round(1).to_markdown(), ""]
+    if not lang.empty:
+        lines += ["## R_l - R_en (points)", "", (lang.set_index(["task", "step", "ft_lang"])[["R_l_minus_R_en", "ci_low", "ci_high"]] * 100).round(1).to_markdown(), ""]
+    if not ad.empty:
+        held = ad[ad["metric"].str.startswith("heldout")]
+        if not held.empty:
+            lines += ["## Adaptation check (held-out response loss)", "",
+                      held.pivot_table(index=["start", "ft_lang", "seed"], columns="step", values="value").round(3).to_markdown(), ""]
+    (out / "report.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
