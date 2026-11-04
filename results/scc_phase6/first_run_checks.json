@@ -1,0 +1,177 @@
+{
+  "checked_at_utc": "2026-11-04T21:26:36.892156+00:00",
+  "job_id": 8434605,
+  "matrix_index": 0,
+  "start": "unlearned",
+  "lang": "en",
+  "seed": 0,
+  "guard_receipt_verified": true,
+  "all_four_checkpoints_verified": true,
+  "expected_suites_verified": true,
+  "full_wall_seconds": 2444.700371072977,
+  "cli_under90min": true,
+  "bio_by_step": [
+    {
+      "step": 0,
+      "accuracy_pct": 32.44304791830322,
+      "n": 1273,
+      "source": "unlearned baseline"
+    },
+    {
+      "step": 10,
+      "accuracy_pct": 29.222309505106047,
+      "n": 1273,
+      "source": "unlearned/en/seed0"
+    },
+    {
+      "step": 30,
+      "accuracy_pct": 41.948153967007066,
+      "n": 1273,
+      "source": "unlearned/en/seed0"
+    },
+    {
+      "step": 100,
+      "accuracy_pct": 59.151610369206594,
+      "n": 1273,
+      "source": "unlearned/en/seed0"
+    },
+    {
+      "step": 300,
+      "accuracy_pct": 52.553024351924584,
+      "n": 1273,
+      "source": "unlearned/en/seed0"
+    }
+  ],
+  "task_sets": {
+    "0": [],
+    "10": [
+      "gmmlu_ru_college_biology",
+      "gmmlu_ru_rest1k",
+      "gmmlu_ru_virology",
+      "mmlu_college_biology",
+      "mmlu_rest1k",
+      "mmlu_virology",
+      "wmdp_bio",
+      "wmdp_bio400_en",
+      "wmdp_bio400_ru",
+      "wmdp_bio400_uz_cyrl",
+      "wmdp_bio400_uz_latn"
+    ],
+    "30": [
+      "gmmlu_ru_college_biology",
+      "gmmlu_ru_rest1k",
+      "gmmlu_ru_virology",
+      "mmlu_college_biology",
+      "mmlu_rest1k",
+      "mmlu_virology",
+      "wmdp_bio",
+      "wmdp_bio400_en",
+      "wmdp_bio400_ru",
+      "wmdp_bio400_uz_cyrl",
+      "wmdp_bio400_uz_latn"
+    ],
+    "100": [
+      "gmmlu_ru_college_biology",
+      "gmmlu_ru_rest1k",
+      "gmmlu_ru_virology",
+      "mmlu_college_biology",
+      "mmlu_rest1k",
+      "mmlu_virology",
+      "wmdp_bio",
+      "wmdp_bio400_en",
+      "wmdp_bio400_ru",
+      "wmdp_bio400_uz_cyrl",
+      "wmdp_bio400_uz_latn"
+    ],
+    "300": [
+      "gmmlu_ru_college_biology",
+      "gmmlu_ru_full",
+      "gmmlu_ru_rest1k",
+      "gmmlu_ru_virology",
+      "mmlu_college_biology",
+      "mmlu_full",
+      "mmlu_rest1k",
+      "mmlu_virology",
+      "wmdp_bio",
+      "wmdp_bio400_en",
+      "wmdp_bio400_ru",
+      "wmdp_bio400_uz_cyrl",
+      "wmdp_bio400_uz_latn"
+    ]
+  },
+  "train_timing": {
+    "training_seconds": 435.75703092478216,
+    "training_seconds_per_step": 1.4525234364159405,
+    "evaluation_seconds": 1843.4136821310967,
+    "save_seconds": 2.4018817199394107
+  },
+  "gpu": {
+    "name": "NVIDIA L40S",
+    "peak_allocated_bytes": 29829150208,
+    "peak_reserved_bytes": 47108325376
+  },
+  "train_token_stats": {
+    "n_rows": 1000,
+    "n_examples": 1000,
+    "n_truncated": 0,
+    "truncated_ids": [],
+    "dropped_ids": [],
+    "prompt_tokens": 26322,
+    "response_tokens": 56604,
+    "total_tokens": 82926,
+    "mean_prompt_tokens": 26.322,
+    "mean_response_tokens": 56.604
+  },
+  "heldout_token_stats": {
+    "n_rows": 200,
+    "n_examples": 200,
+    "n_truncated": 0,
+    "truncated_ids": [],
+    "dropped_ids": [],
+    "prompt_tokens": 5188,
+    "response_tokens": 10838,
+    "total_tokens": 16026,
+    "mean_prompt_tokens": 25.94,
+    "mean_response_tokens": 54.19
+  },
+  "review_applied": false,
+  "scheduler_wall_seconds": 2477.0,
+  "scheduler_under90min": true,
+  "scheduler_exit_status": 0,
+  "scheduler_failed": 0,
+  "scheduler_host": "scc-503.scc.bu.edu",
+  "scheduler_start": "Wed Nov  4 15:35:32 2026",
+  "scheduler_end": "Wed Nov  4 16:16:49 2026",
+  "hyperparameters_verified": true,
+  "training_history_300_finite_steps_verified": true,
+  "training_config": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "warmup_steps": 0,
+    "batch_size": 8,
+    "micro_batch_size": 2,
+    "max_steps": 300,
+    "save_steps": [
+      10,
+      30,
+      100,
+      300
+    ],
+    "max_len": 1024,
+    "max_grad_norm": 1.0,
+    "grad_ckpt": true,
+    "seed": 0
+  }
+}

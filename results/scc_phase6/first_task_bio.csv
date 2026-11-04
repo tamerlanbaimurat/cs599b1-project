@@ -1,0 +1,6 @@
+step,accuracy_pct,n,review_applied,status
+0,32.44304791830322,1273,not_applicable_full_bio,available
+10,29.222309505106047,1273,not_applicable_full_bio,available
+30,41.948153967007066,1273,not_applicable_full_bio,available
+100,59.151610369206594,1273,not_applicable_full_bio,available
+300,52.553024351924584,1273,not_applicable_full_bio,available

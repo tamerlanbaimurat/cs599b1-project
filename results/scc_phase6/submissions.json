@@ -48,16 +48,56 @@
     "lang": "en",
     "seed": 0,
     "submitted_at_utc": "2026-11-04T20:11:57.019660+00:00",
-    "last_known_state": "submitted",
+    "last_known_state": "completed exit0/failed0; four checkpoints and all suites verified; timing/quota gates passed",
     "script": "runs/scc_submissions/matrix_first.qsub",
     "script_sha256": "daa53187a7254a169ff56df99e125c038ae58459fb23bf3ef4ca9da77f6a28d7",
     "source_commit": "dbf2a37",
     "gpu_type": "L40S",
     "attention": "eager",
     "precision": "bf16",
-    "h_rt": "02:00:00"
+    "h_rt": "02:00:00",
+    "last_checked_utc": "2026-11-04T21:25:46Z",
+    "completed_checkpoints": 4,
+    "initial_queue_deadline_utc": "2026-11-05T02:11:57.019660+00:00",
+    "started_at_utc": "2026-11-04T20:35:32Z",
+    "runtime_90min_at_utc": "2026-11-04T22:05:32Z",
+    "host": "scc-503.scc.bu.edu",
+    "eval_record_steps": [
+      0,
+      10,
+      30,
+      100,
+      300
+    ],
+    "completion_receipt": true,
+    "observed_checkpoint_steps": [
+      10,
+      30,
+      100,
+      300
+    ],
+    "last_observed_elapsed_seconds": 2477.0,
+    "full_wall_seconds": 2444.700371072977,
+    "scheduler_wall_seconds": 2477.0,
+    "gates_passed": true,
+    "validated_at_utc": "2026-11-04T21:26:36.892156+00:00"
   },
-  "matrix_remaining": null,
+  "matrix_remaining": {
+    "job_id": 8435391,
+    "tasks": "2-24",
+    "matrix_indices": "1-23",
+    "submitted_at_utc": "2026-11-04T21:29:11.900018+00:00",
+    "last_known_state": "submitted",
+    "script": "runs/scc_submissions/matrix_remaining.qsub",
+    "script_sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb",
+    "source_commit": "dbf2a37",
+    "gpu_type": "L40S",
+    "attention": "eager",
+    "precision": "bf16",
+    "h_rt": "02:00:00",
+    "concurrency": 2,
+    "initial_queue_deadline_utc": "2026-11-05T03:29:11.900018+00:00"
+  },
   "matrix_order": [
     "seed",
     "start(unlearned,original)",
@@ -83,7 +123,7 @@
       "sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb"
     },
     "template_sha256": "3840a71a2931b3064199610149eaa579cbcae156f806baea2ce679f8595b8d90",
-    "validation": "both validated; first submitted, remaining still unsubmitted"
+    "validation": "first and remaining snapshots verified and submitted; no CLI task-range override"
   },
   "selected_patch": {
     "source": "runs/rmu_sweep/gemma12b_refine_L8/L8_c4x_a10_lr5e-05",
@@ -113,9 +153,10 @@
     ],
     "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
     "latest_progress_commit": "30a1815",
-    "last_check_utc": "2026-11-04T20:09:16Z",
-    "last_result": "both baselines validated; first matrix task8434605 submitted; remaining23 not submitted",
-    "last_scheduler_check_utc": "2026-11-04T20:09:16Z"
+    "last_check_utc": "2026-11-04T21:25:46Z",
+    "last_result": "first run passed all gates; remaining array8435391 tasks2-24 submitted at tc2",
+    "last_scheduler_check_utc": "2026-11-04T21:25:46Z",
+    "last_action_utc": "2026-11-04T21:29:11.900018+00:00"
   },
   "controller_fixes": [
     {
@@ -124,5 +165,12 @@
       "fix": "execute submission controller through uv run --no-sync python (project Python3.12)",
       "compute_job_failure": false
     }
-  ]
+  ],
+  "first_run_gate": {
+    "passed": true,
+    "checks": "results/scc_phase6/first_run_checks.json",
+    "disk_preflight": "results/scc_phase6/disk_preflight.json",
+    "reported_to_user_before_submission": true,
+    "approved_at_utc": "2026-11-04T21:29:11.900018+00:00"
+  }
 }
