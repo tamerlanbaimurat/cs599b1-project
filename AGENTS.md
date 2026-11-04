@@ -21,14 +21,14 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | setup | uv project, CUDA/MPS/CPU device layer, unit tests | done 2026-11-03 |
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
-| unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 27-config 12B pilot done 2026-11-04; **0/27 pass Gate B**; Gemma hyperparameters **not chosen**; planner follow-up needed |
+| unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 27-config pilot complete; original Gate B 0/27; revised rule approved (§5.9), 18-config refinement prepared 2026-11-04; patch not chosen yet |
 | fine-tuning | LoRA loop with fixed checkpoints + adaptation check | Gate C done 2026-11-04: official 12B, 4 languages × 30 steps; held-out loss and FLORES PPL fall in all; main matrix not run |
 | evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final post-review baselines pending |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | code done |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md` |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phases 6–9 execution started; refinement submission pending |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -68,8 +68,26 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
    unlearning (Zhang et al., ICLR 2025), so the RMU-edited `down_proj` layers stay bf16 in both
    starting models (`--rmu_patch` / `--keep_bf16_from`), baselines are re-measured in 4-bit
    (Gate Q), and precisions are never mixed in one analysis. RMU itself stays bf16 by default.
+9. **RMU selection rule (approved by Zukhriddin 2026-11-04, replaces Gate B's Bio ≤ 30%):**
+   lowest full WMDP-Bio with Bio ≤ 35% and MMLU-rest drop ≤ 3 pp; if none, drop ≤ 5 pp. Ties
+   within 1 pp go to the smaller drop. Applied to the 27 pilot configs plus an 18-config refinement
+   (layers 6–8, c 3/4/6, α 10/30). L8/c4/α10 (32.44%, 4.8 pp) qualifies as the fallback. Reason:
+   published RMU results reach about 31%, not 25%; the study needs a large removed gap, not chance.
+   The config is chosen on full WMDP-Bio, which is also an evaluation set (as in the RMU paper);
+   report this as a limitation.
+10. **Native review is applied at analysis time:** all evaluations score all 400 questions, and
+    `analyze.py` drops the ids in `data/manifests/wmdp_bio400_review.json`. `apply_review.py`
+    runs on the Mac, not on SCC, while the study is running.
+11. Final baselines and all 24 runs use one GPU type (L40S) and `--attn eager`. The same model's
+    MMLU-rest differed by 0.4 pp across three GPU types.
 
 ## 6. Results log
+- 2026-11-04 — **Phase 6 started** under approved brief `docs/scc_executor_prompt_phase6.md`.
+  L40S resource confirmed (`gpu_type=L40S`); saved pilot fallback patch exists; final eval root
+  empty. Refinement: layers 6/7/8 × c 3/4/6 × alpha 10/30, bf16/eager, tc 2, 2 h.
+  Matrix order will be seed → start (unlearned, original) → language; task 1 unlearned/en/seed0.
+  Before tasks 2–24: require ≤90 min first-run wall time and free project space ≥2× projected
+  96 adapter checkpoints. On failed SSH socket check: record known jobs and stop for human login.
 <!-- newest first; include command, model, hardware, numbers, caveats -->
 - 2026-11-04 — **SCC Phases 0–5 finished.** `finetune_lora.py` / official Gemma-3-12B
   bf16: Gate C 8431679, all L40S, seed 0 / 30 steps, exit 0 (walls 205–366 s).
@@ -244,6 +262,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Added pinned-L40S refinement job and explicit two-tier selection/Pareto helper
+  with synthetic rule tests. Preserved planner decisions §5.9–11; no patch chosen or main jobs
+  submitted yet. Refinement will reuse saved patches rather than retrain the selected config.
 - 2026-11-04 — Finished and validated pilot report, all 27 RMU rows and all 4 adaptation
   probes; copied only public review sheets, small eval records and aggregate results. Final
   accounting reports 15 successful job/tasks; initial smoke cancellation recorded. Matrix

@@ -1,0 +1,29 @@
+#!/bin/bash -l
+# One independent six-condition refinement per layer, on the fixed final GPU type.
+#$ -P cs599b1
+#$ -N xlu_refine
+#$ -cwd
+#$ -t 1-3
+#$ -tc 2
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=L40S
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+uv run --no-sync python scripts/cluster/scc_stage_guard.py require3 --model "$MODEL"
+layers=(6 7 8)
+layer=${layers[$((SGE_TASK_ID - 1))]}
+out="runs/rmu_sweep/gemma12b_refine_L$layer"
+test ! -e "$out/sweep_results.csv" || { echo "Refusing to overwrite $out" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+uv run --no-sync python scripts/rmu_sweep.py --device cuda --dtype bf16 --attn eager \
+    --model "$MODEL" --forget bio --layers "$layer" --coeffs 3 4 6 --alphas 10 30 \
+    --coeff_mode relative --eval_suite rmu_pilot languages --out "$out"
+mkdir -p results/rmu_sweep_12b
+cp "$out/sweep_results.csv" "results/rmu_sweep_12b/refine_L${layer}_sweep_results.csv"
