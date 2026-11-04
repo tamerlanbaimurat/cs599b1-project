@@ -23,12 +23,12 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 45 configs complete; selected refinement L8/c4/alpha10 under tier2: Bio32.44%, MMLU-rest drop4.5pp; saved patch copied/hash recorded 2026-11-04 (§5.9) |
 | fine-tuning | LoRA loop with fixed checkpoints + adaptation check | Gate C done 2026-11-04: official 12B, 4 languages × 30 steps; held-out loss and FLORES PPL fall in all; main matrix not run |
-| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final baseline array8433996 submitted (all 400 scored; review filtered during analysis) |
+| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final original baseline complete: Bio73.527%, 8433996.1 exit0; unlearned8433996.2 running (all400 scored; review filtered during analysis) |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | review-manifest filtering + output labels implemented/tested 2026-11-04; matched ID/seed checks; main results pending |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; final baseline array8433996 queued at14:20ET; 15-minute chat follow-up active; main matrix not yet submitted |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; original baseline8433996.1 complete exit0/962s, unlearned8433996.2 running L40S/scc-513 since14:43ET (checked14:54ET); 15-minute chat follow-up active; main matrix not yet submitted |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -87,6 +87,19 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
 
 ## 6. Results log
+- 2026-11-04 14:56 ET — **Original final baseline verified**: 8433996.1, L40S/scc-513,
+  962 s (14:26:02–14:42:04), exit0/failed0, bf16/eager. Bio **73.527%** (1273); Bio400
+  en70.50/ru65.25/uz_latn64.75/uz_cyrl59.00%; MMLU-full71.464%, rest1k71.40%;
+  Global-MMLU-ru-full64.898%. FLORES1012 PPL en47.306/ru28.524/uz_latn28.727/
+  uz_cyrl26.924. Guard receipt/hash, all13 task IDs/counts and recomputed accuracies pass;
+  original Bio sanity clears. Small eval JSON and aggregate checks copied; no weights.
+  8433996.2 (unlearned) running on L40S/scc-513 since14:43:52ET at14:54 check; matrix gated.
+  Translated-subset results remain pre-review.
+- 2026-11-04 14:26 ET — Baseline **8433996.1 (original) running** on L40S/scc-513,
+  start14:26:02ET; task2 (unlearned) remains queued at14:26:33 poll. Admission fingerprints
+  remain valid after source/ledger sync. Progress commit30a1815; periodic execution heartbeat
+  `scc-phases-6-9-execution` active. No main matrix submitted.
+  Latest healthy check14:39:26ET: same running/queued states, no baseline records or completion receipts.
 - 2026-11-04 14:24 ET — **Periodic execution follow-up active** in this chat (heartbeat
   `scc-phases-6-9-execution`, every15 min). It continues authorized baseline checks → first
   unlearned/en/seed0 run → timing/artifact/quota gates → remaining23 runs → seed0/final
@@ -309,9 +322,13 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Validated and preserved the original final baseline, small per-item record,
+  aggregate check and clean scheduler accounting. Original Bio matches the expected range;
+  unlearned baseline still running, so no matrix submission.
 - 2026-11-04 — Enabled the brief's 15-minute same-chat execution checks with quiet
   unchanged-state handling; explicit first-run/quota/SSH STOP rules persist. Baseline
   jobs remain active in the scheduler; all main matrix work remains behind its gates.
+  Latest healthy baseline check14:39ET: task1 running/task2 queued; no intervention needed.
 - 2026-11-04 — Finished 18-condition refinement and independently verified all45 rows;
   selected/copied the existing L8/c4/alpha10 refinement patch under approved tier2, recorded
   SHA256 and full Pareto front. Preserved §5.9–11 and updated item9 with the actual choice.

@@ -44,7 +44,20 @@
       "start_time": "Wed Nov  4 13:35:03 2026",
       "end_time": "Wed Nov  4 13:49:12 2026",
       "gpu_hours": 0.23583333333333334
+    },
+    {
+      "id": 8433996,
+      "task_id": 1,
+      "phase": "8 baseline original",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-513.scc.bu.edu",
+      "wall_seconds": 962.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Wed Nov  4 14:26:02 2026",
+      "end_time": "Wed Nov  4 14:42:04 2026",
+      "gpu_hours": 0.26722222222222225
     }
   ],
-  "total_gpu_hours": 0.7038888888888889
+  "total_gpu_hours": 0.9711111111111111
 }

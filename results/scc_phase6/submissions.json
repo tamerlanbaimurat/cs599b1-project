@@ -26,12 +26,20 @@
     },
     "submitted_at_utc": "2026-11-04T18:55:40Z",
     "source_commit": "b727e4a",
-    "last_known_state": "queued tasks1/2; no completion receipts",
+    "last_known_state": {
+      "1": "completed exit0 failed0,962s, Bio73.5271%, L40S/scc-513",
+      "2": "running L40S/scc-513 since2026-11-04 14:43:52ET"
+    },
     "gpu_type": "L40S",
     "h_rt": "02:00:00",
     "concurrency": 2,
-    "last_checked_utc": "2026-11-04T19:20:13.240721Z",
-    "initial_queue_deadline_utc": "2026-11-05T00:55:40Z"
+    "last_checked_utc": "2026-11-04T19:54:18Z",
+    "initial_queue_deadline_utc": "2026-11-05T00:55:40Z",
+    "completion_receipts": [
+      "baseline-original"
+    ],
+    "original_validated_utc": "2026-11-04T19:55:00.734796Z",
+    "original_sanity_passed": true
   },
   "matrix_first": null,
   "matrix_remaining": null,
@@ -88,6 +96,9 @@
       "free project space below2x96-checkpoint estimate",
       "complete final report"
     ],
-    "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped"
+    "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
+    "latest_progress_commit": "30a1815",
+    "last_check_utc": "2026-11-04T19:54:18Z",
+    "last_result": "original baseline completed and verified; unlearned baseline running; no matrix submitted"
   }
 }
