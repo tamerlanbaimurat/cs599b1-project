@@ -13,8 +13,13 @@
       8
     ],
     "submitted_at_utc": "2026-11-04T18:11:35Z",
-    "last_known_state": "submitted",
-    "source_commit": "c53b777"
+    "last_known_state": {
+      "1": "running L40S/scc-502 since13:17:04ET",
+      "2": "running L40S/scc-504 since13:19:24ET",
+      "3": "queued"
+    },
+    "source_commit": "c53b777",
+    "last_checked_utc": "2026-11-04T18:21:43Z"
   },
   "baselines": null,
   "matrix_first": null,
@@ -24,5 +29,6 @@
     "start(unlearned,original)",
     "lang(en,ru,uz_latn,uz_cyrl)"
   ],
-  "ssh_failure_action": "stop and request human reconnect; do not retry or classify as compute failure"
+  "ssh_failure_action": "stop and request human reconnect; do not retry or classify as compute failure",
+  "matrix_submission_note": "OGS rejects duplicate -t from CLI+script; use audited script snapshots with exactly one task-range directive (1 or 2-24). Both ranges validated."
 }

@@ -83,6 +83,11 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
 
 ## 6. Results log
+- 2026-11-04 13:21 ET — Refinement 8433363 tasks 1/2 running on L40S/scc-502 and
+  L40S/scc-504 (started 13:17:04 / 13:19:24); task 3 queued. SCC CPU tests 82/82 in 145 s.
+  Hardened final admission to bind the selected 45-config patch SHA256 and verify all
+  train/held-out paired IDs, zero truncation and identical same-seed sample order. Added
+  verified 42-record seed-0 snapshot so previews cannot read concurrent later-seed writes.
 - 2026-11-04 13:11 ET — **Refinement array submitted: 8433363.1–3**, official Gemma-3-12B,
   bf16/eager, L40S-only, 2 h, tc 2; task layers 6/7/8 (six configs each). Source commit c53b777;
   scheduler verification passed. Jobs last known submitted; no results yet. Final-stage code
@@ -207,6 +212,13 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- OGS/GE 2011.11p1 rejects a command-line `-t` override when the script already has a
+  `#$ -t` directive ("Unknown option -t 1"). For first task / remaining matrix, create an
+  audited submission snapshot changing that single directive to 1 / 2-24, then submit it
+  without another `-t`. Both ranges passed `qsub -w v`; no matrix was submitted by validation.
+- The agreement checker currently has no attention flag and hardcodes SDPA. The optional
+  eager/unlearned agreement rerun is skipped per the Phase 6 brief; pilot SDPA agreement
+  does not certify eager agreement.
 - `rmu_sweep.py`'s automatic `best` field only enforces its utility budget; it need not satisfy
   Bio ≤30%. It is not an approved patch selection. Gate B uses both screens and the sweep's
   own original baseline. Also match attention backends in future final baselines/checkpoints:
@@ -270,6 +282,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Selected-patch hash and saved configuration/header checks; strict paired
+  training coverage; stable seed-0 snapshot and verified final-analysis CPU job; aggregate
+  Phase 6–9 report tooling with per-seed completeness, quota and first-task tables.
 - 2026-11-04 — Review-aware analysis, seed-major unlearned-first matrix, L40S baseline/
   matrix jobs, final output admission and completion guards, explicit bf16/eager provenance,
   first-task time barrier, project quota/filesystem check against 2×96 adapter checkpoint bytes.

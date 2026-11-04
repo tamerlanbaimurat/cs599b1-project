@@ -18,6 +18,8 @@ from pathlib import Path
 
 ADMISSION = Path('runs/scc_status/final_admission')
 EVAL = Path('runs/evals')
+SELECTED_PATCH = Path('runs/rmu/gemma12b_bio/rmu_patch.safetensors')
+SELECTION = Path('results/scc_phase6/selection.json')
 LANGS = ('en', 'ru', 'uz_latn', 'uz_cyrl')
 STARTS = ('unlearned', 'original')
 STEPS = (0, 10, 30, 100, 300)
@@ -58,7 +60,7 @@ def create(path, data):
 
 
 def inputs(patch):
-    paths = {str(Path(patch)), *TASK_PATHS.values()}
+    paths = {str(Path(patch)), str(SELECTION), *TASK_PATHS.values()}
     paths.update(f'data/alpaca/{lang}/{split}.jsonl' for lang in LANGS for split in ('train', 'heldout'))
     paths.update(f'data/raw/flores200/flores200_dataset/devtest/{code}.devtest'
                  for code in ('eng_Latn', 'rus_Cyrl', 'uzn_Latn'))
@@ -91,8 +93,51 @@ def load_receipt(model, patch):
     receipt = read(ADMISSION / 'receipt.json')
     require(receipt.get('schema') == 1 and receipt.get('model') == model
             and receipt.get('patch') == str(Path(patch)), 'admission model or patch mismatch')
+    validate_selection(patch)
     require(receipt.get('fingerprints') == inputs(patch), 'admitted input, patch, or code fingerprint changed')
     return receipt
+
+
+def validate_selection(patch):
+    require(Path(patch) == SELECTED_PATCH, 'final admission requires the canonical selected patch path')
+    selection = read(SELECTION)
+    require(selection.get('n_configs') == 45 and isinstance(selection.get('chosen'), dict)
+            and bool(selection['chosen']), f'{SELECTION}: incomplete 45-configuration selection')
+    require(selection.get('patch_sha256') == sha(SELECTED_PATCH),
+            f'{SELECTION}: selected patch SHA-256 mismatch')
+
+
+def validate_alpaca_ids():
+    for split, n in (('train', 1000), ('heldout', 200)):
+        canonical = None
+        for lang in LANGS:
+            path = Path(f'data/alpaca/{lang}/{split}.jsonl')
+            with path.open(encoding='utf-8') as f:
+                ids = [json.loads(line)['id'] for line in f if line.strip()]
+            require(len(ids) == n and all(isinstance(i, str) and i for i in ids)
+                    and len(set(ids)) == n, f'{path}: expected {n} unique IDs')
+            if canonical is None:
+                canonical = ids
+            else:
+                require(ids == canonical, f'{path}: IDs or order differ from English')
+
+
+def validate_first_examples(summary, task):
+    _, _, seed = matrix(task)
+    first = summary.get('first_example_ids')
+    require(isinstance(first, list) and len(first) == 32
+            and all(isinstance(i, str) and i for i in first), 'training summary: missing first 32 example IDs')
+    for other in range(24):
+        if other == task or matrix(other)[2] != seed:
+            continue
+        done = ADMISSION / 'done' / f'matrix-{other}.json'
+        if not done.exists():
+            continue
+        start, lang, other_seed = matrix(other)
+        path = Path(f'runs/ft/{start}/{lang}/seed{other_seed}/train_summary.json')
+        require(read(done).get('summary_sha256') == sha(path), f'{path}: completed summary changed')
+        require(read(path).get('first_example_ids') == first,
+                f'{path}: first example IDs differ for the same seed')
 
 
 def task_ids(path):
@@ -228,7 +273,13 @@ def finish(kind, value, model, patch):
         out = Path(f'runs/ft/{start}/{lang}/seed{seed}')
         summary = read(out / 'train_summary.json')
         require(summary.get('config', {}).get('max_steps') == 300, f'{out}: incomplete summary')
+        validate_first_examples(summary, int(value))
         info = read(out / 'run_info.json')
+        for stat_key, n in (('train_token_stats', 1000), ('heldout_token_stats', 200)):
+            stats = info.get(stat_key, {})
+            require(stats.get('n_rows') == n and stats.get('n_examples') == n
+                    and stats.get('n_truncated') == 0 and stats.get('truncated_ids') == []
+                    and stats.get('dropped_ids') == [], f'{out}: {stat_key} has missing or truncated examples')
         args = info.get('meta', {}).get('args', {})
         hw = info.get('meta', {}).get('hardware', {})
         require(args.get('attn') == 'eager' and args.get('dtype') == 'bf16'
@@ -268,6 +319,8 @@ def main():
     if args.action == 'init':
         require(args.model == 'google/gemma-3-12b-it', 'final admission requires the official 12B model')
         require(not any(EVAL.rglob('*.json')), f'{EVAL}: existing evaluation records; refuse admission')
+        validate_selection(args.patch)
+        validate_alpaca_ids()
         fingerprints = inputs(args.patch)
         ADMISSION.mkdir(parents=True, exist_ok=False)
         create(ADMISSION / 'receipt.json', {'schema': 1, 'model': args.model, 'patch': str(Path(args.patch)),

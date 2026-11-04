@@ -1,0 +1,29 @@
+#!/bin/bash -l
+# ANALYSIS_SLICE=seed0 or final; submit from checkout root with logs/ already present.
+#$ -P cs599b1
+#$ -N xlu_analysis
+#$ -cwd
+#$ -l h_rt=00:30:00
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+PATCH=${PATCH:-runs/rmu/gemma12b_bio/rmu_patch.safetensors}
+ANALYSIS_SLICE=${ANALYSIS_SLICE:-seed0}
+case "$ANALYSIS_SLICE" in
+    seed0)
+        uv run --no-sync python scripts/cluster/scc_prepare_analysis.py --mode seed0 --model "$MODEL" --patch "$PATCH"
+        uv run --no-sync python scripts/analyze.py --evals_root runs/evals_seed0_snapshot --out results/analysis_seed0_preview
+        ;;
+    final)
+        uv run --no-sync python scripts/cluster/scc_prepare_analysis.py --mode final --model "$MODEL" --patch "$PATCH"
+        uv run --no-sync python scripts/analyze.py --out results/analysis
+        uv run --no-sync python scripts/cluster/scc_phase6_report.py --require_complete
+        ;;
+    *)
+        echo 'ANALYSIS_SLICE must be seed0 or final.' >&2
+        exit 1
+        ;;
+esac

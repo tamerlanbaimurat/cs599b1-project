@@ -13,6 +13,7 @@ import itertools
 import json
 import math
 import shutil
+import struct
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -72,6 +73,7 @@ def load_rows(root: Path) -> list[dict]:
             for original in source:
                 row = {'sweep': sweep, 'tag': original['tag'], 'layer': int(original['layer']),
                        'coeff_relative': float(original['coeff']), 'alpha': float(original['alpha']),
+                       'coeff_abs': float(original['coeff_abs']),
                        'lr': float(original['lr']), 'run_status': original['status']}
                 if row['run_status'] not in ('ok', 'diverged'):
                     raise ValueError(f'{path}: unknown status {row["run_status"]}')
@@ -102,6 +104,34 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def validate_saved(source: Path, chosen: dict) -> dict:
+    """Check saved numeric configuration and safetensors header without loading weights."""
+    log = json.loads((source / 'rmu_log.json').read_text())
+    cfg = log['config']
+    if (cfg['layer_id'] != chosen['layer'] or cfg['alpha'] != chosen['alpha']
+            or cfg['lr'] != chosen['lr']
+            or not math.isclose(cfg['steering_coeff'], chosen['coeff_abs'], rel_tol=1e-12)):
+        raise ValueError('Saved patch config does not match selected row')
+    for column, task in TASKS.items():
+        if not math.isclose(log['eval'][task] * 100, chosen[column], abs_tol=0.011):
+            raise ValueError(f'Saved patch evaluation differs on {task}')
+    with (source / 'rmu_patch.safetensors').open('rb') as f:
+        header_size = struct.unpack('<Q', f.read(8))[0]
+        if not 0 < header_size < 16 * 1024 * 1024:
+            raise ValueError('Invalid patch header size')
+        header = json.loads(f.read(header_size))
+    metadata = header.get('__metadata__', {})
+    if (metadata.get('base_model') != 'google/gemma-3-12b-it' or metadata.get('forget') != 'bio'
+            or metadata.get('trained_with_quant') != 'none'
+            or json.loads(metadata.get('rmu_config', '{}')) != cfg):
+        raise ValueError('Saved patch metadata differs from log or final model/precision')
+    layers = cfg.get('update_layer_ids') or list(range(max(0, chosen['layer'] - 2), chosen['layer'] + 1))
+    expected = {f'layers.{layer}.mlp.down_proj.weight' for layer in layers}
+    if set(header) - {'__metadata__'} != expected:
+        raise ValueError('Saved patch tensor keys differ from selected update layers')
+    return log
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root', type=Path, default=Path('.'))
@@ -126,13 +156,7 @@ def main() -> None:
                         'Pilot conditions used mixed GPU types; refinement/baselines/matrix use L40S.'],
     }
     if args.copy_patch:
-        log = json.loads((source / 'rmu_log.json').read_text())
-        cfg = log['config']
-        if cfg['layer_id'] != chosen['layer'] or cfg['alpha'] != chosen['alpha'] or cfg['lr'] != chosen['lr']:
-            raise ValueError('Saved patch config does not match selected row')
-        for column, task in TASKS.items():
-            if not math.isclose(log['eval'][task] * 100, chosen[column], abs_tol=0.011):
-                raise ValueError(f'Saved patch evaluation differs on {task}')
+        validate_saved(source, chosen)
         target = root / 'runs/rmu/gemma12b_bio'
         target.mkdir(parents=True, exist_ok=False)
         for name in ('rmu_patch.safetensors', 'rmu_log.json'):

@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import itertools
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 GUARD_PATH = ROOT / 'scripts/cluster/scc_final_guard.py'
@@ -39,7 +42,8 @@ def seed(root):
     for lang, split in itertools.product(guard.LANGS, ('train', 'heldout')):
         p = root / f'data/alpaca/{lang}/{split}.jsonl'
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text('{"id":"one"}\n', encoding='utf-8')
+        n = 1000 if split == 'train' else 200
+        p.write_text(''.join(json.dumps({'id': f'example-{i}'}) + '\n' for i in range(n)), encoding='utf-8')
     for code in ('eng_Latn', 'rus_Cyrl', 'uzn_Latn'):
         p = root / f'data/raw/flores200/flores200_dataset/devtest/{code}.devtest'
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -50,6 +54,8 @@ def seed(root):
         p = root / file
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text('fixture', encoding='utf-8')
+    write(root, 'results/scc_phase6/selection.json',
+          {'n_configs': 45, 'chosen': {'layer': 8}, 'patch_sha256': hashlib.sha256(b'fixture').hexdigest()})
 
 
 def record(start, lang=None, seed=None, step=0):
@@ -103,11 +109,19 @@ def test_matrix_and_baseline_lifecycle_with_collisions(tmp_path):
             write(tmp_path, f'runs/ft/unlearned/en/seed0/checkpoint-{step}/adapter_config.json', {})
             p = tmp_path / f'runs/ft/unlearned/en/seed0/checkpoint-{step}/adapter_model.safetensors'
             p.write_bytes(b'adapter')
-    write(tmp_path, 'runs/ft/unlearned/en/seed0/train_summary.json', {'config': {'max_steps': 300}})
-    write(tmp_path, 'runs/ft/unlearned/en/seed0/run_info.json',
-          {'full_wall_seconds': 100, 'meta': {'args': {'attn': 'eager', 'dtype': 'bf16', 'model': MODEL,
+    write(tmp_path, 'runs/ft/unlearned/en/seed0/train_summary.json',
+          {'config': {'max_steps': 300}, 'first_example_ids': [f'example-{i}' for i in range(32)]})
+    info = {'full_wall_seconds': 100,
+           'train_token_stats': {'n_rows': 1000, 'n_examples': 1000, 'n_truncated': 0, 'truncated_ids': [], 'dropped_ids': []},
+           'heldout_token_stats': {'n_rows': 200, 'n_examples': 200, 'n_truncated': 0, 'truncated_ids': [], 'dropped_ids': []},
+           'meta': {'args': {'attn': 'eager', 'dtype': 'bf16', 'model': MODEL,
                                                         'rmu_patch': PATCH, 'lang': 'en', 'seed': 0},
-                                               'hardware': {'device': 'cuda', 'gpu': 'NVIDIA L40S'}}})
+                                               'hardware': {'device': 'cuda', 'gpu': 'NVIDIA L40S'}}}
+    info['heldout_token_stats']['n_truncated'] = 1
+    write(tmp_path, 'runs/ft/unlearned/en/seed0/run_info.json', info)
+    call(tmp_path, 'matrix-finish', '--task-id', '0', job='103', ok=False)
+    info['heldout_token_stats']['n_truncated'] = 0
+    write(tmp_path, 'runs/ft/unlearned/en/seed0/run_info.json', info)
     call(tmp_path, 'matrix-finish', '--task-id', '0', job='103')
     call(tmp_path, 'matrix-start', '--task-id', '0', job='105')  # safe --skip_done path
     call(tmp_path, 'approve-first', ok=False)
@@ -130,3 +144,41 @@ def test_failed_claim_requires_inspection_and_empty_paths(tmp_path):
     (tmp_path / 'runs/evals/base/original.json').unlink()
     call(tmp_path, 'release', '--start', 'original', '--confirm-job-finished')
     call(tmp_path, 'baseline-start', '--start', 'original', job='101')
+
+
+def test_refuse_wrong_patch_and_mismatched_alpaca_ids(tmp_path):
+    seed(tmp_path)
+    selection = tmp_path / 'results/scc_phase6/selection.json'
+    original = selection.read_text()
+    write(tmp_path, 'results/scc_phase6/selection.json', {'n_configs': 45, 'chosen': {'layer': 8}, 'patch_sha256': '0' * 64})
+    call(tmp_path, 'init', ok=False)
+    selection.write_text(original)
+    path = tmp_path / 'data/alpaca/ru/heldout.jsonl'
+    lines = path.read_text().splitlines()
+    lines[0], lines[1] = lines[1], lines[0]
+    path.write_text('\n'.join(lines) + '\n')
+    call(tmp_path, 'init', ok=False)
+
+
+def test_receipt_rejects_changed_selection(tmp_path):
+    seed(tmp_path)
+    call(tmp_path, 'init')
+    selection = tmp_path / 'results/scc_phase6/selection.json'
+    data = json.loads(selection.read_text())
+    data['chosen']['layer'] = 7
+    selection.write_text(json.dumps(data))
+    call(tmp_path, 'baseline-start', '--start', 'original', ok=False)
+
+
+def test_same_seed_first_examples_must_match_completed_runs(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    first = [f'example-{i}' for i in range(32)]
+    summary = {'first_example_ids': first}
+    path = 'runs/ft/unlearned/en/seed0/train_summary.json'
+    write(tmp_path, path, summary)
+    write(tmp_path, 'runs/scc_status/final_admission/done/matrix-0.json',
+          {'summary_sha256': hashlib.sha256((tmp_path / path).read_bytes()).hexdigest()})
+    guard.validate_first_examples(summary, 1)
+    with pytest.raises(ValueError, match='first example IDs differ'):
+        guard.validate_first_examples({'first_example_ids': list(reversed(first))}, 1)
+    guard.validate_first_examples({'first_example_ids': list(reversed(first))}, 8)  # different seed
