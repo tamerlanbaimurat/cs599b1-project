@@ -13,13 +13,10 @@
       8
     ],
     "submitted_at_utc": "2026-11-04T18:11:35Z",
-    "last_known_state": {
-      "1": "running L40S/scc-502 since13:17:04ET",
-      "2": "running L40S/scc-504 since13:19:24ET",
-      "3": "queued"
-    },
+    "last_known_state": "completed all3 tasks exit0 failed0",
     "source_commit": "c53b777",
-    "last_checked_utc": "2026-11-04T18:21:43Z"
+    "last_checked_utc": "2026-11-04T18:52:59.418434+00:00",
+    "completed_configurations": 18
   },
   "baselines": null,
   "matrix_first": null,
@@ -30,5 +27,32 @@
     "lang(en,ru,uz_latn,uz_cyrl)"
   ],
   "ssh_failure_action": "stop and request human reconnect; do not retry or classify as compute failure",
-  "matrix_submission_note": "OGS rejects duplicate -t from CLI+script; use audited script snapshots with exactly one task-range directive (1 or 2-24). Both ranges validated."
+  "matrix_submission_note": "OGS rejects duplicate -t from CLI+script; use audited script snapshots with exactly one task-range directive (1 or 2-24). Both ranges validated.",
+  "validated_code_commit": "68c2d27",
+  "cpu_tests": {
+    "local_passed": 88,
+    "scc_passed": 88,
+    "scc_seconds": 122.94
+  },
+  "matrix_script_snapshots": {
+    "first": {
+      "path": "runs/scc_submissions/matrix_first.qsub",
+      "tasks": "1",
+      "sha256": "daa53187a7254a169ff56df99e125c038ae58459fb23bf3ef4ca9da77f6a28d7"
+    },
+    "remaining": {
+      "path": "runs/scc_submissions/matrix_remaining.qsub",
+      "tasks": "2-24",
+      "sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb"
+    },
+    "template_sha256": "3840a71a2931b3064199610149eaa579cbcae156f806baea2ce679f8595b8d90",
+    "validation": "both qsub -w v passed; neither submitted"
+  },
+  "selected_patch": {
+    "source": "runs/rmu_sweep/gemma12b_refine_L8/L8_c4x_a10_lr5e-05",
+    "path": "runs/rmu/gemma12b_bio/rmu_patch.safetensors",
+    "sha256": "f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0",
+    "log_sha256": "98c8077e42af8a83dba29fb43624a8595d85f59ffb5dc2a8ecd262a09fc59c7a",
+    "tier": 2
+  }
 }
