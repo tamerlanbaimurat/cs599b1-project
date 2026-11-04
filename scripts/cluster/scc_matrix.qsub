@@ -1,6 +1,6 @@
 #!/bin/bash -l
 # Submit from checkout root after creating logs/. Gate Q is required before QUANT=4bit.
-# Pilot proposal: resolve Gate B and native review before submitting this matrix.
+# Run task 1 alone first; remaining tasks require its reviewed safety/time check.
 #$ -P cs599b1
 #$ -N xlu_matrix
 #$ -cwd
@@ -10,6 +10,7 @@
 #$ -l gpus=1
 #$ -l gpu_c=8.0
 #$ -l gpu_memory=48G
+#$ -l gpu_type=L40S
 #$ -pe omp 4
 #$ -j y
 #$ -o logs/
@@ -18,5 +19,10 @@ source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.
 MODEL=${MODEL:-google/gemma-3-12b-it}
 PATCH=${PATCH:-runs/rmu/gemma12b_bio/rmu_patch.safetensors}
 QUANT=${QUANT:-none}
+test "$QUANT" = none || { echo 'Final admission permits bf16 only.' >&2; exit 1; }
+uv run --no-sync python scripts/cluster/scc_final_guard.py matrix-start --task-id "$((SGE_TASK_ID - 1))" \
+    --model "$MODEL" --patch "$PATCH"
 uv run --no-sync python scripts/run_matrix.py --model "$MODEL" --rmu_patch "$PATCH" --quant "$QUANT" \
-    --task_id "$((SGE_TASK_ID - 1))" --skip_done -- --device cuda --grad_ckpt --micro_batch_size 2 --attn eager
+    --task_id "$((SGE_TASK_ID - 1))" --skip_done -- --device cuda --dtype bf16 --grad_ckpt --micro_batch_size 2 --attn eager
+uv run --no-sync python scripts/cluster/scc_final_guard.py matrix-finish --task-id "$((SGE_TASK_ID - 1))" \
+    --model "$MODEL" --patch "$PATCH"

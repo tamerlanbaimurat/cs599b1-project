@@ -102,7 +102,8 @@ def main() -> None:
         else:
             path = record_path(tag["start"], tag["ft_lang"], tag["seed"], tag["step"], root=Path(args.evals_root))
         save_record(path, tag, tasks=res, ppl=ppl, base_model=args.model, rmu_patch=args.rmu_patch, adapter=adapter,
-                    engine=args.engine, hardware=hw, quant=normalize_quant(args.quant))
+                    engine=args.engine, hardware=hw, quant=normalize_quant(args.quant),
+                    attn=args.attn, dtype=str(dtype).removeprefix("torch."))
         log.info("%s -> %s %s", tag, summarize(res), {k: round(v["ppl"], 2) for k, v in ppl.items()})
         empty_cache(device)
 

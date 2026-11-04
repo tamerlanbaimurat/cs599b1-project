@@ -26,21 +26,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-from xlu.constants import LANGS, RUNS_DIR, SEEDS, START_MODELS
+from xlu.constants import LANGS, RUNS_DIR, SEEDS
 from xlu.quant import QUANT_CHOICES, normalize_quant, variant_suffix
 
 SCRIPT = Path(__file__).resolve().parent / "finetune_lora.py"
 
 
 def matrix(starts, langs, seeds) -> list[tuple[str, str, int]]:
-    return list(itertools.product(starts, langs, seeds))
+    return [(start, lang, seed) for seed, start, lang in itertools.product(seeds, starts, langs)]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", required=True)
     ap.add_argument("--rmu_patch", required=True)
-    ap.add_argument("--starts", nargs="+", default=list(START_MODELS))
+    ap.add_argument("--starts", nargs="+", default=["unlearned", "original"])
     ap.add_argument("--langs", nargs="+", default=list(LANGS))
     ap.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
     ap.add_argument("--task_id", type=int, default=None, help="run only this index of the matrix (job arrays)")

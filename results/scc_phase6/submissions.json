@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "model": "google/gemma-3-12b-it",
+  "gpu_type": "L40S",
+  "precision": "bf16",
+  "attention": "eager",
+  "refinement": {
+    "job_id": 8433363,
+    "tasks": "1-3",
+    "layers": [
+      6,
+      7,
+      8
+    ],
+    "submitted_at_utc": "2026-11-04T18:11:35Z",
+    "last_known_state": "submitted",
+    "source_commit": "c53b777"
+  },
+  "baselines": null,
+  "matrix_first": null,
+  "matrix_remaining": null,
+  "matrix_order": [
+    "seed",
+    "start(unlearned,original)",
+    "lang(en,ru,uz_latn,uz_cyrl)"
+  ],
+  "ssh_failure_action": "stop and request human reconnect; do not retry or classify as compute failure"
+}

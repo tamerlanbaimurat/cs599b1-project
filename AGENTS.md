@@ -21,14 +21,14 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | setup | uv project, CUDA/MPS/CPU device layer, unit tests | done 2026-11-03 |
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
-| unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 27-config pilot complete; original Gate B 0/27; revised rule approved (§5.9), 18-config refinement prepared 2026-11-04; patch not chosen yet |
+| unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 27-config pilot complete; original Gate B 0/27; revised rule approved (§5.9), 18-config refinement submitted as 8433363 on L40S 2026-11-04; patch not chosen yet |
 | fine-tuning | LoRA loop with fixed checkpoints + adaptation check | Gate C done 2026-11-04: official 12B, 4 languages × 30 steps; held-out loss and FLORES PPL fall in all; main matrix not run |
 | evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final post-review baselines pending |
-| analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | code done |
+| analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | review-manifest filtering + output labels implemented/tested 2026-11-04; matched ID/seed checks; main results pending |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phases 6–9 execution started; refinement submission pending |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phases 6–9 active: refinement array 8433363 submitted; final baseline/matrix admission code tested |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -77,11 +77,17 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
    report this as a limitation.
 10. **Native review is applied at analysis time:** all evaluations score all 400 questions, and
     `analyze.py` drops the ids in `data/manifests/wmdp_bio400_review.json`. `apply_review.py`
-    runs on the Mac, not on SCC, while the study is running.
+    runs on the Mac, not on SCC, while the study is running. Filtering now recomputes acc/n
+    before all analysis outputs; absent manifest is explicitly pre-review.
 11. Final baselines and all 24 runs use one GPU type (L40S) and `--attn eager`. The same model's
-    MMLU-rest differed by 0.4 pp across three GPU types.
+    MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
 
 ## 6. Results log
+- 2026-11-04 13:11 ET — **Refinement array submitted: 8433363.1–3**, official Gemma-3-12B,
+  bf16/eager, L40S-only, 2 h, tc 2; task layers 6/7/8 (six configs each). Source commit c53b777;
+  scheduler verification passed. Jobs last known submitted; no results yet. Final-stage code
+  now has review filtering, unlearned-first seed ordering, clean admission/target guards,
+  first-task approval barrier and 96-checkpoint disk preflight. Baselines/matrix not submitted.
 - 2026-11-04 — **Phase 6 started** under approved brief `docs/scc_executor_prompt_phase6.md`.
   L40S resource confirmed (`gpu_type=L40S`); saved pilot fallback patch exists; final eval root
   empty. Refinement: layers 6/7/8 × c 3/4/6 × alpha 10/30, bf16/eager, tc 2, 2 h.
@@ -216,10 +222,12 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   Use `bash scripts/cluster/scc_sync.sh` (root-anchored filters, BatchMode SSH); dry-run first.
 - SCC jobs need `-cwd`, existing `logs/`, the `cs599b1` project, and `uv run --no-sync`.
   Current arrays cap concurrency at 2 (shared queue limit). Pre-download models once before arrays.
-- `analyze.py` does **not** filter to human-reviewed IDs, and `save_record` merges existing
-  task entries. Generate all final baseline/checkpoint records after `apply_review.py` in clean
-  roots. LoRA token statistics now list truncated/dropped IDs; check cross-language coverage
-  before the main matrix. Gate C smoke evaluations do not measure full-final-suite throughput.
+- Phase 6 changes the earlier review workflow: `analyze.py --review_manifest` filters
+  `wmdp_bio400*` in memory and recomputes acc/n before all outputs. Do not run `apply_review.py`
+  on SCC; all 400 items stay scored during compute. `save_record` merges task entries, so final
+  jobs use an empty-root admission plus exclusive target claims and input/patch/code hashes.
+  LoRA token statistics list truncation/drop IDs; matched coverage is checked for analysis.
+  Gate C smoke evaluations do not measure full-final-suite throughput.
 - **Gemma-3 4B/12B are multimodal** (`Gemma3ForConditionalGeneration`). Decoder layers path
   differs by transformers version → always `xlu.modeling.get_decoder_layers`. LoRA targets are a
   regex restricted to the text decoder (vision tower excluded). transformers < 5 required
@@ -262,6 +270,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Review-aware analysis, seed-major unlearned-first matrix, L40S baseline/
+  matrix jobs, final output admission and completion guards, explicit bf16/eager provenance,
+  first-task time barrier, project quota/filesystem check against 2×96 adapter checkpoint bytes.
+  Synthetic tests cover filtering, unchanged run set, collisions/provenance and disk threshold.
 - 2026-11-04 — Added pinned-L40S refinement job and explicit two-tier selection/Pareto helper
   with synthetic rule tests. Preserved planner decisions §5.9–11; no patch chosen or main jobs
   submitted yet. Refinement will reuse saved patches rather than retrain the selected config.

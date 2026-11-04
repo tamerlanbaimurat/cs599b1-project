@@ -1,0 +1,27 @@
+#!/bin/bash -l
+# Two independent tasks, admitted together after a clean one-time preflight.
+#$ -P cs599b1
+#$ -N xlu_finalbase
+#$ -cwd
+#$ -t 1-2
+#$ -tc 2
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=L40S
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+PATCH=${PATCH:-runs/rmu/gemma12b_bio/rmu_patch.safetensors}
+starts=(original unlearned)
+start=${starts[$((SGE_TASK_ID - 1))]}
+uv run --no-sync python scripts/cluster/scc_final_guard.py baseline-start --start "$start" --model "$MODEL" --patch "$PATCH"
+patch_args=()
+if [[ "$start" == unlearned ]]; then patch_args=(--rmu_patch "$PATCH"); fi
+uv run --no-sync python scripts/evaluate.py --model "$MODEL" "${patch_args[@]}" \
+    --device cuda --dtype bf16 --suite final --ppl_langs en ru uz_latn uz_cyrl --attn eager
+uv run --no-sync python scripts/cluster/scc_final_guard.py baseline-finish --start "$start" --model "$MODEL" --patch "$PATCH"
