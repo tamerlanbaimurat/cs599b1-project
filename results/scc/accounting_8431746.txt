@@ -1,0 +1,43 @@
+==============================================================
+qname        y
+hostname     scc-ya4.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_report
+jobnumber    8431746
+taskid       undefined
+account      sge
+priority     0
+qsub_time    Wed Nov  4 10:42:38 2026
+start_time   Wed Nov  4 12:00:07 2026
+end_time     Wed Nov  4 12:00:09 2026
+granted_pe   NONE
+slots        1
+failed       0
+exit_status  0
+ru_wallclock 2
+ru_utime     0.502
+ru_stime     0.334
+ru_maxrss    40208
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    21260
+ru_majflt    365
+ru_nswap     0
+ru_inblock   78456
+ru_oublock   256
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     2270
+ru_nivcsw    69
+cpu          0.836
+mem          0.014
+io           0.007
+iow          0.000
+maxvmem      287.141M
+arid         undefined

@@ -1,0 +1,129 @@
+==============================================================
+qname        rp6k
+hostname     scc-701.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_rmu
+jobnumber    8431678
+taskid       1
+account      sge
+priority     0
+qsub_time    Wed Nov  4 10:35:31 2026
+start_time   Wed Nov  4 10:51:05 2026
+end_time     Wed Nov  4 11:04:02 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 777
+ru_utime     546.388
+ru_stime     191.153
+ru_maxrss    6117592
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    2295181
+ru_majflt    347
+ru_nswap     0
+ru_inblock   463944
+ru_oublock   8451088
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     125530
+ru_nivcsw    1405
+cpu          737.540
+mem          72133.763
+io           4.616
+iow          0.000
+maxvmem      122.241G
+arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-504.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_rmu
+jobnumber    8431678
+taskid       3
+account      sge
+priority     0
+qsub_time    Wed Nov  4 10:35:31 2026
+start_time   Wed Nov  4 11:06:26 2026
+end_time     Wed Nov  4 11:30:03 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 1417
+ru_utime     897.891
+ru_stime     369.613
+ru_maxrss    6079308
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    6052363
+ru_majflt    108856
+ru_nswap     0
+ru_inblock   50820816
+ru_oublock   6222528
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     232824
+ru_nivcsw    1574
+cpu          1267.504
+mem          67062.503
+io           3.163
+iow          0.000
+maxvmem      61.422G
+arid         undefined
+==============================================================
+qname        a40
+hostname     scc-211.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_rmu
+jobnumber    8431678
+taskid       2
+account      sge
+priority     0
+qsub_time    Wed Nov  4 10:35:31 2026
+start_time   Wed Nov  4 10:54:56 2026
+end_time     Wed Nov  4 11:37:39 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 2563
+ru_utime     1700.513
+ru_stime     700.564
+ru_maxrss    6088168
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    5080856
+ru_majflt    111405
+ru_nswap     0
+ru_inblock   50895896
+ru_oublock   6222952
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     297886
+ru_nivcsw    2919
+cpu          2401.077
+mem          124310.880
+io           3.162
+iow          0.000
+maxvmem      62.421G
+arid         undefined

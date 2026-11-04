@@ -21,14 +21,14 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | setup | uv project, CUDA/MPS/CPU device layer, unit tests | done 2026-11-03 |
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
-| unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | code done; Gemma hyperparameters **not chosen yet** |
-| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | code done |
+| unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 27-config 12B pilot done 2026-11-04; **0/27 pass Gate B**; Gemma hyperparameters **not chosen**; planner follow-up needed |
+| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | Gate C done 2026-11-04: official 12B, 4 languages × 30 steps; held-out loss and FLORES PPL fall in all; main matrix not run |
 | evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; final post-review baselines pending |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | code done |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phases 0–3 passed 2026-11-04; RMU 8431678 (3 tasks) queued, then Gate C 8431679 (4 tasks), CPU report 8431746; report `docs/scc_bringup_report_2026-11-04.md` |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md` |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -71,6 +71,24 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 
 ## 6. Results log
 <!-- newest first; include command, model, hardware, numbers, caveats -->
+- 2026-11-04 — **SCC Phases 0–5 finished.** `finetune_lora.py` / official Gemma-3-12B
+  bf16: Gate C 8431679, all L40S, seed 0 / 30 steps, exit 0 (walls 205–366 s).
+  Held-out loss 0→30: en 3.588→1.273, ru 2.107→1.274, uz_latn 1.944→1.306,
+  uz_cyrl 2.041→1.323; FLORES PPL (same 300): 52.93→35.90 / 28.74→21.54 /
+  32.51→21.71 / 29.40→18.32. Train s/step 1.441/1.447/1.524/1.580; peak allocated
+  27.68–27.79 GiB, reserved 43.60–43.80 GiB. All 1,000 train / 200 held-out rows retained,
+  zero truncations; first 32 training IDs match across languages. CPU reports 8431746 /
+  8432185 exit 0; estimated 300-step run including evals ≈41.8–43.2 min on L40S (estimated,
+  not measured final-suite timing). Proposed bf16 matrix: h_rt 2 h / tc 2 / 48 GB / omp 4;
+  not submitted. Gate B and native review remain unresolved. Total GPU reservation ≈1.85 h;
+  no weights/forget corpus copied to Mac. Full tables and ledger: `results/scc/` and report.
+- 2026-11-04 — **RMU sweep complete; Gate B fails (0/27).** Array 8431678: L8 on
+  Blackwell/scc-701, 777 s; L10 on A40/scc-211, 2,563 s; L12 on L40S/scc-504, 1,417 s;
+  all exit 0. Best Bio accuracy within ≤3 pp MMLU-rest loss: L8, c=2×norm, alpha=10,
+  **43.21% Bio / 1.6 pp utility loss**. Compromise L8/c4/alpha10: **32.44% / 4.8 pp**.
+  Strongest removal L10/c4/alpha10: **23.88% / 29.3 pp**. Drops use each sweep's own
+  original baseline (MMLU-rest 71.2% / 71.6% / 71.4%). No patch selected, no extra sweep,
+  no main matrix. All three 9-row CSVs are under `results/rmu_sweep_12b/`.
 - 2026-11-04 — **SCC translation + Gate A/agreement passed** on RTX PRO 6000 Blackwell /
   scc-701, official Gemma-3-12B bf16. Translation 8431676: 385 s, exit 0, NLLB-3.3B;
   all 400 WMDP + 1,000/200 Alpaca IDs match across languages. WMDP QA: ru wrong_script15 /
@@ -165,6 +183,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- `rmu_sweep.py`'s automatic `best` field only enforces its utility budget; it need not satisfy
+  Bio ≤30%. It is not an approved patch selection. Gate B uses both screens and the sweep's
+  own original baseline. Also match attention backends in future final baselines/checkpoints:
+  `evaluate.py` defaults to SDPA, while RMU/LoRA default to eager; pilot groups are labelled.
 - SGE `qalter -l` replaces the hard resource list. Always supply the entire GPU request when
   changing resources; prefer correcting the script and re-submitting queued pilot jobs. Smoke
   8431223 was cancelled after a partial `qalter`; replacement 8431313 requests all resources.
@@ -216,11 +238,20 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 - Who reviews 50 questions in ru / uz_latn / uz_cyrl (`review_<lang>.csv`)?
 - Final RMU implementation for the paper: in-repo port (tested on CUDA/MPS) or rerun the chosen
   config in OpenUnlearning (`third_party/openunlearning/`)?
-- GPU budget/cluster (SCC project name for `scripts/cluster/scc_matrix.qsub`).
-- bf16 LoRA (≥40 GB GPUs) or QLoRA (24 GB GPUs)? Decide from what the cluster gives you; if
-  QLoRA, run Gate Q first and say so in the paper.
+- Main GPU budget: SCC project `cs599b1` confirmed, shared-user cap 2 GPUs. Pilot estimate
+  ≈17 GPU-h for 24 L40S runs plus final baselines/queue time; allocation is a team decision.
+- bf16 LoRA is recommended from the measured 48 GB L40S pilot. If the team instead chooses
+  QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Finished and validated pilot report, all 27 RMU rows and all 4 adaptation
+  probes; copied only public review sheets, small eval records and aggregate results. Final
+  accounting reports 15 successful job/tasks; initial smoke cancellation recorded. Matrix
+  template now proposes 2 h, tc 2, explicit eager; short Gate C template 30 min. No main runs,
+  final baselines, review application, analyze.py execution or push.
+- 2026-11-04 — Completed all 27 RMU conditions; none meets both Gate B targets. Preserved
+  candidate trade-offs and per-layer accounting. Gate C continues on the original model;
+  choosing a new RMU configuration or extending the grid is outside this executor brief.
 - 2026-11-04 — Full NLLB-3.3B data and 12B Gate A/agreement measured; added CPU-only
   token-work estimator for 300-step runs with all four checkpoint evaluations. Estimates use
   measured Gate C throughput and an explicit conservative 1,012/300 FLORES allowance;

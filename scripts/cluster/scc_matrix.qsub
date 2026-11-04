@@ -1,11 +1,12 @@
 #!/bin/bash -l
 # Submit from checkout root after creating logs/. Gate Q is required before QUANT=4bit.
+# Pilot proposal: resolve Gate B and native review before submitting this matrix.
 #$ -P cs599b1
 #$ -N xlu_matrix
 #$ -cwd
 #$ -t 1-24
 #$ -tc 2
-#$ -l h_rt=08:00:00
+#$ -l h_rt=02:00:00
 #$ -l gpus=1
 #$ -l gpu_c=8.0
 #$ -l gpu_memory=48G
@@ -18,4 +19,4 @@ MODEL=${MODEL:-google/gemma-3-12b-it}
 PATCH=${PATCH:-runs/rmu/gemma12b_bio/rmu_patch.safetensors}
 QUANT=${QUANT:-none}
 uv run --no-sync python scripts/run_matrix.py --model "$MODEL" --rmu_patch "$PATCH" --quant "$QUANT" \
-    --task_id "$((SGE_TASK_ID - 1))" --skip_done -- --device cuda --grad_ckpt --micro_batch_size 2
+    --task_id "$((SGE_TASK_ID - 1))" --skip_done -- --device cuda --grad_ckpt --micro_batch_size 2 --attn eager

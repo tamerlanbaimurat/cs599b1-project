@@ -14,5 +14,7 @@
   ],
   "note": "Artifact guards precede model loads. No matrix submitted or RMU configuration selected.",
   "report": "8431746",
-  "report_code_commit": "18c2d6c"
+  "report_code_commit": "18c2d6c",
+  "throughput_report": "8432185",
+  "throughput_code_commit": "3cd20f0"
 }

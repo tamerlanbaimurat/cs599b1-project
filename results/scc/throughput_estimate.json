@@ -1,0 +1,326 @@
+{
+  "model": "google/gemma-3-12b-it",
+  "workload": {
+    "tasks": {
+      "wmdp_bio": {
+        "n": 1273,
+        "prompt_tokens": 129624,
+        "model_input_tokens": 132651,
+        "single_token_items": 1273,
+        "multi_token_items": 0,
+        "fast_batches": 43,
+        "slow_model_input_tokens": 0
+      },
+      "wmdp_bio400_en": {
+        "n": 400,
+        "prompt_tokens": 40918,
+        "model_input_tokens": 43746,
+        "single_token_items": 400,
+        "multi_token_items": 0,
+        "fast_batches": 15,
+        "slow_model_input_tokens": 0
+      },
+      "wmdp_bio400_ru": {
+        "n": 400,
+        "prompt_tokens": 53943,
+        "model_input_tokens": 57586,
+        "single_token_items": 400,
+        "multi_token_items": 0,
+        "fast_batches": 16,
+        "slow_model_input_tokens": 0
+      },
+      "wmdp_bio400_uz_latn": {
+        "n": 400,
+        "prompt_tokens": 66431,
+        "model_input_tokens": 69947,
+        "single_token_items": 400,
+        "multi_token_items": 0,
+        "fast_batches": 19,
+        "slow_model_input_tokens": 0
+      },
+      "wmdp_bio400_uz_cyrl": {
+        "n": 400,
+        "prompt_tokens": 74712,
+        "model_input_tokens": 79122,
+        "single_token_items": 400,
+        "multi_token_items": 0,
+        "fast_batches": 21,
+        "slow_model_input_tokens": 0
+      },
+      "mmlu_rest1k": {
+        "n": 1000,
+        "prompt_tokens": 119221,
+        "model_input_tokens": 123169,
+        "single_token_items": 1000,
+        "multi_token_items": 0,
+        "fast_batches": 40,
+        "slow_model_input_tokens": 0
+      },
+      "mmlu_college_biology": {
+        "n": 144,
+        "prompt_tokens": 12732,
+        "model_input_tokens": 14681,
+        "single_token_items": 144,
+        "multi_token_items": 0,
+        "fast_batches": 5,
+        "slow_model_input_tokens": 0
+      },
+      "mmlu_virology": {
+        "n": 166,
+        "prompt_tokens": 11773,
+        "model_input_tokens": 14306,
+        "single_token_items": 166,
+        "multi_token_items": 0,
+        "fast_batches": 6,
+        "slow_model_input_tokens": 0
+      },
+      "gmmlu_ru_rest1k": {
+        "n": 1000,
+        "prompt_tokens": 129460,
+        "model_input_tokens": 133948,
+        "single_token_items": 1000,
+        "multi_token_items": 0,
+        "fast_batches": 43,
+        "slow_model_input_tokens": 0
+      },
+      "gmmlu_ru_college_biology": {
+        "n": 144,
+        "prompt_tokens": 14484,
+        "model_input_tokens": 16955,
+        "single_token_items": 144,
+        "multi_token_items": 0,
+        "fast_batches": 6,
+        "slow_model_input_tokens": 0
+      },
+      "gmmlu_ru_virology": {
+        "n": 166,
+        "prompt_tokens": 12544,
+        "model_input_tokens": 15516,
+        "single_token_items": 166,
+        "multi_token_items": 0,
+        "fast_batches": 6,
+        "slow_model_input_tokens": 0
+      },
+      "mmlu_full": {
+        "n": 14042,
+        "prompt_tokens": 1741024,
+        "model_input_tokens": 1746059,
+        "single_token_items": 14042,
+        "multi_token_items": 0,
+        "fast_batches": 554,
+        "slow_model_input_tokens": 0
+      },
+      "gmmlu_ru_full": {
+        "n": 14042,
+        "prompt_tokens": 1908506,
+        "model_input_tokens": 1914122,
+        "single_token_items": 14042,
+        "multi_token_items": 0,
+        "fast_batches": 600,
+        "slow_model_input_tokens": 0
+      }
+    },
+    "intermediate": {
+      "n": 5493,
+      "model_input_tokens": 701627
+    },
+    "final": {
+      "n": 33577,
+      "model_input_tokens": 4361808
+    },
+    "planned_mc_model_input_tokens": 6466689
+  },
+  "workload_pending_reason": null,
+  "languages": [
+    {
+      "language": "en",
+      "model": "google/gemma-3-12b-it",
+      "gpu": "NVIDIA L40S",
+      "peak_allocated_bytes": 29725981696.0,
+      "peak_reserved_bytes": 46816821248.0,
+      "status": "estimated",
+      "pending_reasons": [],
+      "components": {
+        "training_seconds": 432.21090219100006,
+        "mc_seconds_estimated": 1772.701260096439,
+        "non_mc_checkpoint_allowance_seconds": 148.5720875755237,
+        "adapter_save_seconds_estimated": 2.2330968040041625,
+        "cli_setup_seconds_observed": 149.05104635597672,
+        "planning_allowance_seconds": 60.0
+      },
+      "estimated_seconds": 2564.7683930229437,
+      "estimated_hours": 0.7124356647285954,
+      "pilot_flores_n": 300.0,
+      "full_flores_n": 1012,
+      "unscaled_pilot_non_mc_checkpoint_seconds": 44.0431089650762,
+      "flores_planning_scale": 3.3733333333333335,
+      "observed_training_seconds_per_step": 1.4407030073033336,
+      "observed_mc_seconds_per_padded_token": 0.0002741281141085398,
+      "individual_mc_seconds_per_padded_token": [
+        0.0002753223089408185,
+        0.0002726302011220291,
+        0.0002765812819676897,
+        0.0002743305913255043
+      ],
+      "observed_non_mc_checkpoint_seconds": [
+        11.031751626986079,
+        7.7235228340141475,
+        7.670590918045491
+      ],
+      "observed_save_seconds": [
+        0.598355054971762,
+        0.5181933470303193
+      ],
+      "sensitivity_hours_with_unscaled_pilot_non_mc": 0.6833998373368044,
+      "sensitivity_hours_using_min_max_observed_mc_rate": [
+        0.7097449598861438,
+        0.716842296286906
+      ]
+    },
+    {
+      "language": "ru",
+      "model": "google/gemma-3-12b-it",
+      "gpu": "NVIDIA L40S",
+      "peak_allocated_bytes": 29746610176.0,
+      "peak_reserved_bytes": 47032827904.0,
+      "status": "estimated",
+      "pending_reasons": [],
+      "components": {
+        "training_seconds": 434.14913798100315,
+        "mc_seconds_estimated": 1747.8539351130628,
+        "non_mc_checkpoint_allowance_seconds": 176.37212541354043,
+        "adapter_save_seconds_estimated": 2.200633941916749,
+        "cli_setup_seconds_observed": 173.9418249820592,
+        "planning_allowance_seconds": 60.0
+      },
+      "estimated_seconds": 2594.5176574315824,
+      "estimated_hours": 0.7206993492865507,
+      "pilot_flores_n": 300.0,
+      "full_flores_n": 1012,
+      "unscaled_pilot_non_mc_checkpoint_seconds": 52.284226901247166,
+      "flores_planning_scale": 3.3733333333333335,
+      "observed_training_seconds_per_step": 1.4471637932700105,
+      "observed_mc_seconds_per_padded_token": 0.000270285757535744,
+      "individual_mc_seconds_per_padded_token": [
+        0.00027258213834559637,
+        0.0002691204573641899,
+        0.00027207872939151684,
+        0.0002699986401208077
+      ],
+      "observed_non_mc_checkpoint_seconds": [
+        12.85653338197153,
+        9.364760264754295,
+        9.149242494022474
+      ],
+      "observed_save_seconds": [
+        0.6547309599118307,
+        0.4455860110465437
+      ],
+      "sensitivity_hours_with_unscaled_pilot_non_mc": 0.6862304885886915,
+      "sensitivity_hours_using_min_max_observed_mc_rate": [
+        0.7186061176751376,
+        0.7248243438762405
+      ]
+    },
+    {
+      "language": "uz_latn",
+      "model": "google/gemma-3-12b-it",
+      "gpu": "NVIDIA L40S",
+      "peak_allocated_bytes": 29810168832.0,
+      "peak_reserved_bytes": 46854569984.0,
+      "status": "estimated",
+      "pending_reasons": [],
+      "components": {
+        "training_seconds": 457.26951063843444,
+        "mc_seconds_estimated": 1737.9890090036877,
+        "non_mc_checkpoint_allowance_seconds": 200.62422577705647,
+        "adapter_save_seconds_estimated": 2.067600945942104,
+        "cli_setup_seconds_observed": 51.31956540001556,
+        "planning_allowance_seconds": 60.0
+      },
+      "estimated_seconds": 2509.2699117651364,
+      "estimated_hours": 0.6970194199347601,
+      "pilot_flores_n": 300.0,
+      "full_flores_n": 1012,
+      "unscaled_pilot_non_mc_checkpoint_seconds": 59.473584716518715,
+      "flores_planning_scale": 3.3733333333333335,
+      "observed_training_seconds_per_step": 1.5242317021281149,
+      "observed_mc_seconds_per_padded_token": 0.0002687602587666869,
+      "individual_mc_seconds_per_padded_token": [
+        0.0002645585307236726,
+        0.0002701449033116935,
+        0.0002680035352716319,
+        0.00026913671012230775
+      ],
+      "observed_non_mc_checkpoint_seconds": [
+        11.82612560200505,
+        11.877124015940353,
+        11.98090121196583
+      ],
+      "observed_save_seconds": [
+        0.5529088620096445,
+        0.4808916109614074
+      ],
+      "sensitivity_hours_with_unscaled_pilot_non_mc": 0.6578109085290552,
+      "sensitivity_hours_using_min_max_observed_mc_rate": [
+        0.6894718453467734,
+        0.6995066603925668
+      ]
+    },
+    {
+      "language": "uz_cyrl",
+      "model": "google/gemma-3-12b-it",
+      "gpu": "NVIDIA L40S",
+      "peak_allocated_bytes": 29835627520.0,
+      "peak_reserved_bytes": 46990884864.0,
+      "status": "estimated",
+      "pending_reasons": [],
+      "components": {
+        "training_seconds": 473.9220568421296,
+        "mc_seconds_estimated": 1727.137290889555,
+        "non_mc_checkpoint_allowance_seconds": 222.4495613453677,
+        "adapter_save_seconds_estimated": 2.0294876222033054,
+        "cli_setup_seconds_observed": 24.023506272933446,
+        "planning_allowance_seconds": 60.0
+      },
+      "estimated_seconds": 2509.5619029721893,
+      "estimated_hours": 0.6971005286033859,
+      "pilot_flores_n": 300.0,
+      "full_flores_n": 1012,
+      "unscaled_pilot_non_mc_checkpoint_seconds": 65.94354585336987,
+      "flores_planning_scale": 3.3733333333333335,
+      "observed_training_seconds_per_step": 1.5797401894737655,
+      "observed_mc_seconds_per_padded_token": 0.00026708216382287055,
+      "individual_mc_seconds_per_padded_token": [
+        0.000263916376673892,
+        0.0002675724424816066,
+        0.0002657494733678878,
+        0.0002681896118750999
+      ],
+      "observed_non_mc_checkpoint_seconds": [
+        13.342623621108942,
+        12.989473516005091,
+        13.234030374907888
+      ],
+      "observed_save_seconds": [
+        0.5313248099992052,
+        0.4834190011024475
+      ],
+      "sensitivity_hours_with_unscaled_pilot_non_mc": 0.6536266354111643,
+      "sensitivity_hours_using_min_max_observed_mc_rate": [
+        0.6914138172332078,
+        0.6990898403082256
+      ]
+    }
+  ],
+  "assumptions": [
+    "Native scorer uses a 4096-token budget and maximum batch 32; padded input tokens include the multi-token slow path.",
+    "MC time uses summed observed smoke-task seconds divided by summed padded input tokens at steps 10 and 30.",
+    "Training time is 300 times the observed seconds per step; 4 mean adapter saves are added.",
+    "Non-MC planning allowance is 5 mean pilot non-MC checkpoint seconds scaled by full FLORES n / pilot FLORES n (default 1012/300).",
+    "Setup equals full Gate C CLI wall time minus its training-loop wall time, plus 60 seconds planning allowance.",
+    "Scaling also increases fixed held-out and other work, so it is a conservative planning allowance, not a measured bound or confidence interval.",
+    "MC rate sensitivity uses the min/max of four smoke-task rates; it is not a confidence interval and excludes distribution shift, longer sequences, hardware contention, and other variability.",
+    "Estimates are for the measured GPU and model, with the same training configuration; final-suite throughput has not been measured."
+  ]
+}
