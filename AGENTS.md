@@ -22,13 +22,13 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 45 configs complete; selected refinement L8/c4/alpha10 under tier2: Bio32.44%, MMLU-rest drop4.5pp; saved patch copied/hash recorded 2026-11-04 (§5.9) |
-| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | 1/24 main runs complete; first8434605 unlearned/en/seed0 passes all gates (41m17s); remaining array8435391 tasks2–24 submitted2026-11-04 16:29ET, tc2/L40S |
+| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | 1/24 main runs complete; first8434605 unlearned/en/seed0 passes all gates (41m17s); remaining array8435391: task2 running at16:54ET; task3 failed before model load on scc-501 and retry8435711 submitted16:58ET; tasks4–24 queued; L40S/tc2, scc-501 excluded |
 | evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; both final baselines complete/verified: original Bio73.527%, unlearned32.443%; array8433996 exit0, all400 scored; analysis review pending |
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | review-manifest filtering + output labels implemented/tested 2026-11-04; matched ID/seed checks; main results pending |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; both final baselines8433996 complete exit0; first main task8434605 complete/all gates pass; remaining array8435391 tasks2–24 submitted16:29ET, tc2/L40S; 15-minute follow-up active |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; both final baselines8433996 complete exit0; first main task8434605 complete/all gates pass; remaining array8435391 task2 running at16:54ET; task3 CUDA-unavailable failure on scc-501 archived/released, isolated retry8435711 submitted16:58ET; tasks4–24 queued; L40S pin retained, scc-501 excluded; follow-up active |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -90,8 +90,20 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     First full run measured41m17s scheduler /40m45s CLI, peak27.78/43.87GiB allocated/reserved.
     Before tasks2–24, measured all96 adapters25.151GB, required free50.302GB; effective
     project free3709.1GB (minimum of pquota and df) passed and was reported before submission.
+    Node scc-501 excluded after task3 failed before model loading (CUDA unavailable,26s);
+    remaining array and isolated retry retain the full L40S resource request and experiment inputs.
 
 ## 6. Results log
+- 2026-11-04 16:58 ET — **Task3 isolated retry8435711 submitted** (unlearned/uz_latn/seed0).
+  Original8435391.3 on L40S/scc-501 exited1/failed0 after26s (16:48:27–16:48:53ET):
+  torch.cuda.is_available() false before model loading; no eval records or adapters written.
+  Preserved log/claim/empty FT directory under runs/failed_attempts/8435391.task3; verified old
+  task ended and explicitly released only matrix-2. Audited retry changes only range3, host
+  exclusion and GPU diagnostics before claim. qsub/qalter verification passed; full hard resource
+  list retained with h=!scc-501* for8435391 and retry. No model/code/data/patch changes or GPU
+  type switch. Failure+retry checks/log in results/scc_phase6/; exact driver cause unmeasured.
+  Latest scheduler check16:54:50ET: task2 running L40S/scc-513, tasks4–24 queued, only matrix-0
+  complete; retry last known submitted16:58:46ET. Completed GPU time including failure1.891h.
 - 2026-11-04 16:33 ET — **First-run gates passed; remaining array8435391.2–24 submitted**
   16:29:11ET, pinned L40S/bf16/eager,2h/tc2/omp4. First8434605.1 on L40S/scc-503
   ran15:35:32–16:16:49, exit0/failed0, scheduler2477s (41m17s), CLI2444.70s; close to
@@ -101,7 +113,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   Disk check16:26:51ET:261,988,810B/checkpoint ×96 =25.151GB;2×required50.302GB,
   effective free3709.1GB; passed and reported before continuation. First gate receipt approved.
   Small eval/summary/info JSONs copied; adapters remain on SCC. Detailed checks/table/accounting
-  in results/scc_phase6/. Completed GPU time so far1.884h; no remaining-array status poll yet.
+  in results/scc_phase6/. Completed GPU time so far1.884h. Latest check16:39:59ET: task2
+  (unlearned/ru/seed0) running L40S/scc-513 since16:32:23ET; tasks3–24 queued.
+  Step0/10 eval records observed for task2; no new completion receipts or qacct records yet.
   Results are preliminary single-seed observations; all400 translated questions remain pre-review.
 - 2026-11-04 15:14 ET — **Phase8 complete; Phase9 first task submitted: 8434605.1**,
   unlearned/en/seed0 only, L40S/bf16/eager, micro2/grad_ckpt,2h; submission15:11:57ET.
@@ -356,6 +370,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Diagnosed task3 CUDA-unavailable failure before model loading, preserved the
+  failed attempt/accounting, excluded scc-501 using the full pinned-L40S resource list, and
+  explicitly released/resubmitted only task3 as8435711. Frozen experiment inputs unchanged.
 - 2026-11-04 — Verified the first300-step run and its four checkpoints, Bio trajectory,
   timing and measured96-adapter disk budget; approved first-task receipt and submitted
   remaining23 runs only after reporting all gates. Saved aggregate checks and accounting.

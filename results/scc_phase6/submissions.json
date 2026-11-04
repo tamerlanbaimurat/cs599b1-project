@@ -87,7 +87,7 @@
     "tasks": "2-24",
     "matrix_indices": "1-23",
     "submitted_at_utc": "2026-11-04T21:29:11.900018+00:00",
-    "last_known_state": "submitted",
+    "last_known_state": "task2 running at last poll; original task3 failed before model load, isolated retry submitted; tasks4-24 queued at last poll; scc-501 excluded",
     "script": "runs/scc_submissions/matrix_remaining.qsub",
     "script_sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb",
     "source_commit": "dbf2a37",
@@ -96,7 +96,46 @@
     "precision": "bf16",
     "h_rt": "02:00:00",
     "concurrency": 2,
-    "initial_queue_deadline_utc": "2026-11-05T03:29:11.900018+00:00"
+    "initial_queue_deadline_utc": "2026-11-05T03:29:11.900018+00:00",
+    "last_checked_utc": "2026-11-04T21:54:50.824930+00:00",
+    "scheduler_tasks": [
+      {
+        "task_id": 2,
+        "state": "r",
+        "queue": "l40s@scc-513.scc.bu.edu",
+        "started_at_utc": "2026-11-04T21:32:23Z",
+        "start": "unlearned",
+        "lang": "ru",
+        "seed": 0
+      },
+      {
+        "tasks": "4-24",
+        "state": "qw"
+      }
+    ],
+    "completed_task_ids": [],
+    "completion_receipt_indices": [
+      0
+    ],
+    "first_resource_progress_utc": "2026-11-04T21:32:23Z",
+    "qacct_status": "task3 failed=0 exit_status=1; failure diagnosis in progress",
+    "observed_eval_steps": {
+      "2": [
+        0,
+        10,
+        30,
+        100
+      ]
+    },
+    "failed_task_ids": [
+      3
+    ],
+    "accounted_task_ids": [
+      3
+    ],
+    "excluded_hosts": [
+      "scc-501*"
+    ]
   },
   "matrix_order": [
     "seed",
@@ -152,11 +191,11 @@
       "complete final report"
     ],
     "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
-    "latest_progress_commit": "30a1815",
-    "last_check_utc": "2026-11-04T21:25:46Z",
-    "last_result": "first run passed all gates; remaining array8435391 tasks2-24 submitted at tc2",
-    "last_scheduler_check_utc": "2026-11-04T21:25:46Z",
-    "last_action_utc": "2026-11-04T21:29:11.900018+00:00"
+    "latest_progress_commit": "091a131",
+    "last_check_utc": "2026-11-04T21:54:50.824930+00:00",
+    "last_result": "CUDA unavailable on scc-501: full L40S resources retained, host excluded, failed task3 archived/released and resubmitted as 8435711",
+    "last_scheduler_check_utc": "2026-11-04T21:54:50.824930+00:00",
+    "last_action_utc": "2026-11-04T21:58:46.661915+00:00"
   },
   "controller_fixes": [
     {
@@ -172,5 +211,44 @@
     "disk_preflight": "results/scc_phase6/disk_preflight.json",
     "reported_to_user_before_submission": true,
     "approved_at_utc": "2026-11-04T21:29:11.900018+00:00"
-  }
+  },
+  "matrix_retries": [
+    {
+      "job_id": 8435711,
+      "task_id": 3,
+      "tasks": "3",
+      "matrix_index": 2,
+      "start": "unlearned",
+      "lang": "uz_latn",
+      "seed": 0,
+      "retry_of": 8435391,
+      "retry_attempt": 1,
+      "submitted_at_utc": "2026-11-04T21:58:46.661915+00:00",
+      "last_known_state": "submitted",
+      "gpu_type": "L40S",
+      "attention": "eager",
+      "precision": "bf16",
+      "h_rt": "02:00:00",
+      "script": "runs/scc_submissions/matrix_retry_task3.qsub",
+      "script_sha256": "2f5064029889214cba5b9c18610a7e7e8579b9791ee0edee5e6ba6c224caddc5",
+      "excluded_hosts": [
+        "scc-501*"
+      ],
+      "archive": "runs/failed_attempts/8435391.task3",
+      "old_job_finished_verified": true,
+      "claim_released_explicitly": true,
+      "inputs_unchanged": true,
+      "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00"
+    }
+  ],
+  "resource_adjustments": [
+    {
+      "job_id": 8435391,
+      "at_utc": "2026-11-04T21:58:43.159103+00:00",
+      "hard_resources": "h_rt=02:00:00,gpus=1,gpu_c=8.0,gpu_memory=48G,gpu_type=L40S,h=!scc-501*",
+      "reason": "Task3 exited before model loading: CUDA unavailable on scc-501; exclude that host while preserving L40S/bf16/eager and all GPU resources",
+      "scheduler_response": "modified hard resource list of job 8435391\n",
+      "tc": 2
+    }
+  ]
 }

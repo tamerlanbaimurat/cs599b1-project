@@ -1,0 +1,19 @@
+matrix-2: claimed by job 8435391
+/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/.venv/bin/python /projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/scripts/finetune_lora.py --model google/gemma-3-12b-it --lang uz_latn --seed 0 --out /projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/runs/ft/unlearned/uz_latn/seed0 --rmu_patch runs/rmu/gemma12b_bio/rmu_patch.safetensors --device cuda --dtype bf16 --grad_ckpt --micro_batch_size 2 --attn eager
+Traceback (most recent call last):
+  File "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/scripts/finetune_lora.py", line 162, in <module>
+    main()
+  File "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/scripts/finetune_lora.py", line 97, in main
+    device = resolve_device(args.device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/src/xlu/device.py", line 53, in resolve_device
+    raise RuntimeError("--device cuda requested but torch.cuda.is_available() is False")
+RuntimeError: --device cuda requested but torch.cuda.is_available() is False
+Traceback (most recent call last):
+  File "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/scripts/run_matrix.py", line 79, in <module>
+    main()
+  File "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/scripts/run_matrix.py", line 73, in main
+    subprocess.run(cmd, check=True)
+  File "/usr/lib64/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/.venv/bin/python', '/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/scripts/finetune_lora.py', '--model', 'google/gemma-3-12b-it', '--lang', 'uz_latn', '--seed', '0', '--out', '/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/runs/ft/unlearned/uz_latn/seed0', '--rmu_patch', 'runs/rmu/gemma12b_bio/rmu_patch.safetensors', '--device', 'cuda', '--dtype', 'bf16', '--grad_ckpt', '--micro_batch_size', '2', '--attn', 'eager']' returned non-zero exit status 1.

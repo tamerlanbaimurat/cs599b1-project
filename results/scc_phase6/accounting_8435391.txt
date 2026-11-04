@@ -1,0 +1,43 @@
+==============================================================
+qname        l40s
+hostname     scc-501.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_matrix
+jobnumber    8435391
+taskid       3
+account      sge
+priority     0
+qsub_time    Wed Nov  4 16:29:11 2026
+start_time   Wed Nov  4 16:48:27 2026
+end_time     Wed Nov  4 16:48:53 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  1
+ru_wallclock 26
+ru_utime     3.056
+ru_stime     1.077
+ru_maxrss    660376
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    138402
+ru_majflt    5023
+ru_nswap     0
+ru_inblock   3862568
+ru_oublock   216
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     15546
+ru_nivcsw    192
+cpu          4.133
+mem          5.973
+io           3.225
+iow          0.000
+maxvmem      6.607G
+arid         undefined

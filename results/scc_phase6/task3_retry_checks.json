@@ -1,0 +1,52 @@
+{
+  "failed_job_id": 8435391,
+  "task_id": 3,
+  "start": "unlearned",
+  "lang": "uz_latn",
+  "seed": 0,
+  "failed_host": "scc-501.scc.bu.edu",
+  "scheduler_failed": 0,
+  "exit_status": 1,
+  "scheduler_wall_seconds": 26,
+  "failure": "torch.cuda.is_available() False before model loading",
+  "driver_root_cause": "not measured on failed host; no driver-specific cause asserted",
+  "partial_evals": 0,
+  "adapter_checkpoints": 0,
+  "preserved_attempt": "runs/failed_attempts/8435391.task3",
+  "fix": "Exclude scc-501* with the complete original L40S hard-resource request; isolated retry adds GPU availability diagnostics before claim",
+  "retry": {
+    "job_id": 8435711,
+    "task_id": 3,
+    "tasks": "3",
+    "matrix_index": 2,
+    "start": "unlearned",
+    "lang": "uz_latn",
+    "seed": 0,
+    "retry_of": 8435391,
+    "retry_attempt": 1,
+    "submitted_at_utc": "2026-11-04T21:58:46.661915+00:00",
+    "last_known_state": "submitted",
+    "gpu_type": "L40S",
+    "attention": "eager",
+    "precision": "bf16",
+    "h_rt": "02:00:00",
+    "script": "runs/scc_submissions/matrix_retry_task3.qsub",
+    "script_sha256": "2f5064029889214cba5b9c18610a7e7e8579b9791ee0edee5e6ba6c224caddc5",
+    "excluded_hosts": [
+      "scc-501*"
+    ],
+    "archive": "runs/failed_attempts/8435391.task3",
+    "old_job_finished_verified": true,
+    "claim_released_explicitly": true,
+    "inputs_unchanged": true,
+    "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00"
+  },
+  "audited_only_script_changes": [
+    "array range 3",
+    "host exclusion",
+    "GPU diagnostics before guard claim"
+  ],
+  "model_code_data_patch_unchanged": true,
+  "snapshot_independently_audited": true,
+  "qsub_and_qalter_verification_passed": true
+}
