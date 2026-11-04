@@ -87,7 +87,7 @@
     "tasks": "2-24",
     "matrix_indices": "1-23",
     "submitted_at_utc": "2026-11-04T21:29:11.900018+00:00",
-    "last_known_state": "task2 running at last poll; original task3 failed before model load, isolated retry submitted; tasks4-24 queued at last poll; scc-501 excluded",
+    "last_known_state": "tasks2/4/5 completed exit0 and receipts verified; tasks6/7 running L40S/scc-505; tasks8-24 queued; failed task3 isolated retry queued",
     "script": "runs/scc_submissions/matrix_remaining.qsub",
     "script_sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb",
     "source_commit": "dbf2a37",
@@ -97,30 +97,82 @@
     "h_rt": "02:00:00",
     "concurrency": 2,
     "initial_queue_deadline_utc": "2026-11-05T03:29:11.900018+00:00",
-    "last_checked_utc": "2026-11-04T21:54:50.824930+00:00",
+    "last_checked_utc": "2026-11-04T23:37:21.780822+00:00",
     "scheduler_tasks": [
       {
-        "task_id": 2,
+        "JB_job_number": "8435391",
         "state": "r",
-        "queue": "l40s@scc-513.scc.bu.edu",
-        "started_at_utc": "2026-11-04T21:32:23Z",
-        "start": "unlearned",
-        "lang": "ru",
-        "seed": 0
+        "tasks": "6",
+        "queue_name": "l40s@scc-505.scc.bu.edu",
+        "JAT_start_time": "2026-11-04T18:19:24",
+        "JB_submission_time": null
       },
       {
-        "tasks": "4-24",
-        "state": "qw"
+        "JB_job_number": "8435391",
+        "state": "r",
+        "tasks": "7",
+        "queue_name": "l40s@scc-505.scc.bu.edu",
+        "JAT_start_time": "2026-11-04T18:22:49",
+        "JB_submission_time": null
+      },
+      {
+        "JB_job_number": "8435391",
+        "state": "qw",
+        "tasks": "8-24:1",
+        "queue_name": "",
+        "JAT_start_time": null,
+        "JB_submission_time": "2026-11-04T16:29:11"
       }
     ],
-    "completed_task_ids": [],
+    "completed_task_ids": [
+      2,
+      4,
+      5
+    ],
     "completion_receipt_indices": [
-      0
+      0,
+      1,
+      3,
+      4
     ],
     "first_resource_progress_utc": "2026-11-04T21:32:23Z",
-    "qacct_status": "task3 failed=0 exit_status=1; failure diagnosis in progress",
+    "qacct_status": "tasks2/4/5 exit0/failed0; original task3 exit1/failed0 has isolated retry8435711",
     "observed_eval_steps": {
+      "1": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
       "2": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "4": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "5": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "6": [
+        0,
+        10,
+        30,
+        100
+      ],
+      "7": [
         0,
         10,
         30,
@@ -135,7 +187,8 @@
     ],
     "excluded_hosts": [
       "scc-501*"
-    ]
+    ],
+    "last_resource_progress_utc": "2026-11-04T23:22:49Z"
   },
   "matrix_order": [
     "seed",
@@ -191,10 +244,10 @@
       "complete final report"
     ],
     "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
-    "latest_progress_commit": "091a131",
-    "last_check_utc": "2026-11-04T21:54:50.824930+00:00",
-    "last_result": "CUDA unavailable on scc-501: full L40S resources retained, host excluded, failed task3 archived/released and resubmitted as 8435711",
-    "last_scheduler_check_utc": "2026-11-04T21:54:50.824930+00:00",
+    "latest_progress_commit": "0efa995",
+    "last_check_utc": "2026-11-04T23:37:21.780822+00:00",
+    "last_result": "Human login restored SSH; 4/24 receipts verified,6/7 running,8-24 and retry8435711 queued; no new failures",
+    "last_scheduler_check_utc": "2026-11-04T23:37:21.780822+00:00",
     "last_action_utc": "2026-11-04T21:58:46.661915+00:00"
   },
   "controller_fixes": [
@@ -224,7 +277,7 @@
       "retry_of": 8435391,
       "retry_attempt": 1,
       "submitted_at_utc": "2026-11-04T21:58:46.661915+00:00",
-      "last_known_state": "submitted",
+      "last_known_state": "queued qw; waiting while two matrix GPUs are running",
       "gpu_type": "L40S",
       "attention": "eager",
       "precision": "bf16",
@@ -238,7 +291,19 @@
       "old_job_finished_verified": true,
       "claim_released_explicitly": true,
       "inputs_unchanged": true,
-      "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00"
+      "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00",
+      "last_checked_utc": "2026-11-04T23:37:21.780822+00:00",
+      "scheduler_tasks": [
+        {
+          "JB_job_number": "8435711",
+          "state": "qw",
+          "tasks": "3",
+          "queue_name": "",
+          "JAT_start_time": null,
+          "JB_submission_time": "2026-11-04T16:58:46"
+        }
+      ],
+      "qacct_status": "no completed records yet; not a failure"
     }
   ],
   "resource_adjustments": [
@@ -249,6 +314,18 @@
       "reason": "Task3 exited before model loading: CUDA unavailable on scc-501; exclude that host while preserving L40S/bf16/eager and all GPU resources",
       "scheduler_response": "modified hard resource list of job 8435391\n",
       "tc": 2
+    }
+  ],
+  "ssh_incidents": [
+    {
+      "failed_check_at_utc": "2026-11-04T22:12:58.047Z",
+      "result": "Control socket absent; exit255",
+      "remote_retry_attempts_before_human_login": 0,
+      "heartbeat_paused": true,
+      "human_confirmed_login": true,
+      "reconnected_before_utc": "2026-11-04T23:37:21.780822+00:00",
+      "new_master_pid": 6959,
+      "jobs_not_resubmitted_for_ssh_loss": true
     }
   ]
 }

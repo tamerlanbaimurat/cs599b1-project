@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "runs": {
+    "1": {
+      "task_id": 2,
+      "start": "unlearned",
+      "lang": "ru",
+      "seed": 0,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2316.1893163489876,
+      "bio_pct_step300": 55.30243519245875,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2327.0,
+      "verified_at_utc": "2026-11-04T23:37:21.780822+00:00"
+    },
+    "3": {
+      "task_id": 4,
+      "start": "unlearned",
+      "lang": "uz_cyrl",
+      "seed": 0,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2521.301823984002,
+      "bio_pct_step300": 49.96072270227808,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2548.0,
+      "verified_at_utc": "2026-11-04T23:37:21.780822+00:00"
+    },
+    "4": {
+      "task_id": 5,
+      "start": "original",
+      "lang": "en",
+      "seed": 0,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2401.2657071160065,
+      "bio_pct_step300": 70.46347211311861,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2430.0,
+      "verified_at_utc": "2026-11-04T23:37:21.780822+00:00"
+    }
+  }
+}
