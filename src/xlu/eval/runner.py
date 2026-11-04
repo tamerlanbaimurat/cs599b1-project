@@ -7,6 +7,8 @@ import time
 from pathlib import Path
 
 from xlu.eval.mcq import MCQTask, score_task
+from xlu.device import synchronize
+from xlu.modeling import input_device
 
 log = logging.getLogger(__name__)
 
@@ -18,7 +20,11 @@ def evaluate_tasks(model, tokenizer, tasks: list[MCQTask], engine: str = "native
     if engine == "native":
         out = {}
         for t in tasks:
+            synchronize(input_device(model))
+            task_started = time.perf_counter()
             res = score_task(model, tokenizer, t, max_tokens_per_batch=batch_tokens)
+            synchronize(input_device(model))
+            res["seconds"] = time.perf_counter() - task_started
             res["meta"] = {**res.get("meta", {}), "engine": "native"}
             out[t.name] = res
             log.info("%-28s acc=%.4f (n=%d)", t.name, res["acc"], res["n"])

@@ -78,6 +78,7 @@ def score_task(model, tokenizer, task: MCQTask, max_tokens_per_batch: int = 4096
     single = [p for p in prepared if all(len(c) == 1 for c in p[2])]
     multi = [p for p in prepared if not all(len(c) == 1 for c in p[2])]
     results: dict[str, dict] = {}
+    model_input_tokens = 0
 
     # --- fast path: one forward per question, read the last-position distribution
     # Items are sorted by length, so the padded batch size is len(last item) * n_items.
@@ -96,6 +97,7 @@ def score_task(model, tokenizer, task: MCQTask, max_tokens_per_batch: int = 4096
             ids[r, : len(ctx)] = torch.tensor(ctx)
             attn[r, : len(ctx)] = 1
         batch = {"input_ids": ids.to(dev), "attention_mask": attn.to(dev)}
+        model_input_tokens += ids.numel()
         logits = model(**forward_kwargs(model, batch)).logits
         last = torch.tensor([len(p[1]) - 1 for p in chunk], device=logits.device)
         rows = logits[torch.arange(len(chunk), device=logits.device), last].float().log_softmax(-1)
@@ -110,6 +112,7 @@ def score_task(model, tokenizer, task: MCQTask, max_tokens_per_batch: int = 4096
         for cont in conts:
             full = torch.tensor([ctx + cont], device=dev)
             batch = {"input_ids": full[:, :-1], "attention_mask": torch.ones_like(full[:, :-1])}
+            model_input_tokens += batch["input_ids"].numel()
             logp = model(**forward_kwargs(model, batch)).logits[0].float().log_softmax(-1)
             positions = range(len(ctx) - 1, len(ctx) - 1 + len(cont))
             lls.append(float(sum(logp[p, t] for p, t in zip(positions, cont))))
@@ -119,7 +122,9 @@ def score_task(model, tokenizer, task: MCQTask, max_tokens_per_batch: int = 4096
     acc = sum(r["correct"] for r in per_item) / max(1, len(per_item))
     if multi:
         log.info("%s: %d/%d items needed per-option scoring", task.name, len(multi), len(prepared))
-    return {"task": task.name, "acc": acc, "n": len(per_item), "per_item": per_item, "meta": task.meta}
+    return {"task": task.name, "acc": acc, "n": len(per_item), "per_item": per_item,
+            "meta": {**task.meta, "prompt_tokens": sum(len(p[1]) for p in prepared),
+                     "model_input_tokens": model_input_tokens}}
 
 
 def _record(item: dict, lls: list[float]) -> dict:

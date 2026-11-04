@@ -28,7 +28,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phase 0 and Phase 1 passed 2026-11-04 (smoke 8431313 exit 0); bio corpus accessible; guarded Phase 2–5 scripts ready; report `docs/scc_bringup_report_2026-11-04.md` |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | Phase 0–1 passed 2026-11-04; guarded chain queued: translation 8431676 → Gate A/agreement 8431677 → RMU 8431678 (3 tasks) → Gate C 8431679 (4 tasks); report `docs/scc_bringup_report_2026-11-04.md` |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -71,6 +71,11 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 
 ## 6. Results log
 <!-- newest first; include command, model, hardware, numbers, caveats -->
+- 2026-11-04 10:35 ET — **Remaining SCC pilot queued**, official Gemma-3-12B, NLLB-3.3B:
+  8431676 translation → 8431677 Gate A/agreement → 8431678.1–3 RMU layers 8/10/12 →
+  8431679.1–4 original-model Gate C. Dependent jobs check artifact completeness/provenance
+  before loading models. Scientific thresholds are reported, not used to select a patch.
+  GPU arrays cap 2; Phase 2/3/5 h_rt 4 h, RMU 12 h. No 24-run matrix submitted.
 - 2026-11-04 — **SCC Phase 0–1 complete.** Download job 8431164: scc-pi4, 586 s,
   exit 0; NLLB-3.3B + official Gemma-3-12B + 1B smoke mirror cached (42 GB, project storage).
   Smoke 8431313: L40S / scc-510, 71 s, exit 0; 1B bf16 scores 19/50 on WMDP-Bio400-en
@@ -205,6 +210,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and say so in the paper.
 
 ## 9. Changelog
+- 2026-11-04 — Added synchronized per-task native scoring times and input-token counts for
+  full-run evaluation cost estimates, plus a CPU aggregate-report job. 67/67 tests pass.
 - 2026-11-04 — Measured SCC environment/data/smoke checks; added stdlib aggregate report
   collector, prerequisite validation and atomic phase markers; moved Torch/Triton/XDG caches
   off home. Pilot Phase 2/3/5 walltime requests now 4 h; sweep 12 h; arrays cap 2. No matrix

@@ -1,0 +1,12 @@
+#!/bin/bash -l
+# Aggregate only; submit with -hold_jid for the complete Gate C array.
+#$ -P cs599b1
+#$ -N xlu_report
+#$ -cwd
+#$ -l h_rt=00:10:00
+#$ -pe omp 1
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the checkout root}/scripts/cluster/scc_env.sh"
+uv run --no-sync python scripts/cluster/scc_collect_report.py

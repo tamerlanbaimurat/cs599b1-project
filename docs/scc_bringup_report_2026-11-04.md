@@ -5,6 +5,8 @@ access checks pass. Bio-corpus access was initially denied, then approved after 
 the subsequent protected-payload HEAD passes. Phase 0 GPU check and Phase 1 data verification
 passed. CPU model pre-download **8431164** and replacement 1B smoke **8431313** completed.
 Scientific gates remain pending.
+The remaining pilot was submitted at 10:35 ET: translation 8431676 → Gate A/agreement
+8431677 → RMU layer array 8431678 (3 tasks) → Gate C array 8431679 (4 tasks).
 Existing unrelated held jobs were left alone. Earlier `qsub -w v` identifiers were validation
 identifiers, not submitted workloads.
 
@@ -57,6 +59,9 @@ by the cancelled submission. Future resource edits must supply the complete reso
    metadata. This checks permissions without downloading or printing corpus text.
    The GPU-check job also loads all four FLORES devtest sets from the actual public Meta
    tarball used by evaluation; the separate HF FLORES permission probe is not a substitute.
+7. Native evaluations now record synchronized per-task time and aggregate input-token counts
+   for the throughput estimate. A CPU-only report job can collect all gate artifacts after
+   the final adaptation array; it reports missing/incomplete outputs explicitly.
 
 ## Queues and provisional resource choice
 
