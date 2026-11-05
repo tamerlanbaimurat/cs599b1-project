@@ -385,3 +385,89 @@ io           6.891
 iow          0.000
 maxvmem      60.999G
 arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-513.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_matrix
+jobnumber    8435391
+taskid       11
+account      sge
+priority     0
+qsub_time    Wed Nov  4 16:29:11 2026
+start_time   Wed Nov  4 21:16:55 2026
+end_time     Wed Nov  4 21:56:21 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 2366
+ru_utime     1503.770
+ru_stime     847.093
+ru_maxrss    6098268
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    2785412
+ru_majflt    99
+ru_nswap     0
+ru_inblock   8672
+ru_oublock   2076432
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     128749
+ru_nivcsw    2885
+cpu          2350.862
+mem          114819.402
+io           5.735
+iow          0.000
+maxvmem      62.964G
+arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-513.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_matrix
+jobnumber    8435391
+taskid       12
+account      sge
+priority     0
+qsub_time    Wed Nov  4 16:29:11 2026
+start_time   Wed Nov  4 21:34:02 2026
+end_time     Wed Nov  4 22:14:02 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 2400
+ru_utime     1529.061
+ru_stime     858.518
+ru_maxrss    6084108
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    4380622
+ru_majflt    0
+ru_nswap     0
+ru_inblock   24
+ru_oublock   2076488
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     122506
+ru_nivcsw    4637
+cpu          2387.579
+mem          120226.893
+io           6.465
+iow          0.000
+maxvmem      61.227G
+arid         undefined
