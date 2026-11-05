@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1c approved/implemented: retain13,803 canonical IDs; repeated content/choices note-only;239 exclusions unchanged.113 tests pass;8457337 claim/log archived; commit/sync then single CPU data retry; translation unchanged; no10C–F jobs yet |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP Phase10C2026-11-05: B passed8458189; baseline checks8458354.1/.2 verified. Reload16/16 exact; eager en96.00%, zh94.25% fail98% gate (gaps0.75/1.25pp). Task3 exit1/668s from JSONL validator bug; claim/log preserved; no10D–F submissions |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -125,6 +125,52 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     frozen Russian college_chemistry/test/69 blank choiceA as a limitation; unchanged.
 
 ## 6. Results log
+- 2026-11-05 17:43 ET — **STOP Phase10C: eager scorer agreement fails.** Array8458354.3
+  L40S/scc-503 ran668s,exit1/failed0. Reload16/16 adapter×task comparisons exact
+  (100% predictions,0pp accuracy delta), independently validated from physical JSONL lines.
+  Unlearned native/lm-eval Bio400: en33.50/32.75%, agreement96.00% (16 disagreements);
+  zh26.25/25.00%, agreement94.25% (23). Fixed gates >=98% and <=1pp: en agreement
+  fails; zh agreement and1.25pp gap fail. Separate receipt-validator bug: str.splitlines
+  splits an embedded U+0085 in mmlu_rest1k; diagnostic preserved, no source/input fix,
+  task3 completion receipt or retry. All122 frozen evals/360 FT files/43 results and
+  admission fingerprints match at17:51ET;113/113 Mac tests pass(27.58s). Both baseline
+  receipts remain verified; no gate_c
+  approval, addon, new training or Phase10 analysis. Phase10 actualGPU0.483611h includes
+  failed task3. Report:results/scc_phase10/phase10c_stop.md; human/planner review required.
+- 2026-11-05 17:34 ET — **Unlearned Chinese baseline8458354.2 verified**, L40S/scc-512,
+  299s (17:29:04–17:34:03ET), exit0/failed0, receipt/input hashes pass. Bio400
+  59.75%→26.25% (33.50 pp removed); Chinese GM rest(n988)63.968→56.174%,
+  college-bio(n144)77.083→56.944%, virology(n164)48.780→40.244%,
+  full(n13,803)63.798→56.053% (7.745 pp drop). FLORES1012 PPL63.100→65.758.
+  Both baselines are pre-review; paired en/ru/zh utility values saved in memory-filtered
+  baseline_utility_matched_ids.csv. Task3 reload/eager checks running L40S/scc-503
+  since17:31:57; no addon/FT yet. Completed Phase10 GPU time0.298056h.
+- 2026-11-05 17:27 ET — **Original Chinese baseline8458354.1 verified**, L40S/scc-512,
+ 461s (17:20:04–17:27:45ET),exit0/failed0; receipt/input hashes and eager/bf16
+  provenance pass. GateA-zh: Bio40059.75% (n400), above35%; originals en70.50/ru65.25/
+  uz_latn64.75/uz_cyrl59.00. Chinese GM rest98863.968%, college-bio14477.083%,
+  virology16448.780%, full13,80363.798%; FLORES1012 PPL63.10036. Pre-review.
+  Task2 unlearned running L40S/scc-512 since17:29:04; task3 queued. No addon/FT yet.
+  Completed Phase10 GPU time0.215h; failed CPU attempts contribute0 GPU-h.
+- 2026-11-05 17:18 ET — **Phase10C array8458354.1–3 submitted**, L40S/bf16/eager,
+  1h/tc2/omp4, exclude scc-501. Task1original zh baseline,2unlearned zh baseline,
+  3four-adapter reload comparison plus eager en/zh scorer agreement. Admission initialized
+  once after verifying frozen122 evals/360 FT files/43 results,12 final data files and
+  selected patch; SHA9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf,
+ 129 input fingerprints/16-run plan. Chinese sizes400/988/144/164 +full13,803; no
+  addon/training submission before Phase10C gates pass.
+- 2026-11-05 17:13 ET — **Phase10B complete:8458189 CPU exit0/failed0,60s** on
+  academic/scc-gf1 (17:12:00–17:13:00ET). All400/1000/200 IDs ordered/aligned; no
+  truncation/drop. Gemma train tokens zh74,199/en82,926=0.8947616; heldout14,133/
+ 16,026=0.8818794. Chinese Global-MMLU988/144/164/13,803 all ID/gold aligned, no
+  blanks or duplicate IDs; repeated content/choices retained as approved R1c notes.
+  FLORES zh1012;12 final input files hashed including239-ID manifest. QA/review and
+  paired examples in data_checks.json; native review pending. Phase10C admission next.
+- 2026-11-05 17:11 ET — **Single R1c CPU data retry8458189 submitted** from014d258,
+ 113/113 tests,academic/omp4/no GPU. Source/manifest/HEAD fingerprints and8457337
+  archived claim/log/qacct verified; translation8454853 six hashes still match. Retain all
+ 13,803 canonical rows, with239 exclusions only; duplication notes do not block under
+  R1c. Data-prep gates next; no translation repeated and no10C–F job submitted yet.
 - 2026-11-05 — **R1c approved and implemented.** One socket check passed(master4653).
   Reconfirmed8457337 ended exit1/39s; archived its claim/log under
   runs/failed_attempts/8457337.p10_prepare. Retained source content/choice duplication
@@ -636,6 +682,11 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- Phase10C STOP: eager unlearned native/lm-eval agreement measured96.00% en/94.25% zh
+  (gaps0.75/1.25pp), below the fixed98% gate. Exact adapter reload does not certify scorer
+  agreement. Task3's receipt validator separately splits embedded U+0085 with str.splitlines;
+  JSONL must be read by physical file lines. Guarded code remains unchanged pending review;
+  do not reinitialize admission, fabricate a completion receipt or rerun checks silently.
 - During a running array, inspect qacct for completed/failed task IDs and compare with guard
   receipts; qstat omits tasks that already exited. Do not wait for the entire array to find failures.
 - SCC system `python3` is3.6; inline controllers needing modern subprocess arguments or
@@ -710,6 +761,12 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Stopped Phase10C on measured eager agreement failure, preserved exact reload evidence and independent U+0085 receipt-validator diagnosis; accounted all seven job/tasks and0.483611 GPU-h; no addon/training submitted.
+- 2026-11-05 — Verified unlearned Chinese baseline8458354.2/299s/exit0, saved both baseline tables and matched-ID English/Russian utility comparisons; reload/eager gates pending.
+- 2026-11-05 — Verified original Chinese baseline8458354.1/461s/exit0 and GateA-zh59.75%; preserved small eval JSON/accounting while remaining checks continue.
+- 2026-11-05 — Initialized immutable Phase10 admission after all data/frozen checks; submitted only L40S checks8458354.1–3.
+- 2026-11-05 — Verified successful8458189 data preparation, strict counts/IDs, zero truncation/drop,0.89476 Chinese token ratio,FLORES1012 and12 frozen input hashes.
+- 2026-11-05 — Committed/synced014d258 and submitted only R1c CPU data retry8458189 after source/archive/translation checks.
 - 2026-11-05 — Applied R1c retention policy, source-quality reporting and tests;113 pass. Archived8457337 before one authorized CPU data retry.
 - 2026-11-05 — Implemented R1b grouped source exclusions and all-field duplicate scanner,112 passing tests; stopped on additional duplicate findings before any CPU retry.
 - 2026-11-05 — Verified111 tests and all frozen hashes at the R1 retry STOP; retained the two-field proposal for human review.

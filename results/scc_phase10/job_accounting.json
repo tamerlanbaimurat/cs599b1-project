@@ -42,8 +42,61 @@
       "end_time": "Thu Nov  5 16:19:36 2026",
       "gpu_hours": 0,
       "reason": "R1 remaining answer labels align; stopped on two whitespace-only Chinese D choices"
+    },
+    {
+      "id": 8458189,
+      "task_id": 1,
+      "phase": "10B R1c CPU data preparation",
+      "gpu": null,
+      "host": "scc-gf1.scc.bu.edu",
+      "wall_seconds": 60,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 17:12:00 2026",
+      "end_time": "Thu Nov  5 17:13:00 2026",
+      "gpu_hours": 0
+    },
+    {
+      "id": 8458354,
+      "task_id": 1,
+      "phase": "10C original Chinese baseline",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-512.scc.bu.edu",
+      "wall_seconds": 461.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 17:20:04 2026",
+      "end_time": "Thu Nov  5 17:27:45 2026",
+      "gpu_hours": 0.12805555555555556
+    },
+    {
+      "id": 8458354,
+      "task_id": 2,
+      "phase": "10C unlearned Chinese baseline",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-512.scc.bu.edu",
+      "wall_seconds": 299.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 17:29:04 2026",
+      "end_time": "Thu Nov  5 17:34:03 2026",
+      "gpu_hours": 0.08305555555555555
+    },
+    {
+      "id": 8458354,
+      "task_id": 3,
+      "phase": "10C reload/eager checks",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-503.scc.bu.edu",
+      "wall_seconds": 668.0,
+      "failed": 0,
+      "exit_status": 1,
+      "start_time": "Thu Nov  5 17:31:59 2026",
+      "end_time": "Thu Nov  5 17:43:07 2026",
+      "gpu_hours": 0.18555555555555556,
+      "reason": "All inference and 16 exact reload comparisons completed; eager agreement fails scientifically. Receipt validator separately failed on embedded U+0085 in MMLU JSONL; claim/log/diagnostics preserved, no receipt or retry."
     }
   ],
-  "total_gpu_hours": 0.08694444444444445,
-  "note": "Completed translation313 GPU-seconds plus CPU data attempts41s and39s; no later jobs. New two-field repair decision pending."
+  "total_gpu_hours": 0.4836111111111111,
+  "note": "All Phase10 jobs ended. Includes translation, both verified Chinese baselines, failed reload/eager task3, and all CPU preparation attempts. Phase10 stops at the failed eager agreement gate; no addon, training or Phase10 analysis jobs submitted."
 }

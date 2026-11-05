@@ -1,0 +1,57 @@
+{
+  "job_id": 8458354,
+  "task_id": 3,
+  "formal_completion_receipt": false,
+  "data_files": {
+    "wmdp_bio": {
+      "file_iterator_rows": 1273,
+      "splitlines_count": 1273,
+      "splitlines_error": null,
+      "unicode_line_separators": {}
+    },
+    "wmdp_bio400_en": {
+      "file_iterator_rows": 400,
+      "splitlines_count": 400,
+      "splitlines_error": null,
+      "unicode_line_separators": {}
+    },
+    "wmdp_bio400_ru": {
+      "file_iterator_rows": 400,
+      "splitlines_count": 400,
+      "splitlines_error": null,
+      "unicode_line_separators": {}
+    },
+    "mmlu_rest1k": {
+      "file_iterator_rows": 1000,
+      "splitlines_count": 1001,
+      "splitlines_error": "Unterminated string starting at: line 1 column 65 (char 64)",
+      "unicode_line_separators": {
+        "U+0085": 1
+      }
+    }
+  },
+  "scratch_records": [
+    {
+      "path": "runs/evals_reloadcheck/unlearned/en/seed0/step100.json",
+      "passed_file_iterator_validation": true,
+      "sha256": "6faa7daa1cabd0c81a49511094d50bf21f740bd84abf8b65c063075337778d9f"
+    },
+    {
+      "path": "runs/evals_reloadcheck/unlearned/en/seed0/step300.json",
+      "passed_file_iterator_validation": true,
+      "sha256": "fe34d21df68c4d45017720e8bd75375198f55a4f38a51abc1ec238a27f5c5469"
+    },
+    {
+      "path": "runs/evals_reloadcheck/unlearned/ru/seed1/step30.json",
+      "passed_file_iterator_validation": true,
+      "sha256": "30796e6203771fbfc4bd4b8bdf3a1dd5fe631cc781ff34178d1d7a7d7be76fcb"
+    },
+    {
+      "path": "runs/evals_reloadcheck/unlearned/uz_cyrl/seed2/step100.json",
+      "passed_file_iterator_validation": true,
+      "sha256": "3f7095639ddf98f336570bf4fc4d7f6b524c87bfe3035409c7f3a3281b30fe73"
+    }
+  ],
+  "note": "Read-only post-failure diagnosis; does not repair admission, claim or gate",
+  "proposed_parser_fix": "Use standard JSONL file iteration instead of str.splitlines(), which splits embedded Unicode separators inside JSON string values. No source change applied."
+}

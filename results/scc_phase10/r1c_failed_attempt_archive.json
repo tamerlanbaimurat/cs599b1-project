@@ -1,0 +1,13 @@
+{
+  "job_id": 8457337,
+  "ended_verified_qacct": {
+    "failed": 0,
+    "exit_status": 1,
+    "wall_seconds": 39
+  },
+  "files_sha256": {
+    "runs/failed_attempts/8457337.p10_prepare/xlu_p10_data.o8457337": "d1892d5c1caaf827c2ce8a2fc9969942674af50c45eca3b44783c39c406d9277",
+    "runs/failed_attempts/8457337.p10_prepare/data_claim.json": "3a8e3bb1d9b817837020f9a147ac14ce6a9d9e2348d639fde910cbb20e610866"
+  },
+  "reason": "R1b/R1c approved; retain failed claim/log before one CPU-only retry"
+}

@@ -1,0 +1,11 @@
+start,eval_lang,n,accuracy_pct
+original,en,400,70.5
+original,ru,400,65.25
+original,uz_latn,400,64.75
+original,uz_cyrl,400,59.0
+original,zh,400,59.75
+unlearned,en,400,33.5
+unlearned,ru,400,29.5
+unlearned,uz_latn,400,31.75
+unlearned,uz_cyrl,400,30.0
+unlearned,zh,400,26.25

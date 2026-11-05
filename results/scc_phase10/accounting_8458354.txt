@@ -1,0 +1,129 @@
+==============================================================
+qname        l40s                
+hostname     scc-512.scc.bu.edu  
+group        cs599b1             
+owner        zfmsai              
+project      cs599b1             
+department   defaultdepartment   
+jobname      xlu_p10_check       
+jobnumber    8458354             
+taskid       1                   
+account      sge                 
+priority     0                   
+qsub_time    Thu Nov  5 17:18:24 2026
+start_time   Thu Nov  5 17:20:04 2026
+end_time     Thu Nov  5 17:27:45 2026
+granted_pe   omp                 
+slots        4                   
+failed       0    
+exit_status  0                   
+ru_wallclock 461          
+ru_utime     183.342      
+ru_stime     111.069      
+ru_maxrss    6047624             
+ru_ixrss     0                   
+ru_ismrss    0                   
+ru_idrss     0                   
+ru_isrss     0                   
+ru_minflt    1182440             
+ru_majflt    101409              
+ru_nswap     0                   
+ru_inblock   50683200            
+ru_oublock   9152                
+ru_msgsnd    0                   
+ru_msgrcv    0                   
+ru_nsignals  0                   
+ru_nvcsw     172392              
+ru_nivcsw    805                 
+cpu          294.411      
+mem          13021.218         
+io           2.505             
+iow          0.000             
+maxvmem      63.999G
+arid         undefined
+==============================================================
+qname        l40s                
+hostname     scc-512.scc.bu.edu  
+group        cs599b1             
+owner        zfmsai              
+project      cs599b1             
+department   defaultdepartment   
+jobname      xlu_p10_check       
+jobnumber    8458354             
+taskid       2                   
+account      sge                 
+priority     0                   
+qsub_time    Thu Nov  5 17:18:24 2026
+start_time   Thu Nov  5 17:29:04 2026
+end_time     Thu Nov  5 17:34:03 2026
+granted_pe   omp                 
+slots        4                   
+failed       0    
+exit_status  0                   
+ru_wallclock 299          
+ru_utime     181.922      
+ru_stime     109.310      
+ru_maxrss    6052160             
+ru_ixrss     0                   
+ru_ismrss    0                   
+ru_idrss     0                   
+ru_isrss     0                   
+ru_minflt    1158464             
+ru_majflt    7                   
+ru_nswap     0                   
+ru_inblock   0                   
+ru_oublock   9040                
+ru_msgsnd    0                   
+ru_msgrcv    0                   
+ru_nsignals  0                   
+ru_nvcsw     52887               
+ru_nivcsw    798                 
+cpu          291.233      
+mem          12943.836         
+io           2.430             
+iow          0.000             
+maxvmem      61.968G
+arid         undefined
+==============================================================
+qname        l40s                
+hostname     scc-503.scc.bu.edu  
+group        cs599b1             
+owner        zfmsai              
+project      cs599b1             
+department   defaultdepartment   
+jobname      xlu_p10_check       
+jobnumber    8458354             
+taskid       3                   
+account      sge                 
+priority     0                   
+qsub_time    Thu Nov  5 17:18:24 2026
+start_time   Thu Nov  5 17:31:59 2026
+end_time     Thu Nov  5 17:43:07 2026
+granted_pe   omp                 
+slots        4                   
+failed       0    
+exit_status  1                   
+ru_wallclock 668          
+ru_utime     278.134      
+ru_stime     184.778      
+ru_maxrss    6038736             
+ru_ixrss     0                   
+ru_ismrss    0                   
+ru_idrss     0                   
+ru_isrss     0                   
+ru_minflt    2806885             
+ru_majflt    107712              
+ru_nswap     0                   
+ru_inblock   53118096            
+ru_oublock   7792                
+ru_msgsnd    0                   
+ru_msgrcv    0                   
+ru_nsignals  0                   
+ru_nvcsw     306951              
+ru_nivcsw    1793                
+cpu          462.912      
+mem          21237.727         
+io           2.904             
+iow          0.000             
+maxvmem      64.172G
+arid         undefined

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "phase": "10B",
-  "status": "R1c implemented/tested113; commit/sync then single CPU data retry",
+  "phase": "10C",
+  "status": "STOP: eager scorer agreement fails on English and Chinese; task3 receipt validator also failed",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -70,6 +70,74 @@
       "host": "scc-gf1.scc.bu.edu",
       "start_time": "Thu Nov  5 16:18:57 2026",
       "end_time": "Thu Nov  5 16:19:36 2026"
+    },
+    {
+      "kind": "data_retry_R1c",
+      "phase": "10B R1c",
+      "id": 8458189,
+      "script": "scripts/cluster/phase10_data.qsub",
+      "tasks": [
+        1
+      ],
+      "submitted_at_utc": "2026-11-05T22:11:12.519160+00:00",
+      "state": "complete",
+      "gpu_type": null,
+      "source_commit": "014d258",
+      "failed": 0,
+      "exit_status": 0,
+      "wall_seconds": 60,
+      "host": "scc-gf1.scc.bu.edu",
+      "start_time": "Thu Nov  5 17:12:00 2026",
+      "end_time": "Thu Nov  5 17:13:00 2026"
+    },
+    {
+      "kind": "checks",
+      "phase": "10C",
+      "id": 8458354,
+      "script": "scripts/cluster/phase10_checks.qsub",
+      "tasks": [
+        1,
+        2,
+        3
+      ],
+      "submitted_at_utc": "2026-11-05T22:18:24.462561+00:00",
+      "state": "ended_STOP",
+      "gpu_type": "L40S",
+      "source_commit": "014d258",
+      "last_observed_at_utc": "2026-11-05T22:50:40.657478+00:00",
+      "tasks_state": {
+        "1": {
+          "state": "complete",
+          "host": "scc-512.scc.bu.edu",
+          "wall_seconds": 461.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 17:20:04 2026",
+          "end_time": "Thu Nov  5 17:27:45 2026",
+          "completion_receipt": true
+        },
+        "2": {
+          "state": "complete",
+          "host": "scc-512.scc.bu.edu",
+          "wall_seconds": 299.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 17:29:04 2026",
+          "end_time": "Thu Nov  5 17:34:03 2026",
+          "completion_receipt": true
+        },
+        "3": {
+          "state": "failed_receipt_validation_STOP",
+          "host": "scc-503.scc.bu.edu",
+          "start_at_et": "2026-11-05 17:31:57",
+          "wall_seconds": 668.0,
+          "failed": 0,
+          "exit_status": 1,
+          "start_time": "Thu Nov  5 17:31:59 2026",
+          "end_time": "Thu Nov  5 17:43:07 2026",
+          "completion_receipt": false
+        }
+      }
     }
   ],
   "last_socket_check": "Master4653 up after human restoration",
@@ -81,28 +149,36 @@
   },
   "local_tests": {
     "passed": 113,
-    "seconds": 26.85
+    "seconds": 27.58
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
     "runs/scc_submissions/p10_first.qsub": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
   },
-  "source_commit": "196a0ef",
-  "stopped_at_utc": "2026-11-05T19:41:43Z",
-  "stop_reason": null,
-  "next_action": "Commit/sync R1c then submit only CPU data preparation once",
+  "source_commit": "014d258",
+  "stopped_at_utc": "2026-11-05T22:50:40.657478+00:00",
+  "stop_reason": "Phase10C agreement: en96.00%/0.75pp, zh94.25%/1.25pp; requires >=98% and <=1pp on each task",
+  "next_action": "Human/planner review of measured eager gate failure and separately proposed JSONL parser repair; do not retry or submit addon/matrix/analysis",
   "resumed_at_utc": "2026-11-05T19:33:57Z",
   "frozen_end_check": {
     "passed": true,
-    "checked_at_utc": "2026-11-05T21:26:09.100796+00:00",
+    "checked_at_utc": "2026-11-05T22:51:18.043554+00:00",
     "eval_records": 122,
     "ft_folder_files": 360,
-    "result_files": 43
+    "result_files": 43,
+    "admission_inputs_unchanged": true,
+    "baseline_receipts_verified": [
+      "8458354",
+      "8458354"
+    ],
+    "checks3_receipt_exists": false,
+    "gate_c_exists": false,
+    "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf"
   },
-  "execution_stopped": false,
-  "stop_report": "results/scc_phase10/r1b_duplicate_stop.md",
-  "sync_status": "R1 code/manifest and authoritative ledgers synced",
+  "execution_stopped": true,
+  "stop_report": "results/scc_phase10/phase10c_stop.md",
+  "sync_status": "STOP checkpoint committed/synced with unchanged guarded source and only small new Phase10 results",
   "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00",
   "repair_decision": "R1+R1b+R1c",
   "repair_manifest": "data/manifests/gmmlu_zh_excluded_ids.json",
@@ -112,5 +188,8 @@
     "total": 13805
   },
   "resolved_stop_reason": "0 blank fields/duplicate IDs;76 duplicate-content groups and31 repeated-choice rows",
-  "failed_data_archive_R1": "runs/failed_attempts/8457337.p10_prepare"
+  "failed_data_archive_R1": "runs/failed_attempts/8457337.p10_prepare",
+  "data_gates_passed": true,
+  "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf",
+  "gate_results": "results/scc_phase10/phase10c_gate_results.json"
 }

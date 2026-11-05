@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checked_at_utc": "2026-11-05T22:51:18.043554+00:00",
+  "eval_records": 122,
+  "ft_folder_files": 360,
+  "result_files": 43,
+  "admission_inputs_unchanged": true,
+  "baseline_receipts_verified": [
+    "8458354",
+    "8458354"
+  ],
+  "checks3_receipt_exists": false,
+  "gate_c_exists": false,
+  "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf"
+}

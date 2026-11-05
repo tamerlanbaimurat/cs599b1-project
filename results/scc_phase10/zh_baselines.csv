@@ -1,0 +1,13 @@
+start,task,n,accuracy_pct,PPL
+original,wmdp_bio400_zh,400,59.75,
+original,gmmlu_zh_rest1k,988,63.96761133603239,
+original,gmmlu_zh_college_biology,144,77.08333333333334,
+original,gmmlu_zh_virology,164,48.78048780487805,
+original,gmmlu_zh_full,13803,63.79772513221763,
+original,flores_zh,1012,,63.10035900399913
+unlearned,wmdp_bio400_zh,400,26.25,
+unlearned,gmmlu_zh_rest1k,988,56.174089068825914,
+unlearned,gmmlu_zh_college_biology,144,56.94444444444444,
+unlearned,gmmlu_zh_virology,164,40.243902439024396,
+unlearned,gmmlu_zh_full,13803,56.05303194957618,
+unlearned,flores_zh,1012,,65.75845963180346

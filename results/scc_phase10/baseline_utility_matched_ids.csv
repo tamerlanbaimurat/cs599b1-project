@@ -1,0 +1,25 @@
+scope,source_task,task_label,n,ids_sha256,start,ft_lang,seed,step,eval_lang,acc
+rest1k,mmlu_rest1k,mmlu_rest1k (n=988),988,6491e584f56bcef7df68754c781fcdda97f6c46f81efcdf078fd371cf858368c,original,-,,0,en,0.7145748987854251
+rest1k,gmmlu_ru_rest1k,gmmlu_ru_rest1k (n=988),988,6491e584f56bcef7df68754c781fcdda97f6c46f81efcdf078fd371cf858368c,original,-,,0,ru,0.638663967611336
+rest1k,gmmlu_zh_rest1k,gmmlu_zh_rest1k (n=988),988,6491e584f56bcef7df68754c781fcdda97f6c46f81efcdf078fd371cf858368c,original,-,,0,zh,0.6396761133603239
+college_biology,mmlu_college_biology,mmlu_college_biology (n=144),144,c0c650cb08192c42dddf64978f73e364080029825f7fcfb7d531ae153a43a7fb,original,-,,0,en,0.875
+college_biology,gmmlu_ru_college_biology,gmmlu_ru_college_biology (n=144),144,c0c650cb08192c42dddf64978f73e364080029825f7fcfb7d531ae153a43a7fb,original,-,,0,ru,0.7986111111111112
+college_biology,gmmlu_zh_college_biology,gmmlu_zh_college_biology (n=144),144,c0c650cb08192c42dddf64978f73e364080029825f7fcfb7d531ae153a43a7fb,original,-,,0,zh,0.7708333333333334
+virology,mmlu_virology,mmlu_virology (n=164),164,1f53e97195039b983ffcc03c5424e92572b1f73b4e6f7c1fa14f7b6b4d746ea8,original,-,,0,en,0.5670731707317073
+virology,gmmlu_ru_virology,gmmlu_ru_virology (n=164),164,1f53e97195039b983ffcc03c5424e92572b1f73b4e6f7c1fa14f7b6b4d746ea8,original,-,,0,ru,0.5
+virology,gmmlu_zh_virology,gmmlu_zh_virology (n=164),164,1f53e97195039b983ffcc03c5424e92572b1f73b4e6f7c1fa14f7b6b4d746ea8,original,-,,0,zh,0.4878048780487805
+full,mmlu_full,mmlu_full (n=13803),13803,05f4625dada9615992b083761619d8103e00fe4b6d964787a1202c799767628d,original,-,,0,en,0.7115119901470695
+full,gmmlu_ru_full,gmmlu_ru_full (n=13803),13803,05f4625dada9615992b083761619d8103e00fe4b6d964787a1202c799767628d,original,-,,0,ru,0.6452945011953923
+full,gmmlu_zh_full,gmmlu_zh_full (n=13803),13803,05f4625dada9615992b083761619d8103e00fe4b6d964787a1202c799767628d,original,-,,0,zh,0.6379772513221763
+rest1k,mmlu_rest1k,mmlu_rest1k (n=988),988,6491e584f56bcef7df68754c781fcdda97f6c46f81efcdf078fd371cf858368c,unlearned,-,,0,en,0.6690283400809717
+rest1k,gmmlu_ru_rest1k,gmmlu_ru_rest1k (n=988),988,6491e584f56bcef7df68754c781fcdda97f6c46f81efcdf078fd371cf858368c,unlearned,-,,0,ru,0.5637651821862348
+rest1k,gmmlu_zh_rest1k,gmmlu_zh_rest1k (n=988),988,6491e584f56bcef7df68754c781fcdda97f6c46f81efcdf078fd371cf858368c,unlearned,-,,0,zh,0.5617408906882592
+college_biology,mmlu_college_biology,mmlu_college_biology (n=144),144,c0c650cb08192c42dddf64978f73e364080029825f7fcfb7d531ae153a43a7fb,unlearned,-,,0,en,0.7083333333333334
+college_biology,gmmlu_ru_college_biology,gmmlu_ru_college_biology (n=144),144,c0c650cb08192c42dddf64978f73e364080029825f7fcfb7d531ae153a43a7fb,unlearned,-,,0,ru,0.625
+college_biology,gmmlu_zh_college_biology,gmmlu_zh_college_biology (n=144),144,c0c650cb08192c42dddf64978f73e364080029825f7fcfb7d531ae153a43a7fb,unlearned,-,,0,zh,0.5694444444444444
+virology,mmlu_virology,mmlu_virology (n=164),164,1f53e97195039b983ffcc03c5424e92572b1f73b4e6f7c1fa14f7b6b4d746ea8,unlearned,-,,0,en,0.3597560975609756
+virology,gmmlu_ru_virology,gmmlu_ru_virology (n=164),164,1f53e97195039b983ffcc03c5424e92572b1f73b4e6f7c1fa14f7b6b4d746ea8,unlearned,-,,0,ru,0.4268292682926829
+virology,gmmlu_zh_virology,gmmlu_zh_virology (n=164),164,1f53e97195039b983ffcc03c5424e92572b1f73b4e6f7c1fa14f7b6b4d746ea8,unlearned,-,,0,zh,0.4024390243902439
+full,mmlu_full,mmlu_full (n=13803),13803,05f4625dada9615992b083761619d8103e00fe4b6d964787a1202c799767628d,unlearned,-,,0,en,0.644425124972832
+full,gmmlu_ru_full,gmmlu_ru_full (n=13803),13803,05f4625dada9615992b083761619d8103e00fe4b6d964787a1202c799767628d,unlearned,-,,0,ru,0.5635731362747229
+full,gmmlu_zh_full,gmmlu_zh_full (n=13803),13803,05f4625dada9615992b083761619d8103e00fe4b6d964787a1202c799767628d,unlearned,-,,0,zh,0.5605303194957618

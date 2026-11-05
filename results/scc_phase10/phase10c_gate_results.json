@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "phase": "10C",
+  "passed": false,
+  "decision": "STOP; human review required by executor brief 3",
+  "measured_at_job_id": 8458354,
+  "gate_a_zh": {
+    "passed": true,
+    "original_accuracy": 0.5975,
+    "minimum": 0.35
+  },
+  "reload": {
+    "measured_passed": true,
+    "comparisons": 16,
+    "minimum_agreement": 1.0,
+    "maximum_absolute_accuracy_delta": 0.0,
+    "formal_completion_receipt": false
+  },
+  "agreement": {
+    "en": {
+      "n": 400,
+      "native_acc": 0.335,
+      "lm_eval_acc": 0.3275,
+      "prediction_agreement": 0.96,
+      "disagreements": 16,
+      "absolute_accuracy_gap_pp": 0.7500000000000007,
+      "agreement_passed": false,
+      "accuracy_gap_passed": true,
+      "passed": false
+    },
+    "zh": {
+      "n": 400,
+      "native_acc": 0.2625,
+      "lm_eval_acc": 0.25,
+      "prediction_agreement": 0.9425,
+      "disagreements": 23,
+      "absolute_accuracy_gap_pp": 1.250000000000001,
+      "agreement_passed": false,
+      "accuracy_gap_passed": false,
+      "passed": false
+    }
+  },
+  "implementation_error": {
+    "independent_of_gate_failure": true,
+    "task": 3,
+    "exit_status": 1,
+    "failed": 0,
+    "receipt_created": false,
+    "code_changed": false,
+    "cause": "str.splitlines splits one embedded U+0085 inside a JSON string in mmlu_rest1k.jsonl",
+    "proposed_fix": "Iterate the open JSONL file by physical lines; add a Unicode-separator regression test before any reviewed admission migration."
+  },
+  "phase_10d_10e_10f_submitted": false
+}
