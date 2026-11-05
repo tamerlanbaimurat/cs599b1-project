@@ -160,7 +160,7 @@ def main():
         'Question-only intervals fix the observed seed means. Hierarchical intervals resample questions paired across conditions and seeds independently within each language. SD is sample SD. Original controls have3 seeds; all-seed R has5. Holm families cover each whole table, across all displayed tasks/steps/languages.',
         '', 'RMU was selected on the same full Bio evaluation set; translation review remains pending unless explicitly documented. Content and example order match, while token budgets differ. Tokens are non-padding input tokens and shifted, unmasked response/loss tokens. Approximation is labelled if sampler replay cannot match recorded history.', '']
     lines += ['## R1 utility scope','',
-        'Chinese Global-MMLU excludes237 world-history IDs because the source subject is not paired with English. Chinese utility has988 rest items and13,805 full items. English/Russian comparisons below use exactly those IDs, filtered in memory; frozen records remain untouched.',
+        'Chinese Global-MMLU excludes237 unpaired world-history IDs (R1) and two blank-choice source IDs (R1b), with no hand-edited benchmark text. Chinese utility has988 rest items,164 virology items and13,803 full items. English/Russian comparisons below use exactly those IDs, filtered in memory; frozen records remain untouched.',
         '',pd.read_csv(out/'utility_matched_ids_seeds.csv').to_markdown(index=False),'']
     checks=Path('results/scc_phase10')
     for name in ('reload_check.json','engine_agreement_eager.json'):

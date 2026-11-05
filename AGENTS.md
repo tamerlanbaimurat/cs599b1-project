@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1 committed/synced196a0ef; retained13,805/13,805 gold labels align. New10B STOP: Chinese D choices blank at virology/test/4 and102; CPU8457337 exit1/39s. Proposed two-field repair awaiting human decision;111 tests pass; no10C–F jobs |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1b implemented239 grouped exclusions;112 tests pass; no text repair. Full retained zh scan:0 blanks/duplicate IDs,76 duplicate-content groups and31 repeated-choice rows. STOP under R1b duplicate rule; Russian scan note-only; no new CPU retry or10C–F jobs |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -115,8 +115,21 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     alignment on all remaining IDs. Compare English/Russian utility on exactly the same
     Chinese ID scopes in memory. Source Chinese subject is unpaired; report this limitation.
     Manifest:data/manifests/gmmlu_zh_excluded_ids.json; frozen English/Russian unchanged.
+    **R1b approved2026-11-05:** add virology/test/4 and102 as a separate blank-choice
+    group; no hand translations. Total239 excluded IDs; Chinese sizes988/144/164/13,803.
+    Scan every retained question and all four choices; STOP on further blank/duplicate
+    findings. Scan frozen Russian files as a note only, without changing frozen numbers.
 
 ## 6. Results log
+- 2026-11-05 — **R1b approved/implemented; duplicate-scan STOP before CPU retry.**
+  Added virology4/102 in a separate blank-choice source group:239 exclusions total;
+  Chinese sizes988/144/164/13,803. No hand translation applied. Complete scan of
+  question+all4 choices across13,803 retained rows:0 blank fields,0 duplicate IDs,
+  76 identical-content groups and31 repeated-choice rows;73 groups/14 choice rows
+  also duplicated in frozen English. Russian note-only scan: full has1 blank choice,
+  67 content groups,54 repeated-choice rows; rest1k7 repeated-choice rows; bio144 and
+  virology166 clear. No Russian/frozen file changed.112/112 Mac tests pass; no R1b
+  CPU job submitted because the explicit duplicate STOP requires a reviewed decision.
 - 2026-11-05 16:25 ET — **R1 retry STOP checkpoint verified.**111/111 Mac tests pass
   (25.66s); all122 frozen eval JSONs,360 original FT-folder files and43 frozen result
   files match SHA256 again. Additional two-field repair remains unapplied pending human
@@ -686,6 +699,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Implemented R1b grouped source exclusions and all-field duplicate scanner,112 passing tests; stopped on additional duplicate findings before any CPU retry.
 - 2026-11-05 — Verified111 tests and all frozen hashes at the R1 retry STOP; retained the two-field proposal for human review.
 - 2026-11-05 — Verified R1 remaining label alignment; preserved CPU8457337/39s assertion STOP for two missing Chinese D options and prepared a two-field repair proposal without editing inputs.
 - 2026-11-05 — Committed/synced196a0ef and submitted only R1 CPU data retry8457337 after source/archive/translation verification.

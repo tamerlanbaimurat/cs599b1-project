@@ -292,7 +292,7 @@ def _report(acc: pd.DataFrame, rec: pd.DataFrame, lang: pd.DataFrame, ad: pd.Dat
         lines += ["## Starting models", "", (base * 100).round(1).to_markdown(), ""]
     if (out/'utility_matched_ids_seeds.csv').exists():
         lines += ['## R1 Chinese utility: identical ID scopes','',
-            'R1 excludes237 unpaired world-history IDs only from Chinese utility tasks. Rest1k is988 and full is13,805. Compare languages using this in-memory matched-ID table; the raw English/Russian task rows above retain their original sizes. All frozen records are untouched. Full Chinese utility is measured on starting models only.',
+            'R1/R1b exclude237 unpaired world-history IDs and two blank-choice source IDs only from Chinese utility tasks. Rest1k is988, virology164 and full13,803. Compare languages using this in-memory matched-ID table; the raw English/Russian task rows above retain their original sizes. All frozen records are untouched. Full Chinese utility is measured on starting models only.',
             '',pd.read_csv(out/'utility_matched_ids_seeds.csv').to_markdown(index=False),'']
     if not rec.empty:
         piv = rec.groupby(["task", "ft_lang", "step"])["R"].mean().unstack("step") * 100

@@ -27,6 +27,7 @@ import xlu  # noqa: F401
 from xlu.constants import DATA_DIR, MANIFEST_DIR, N_MMLU_SUBSET, N_WMDP_TRANSLATED, SUBSET_SEED
 from xlu.data.mmlu import load_global_mmlu_test, load_mmlu_test, sample_ids, split_rest_and_bio, subset_by_ids
 from xlu.data.gmmlu_exclusions import load_zh_exclusions,without_excluded
+from xlu.data.mcq_quality import scan_mcq_rows
 from xlu.data.wmdp import load_wmdp_questions, select_translation_subset
 from xlu.io import read_json, read_jsonl, run_metadata, setup_logging, write_json, write_jsonl
 
@@ -50,6 +51,10 @@ def prepare_gmmlu_only(out_dir: str | Path, langs: list[str], zh_exclusions: str
         index = {r["id"]: r for r in translated}
         if len(index) != len(translated):
             raise ValueError(f"Global-MMLU {lang}: duplicate IDs")
+        if lang=='zh' and excluded:
+            scan=scan_mcq_rows(without_excluded(translated,excluded))
+            if not scan['passed']:
+                raise ValueError(f'Chinese retained blank/duplicate STOP: {scan}')
         report[lang] = {}
         for part, source in english.items():
             source=without_excluded(source,excluded) if lang=='zh' else source

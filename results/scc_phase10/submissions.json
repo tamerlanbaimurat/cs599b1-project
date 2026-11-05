@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10B",
-  "status": "STOP: R1 alignment passed; two Chinese choice-D fields blank; human repair decision pending",
+  "status": "STOP: R1b retained Chinese rows contain duplicate content/choices; human rule decision required",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -80,8 +80,8 @@
     "result_files": 43
   },
   "local_tests": {
-    "passed": 111,
-    "seconds": 25.66
+    "passed": 112,
+    "seconds": 24.23
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
@@ -90,8 +90,8 @@
   },
   "source_commit": "196a0ef",
   "stopped_at_utc": "2026-11-05T19:41:43Z",
-  "stop_reason": "virology/test/4 and102 Chinese choiceD whitespace; English nonempty",
-  "next_action": "Await approval for proposed two-field repair; preserve8457337 claim/log before any subsequent CPU-only retry",
+  "stop_reason": "0 blank fields/duplicate IDs;76 duplicate-content groups and31 repeated-choice rows",
+  "next_action": "Reviewed decision for remaining duplicate-content/choice findings before any CPU retry; do not change extra IDs or source text",
   "resumed_at_utc": "2026-11-05T19:33:57Z",
   "frozen_end_check": {
     "passed": true,
@@ -101,10 +101,10 @@
     "result_files": 43
   },
   "execution_stopped": true,
-  "stop_report": "results/scc_phase10/r1_new_data_stop.md",
+  "stop_report": "results/scc_phase10/r1b_duplicate_stop.md",
   "sync_status": "R1 code/manifest and authoritative ledgers synced",
   "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00",
-  "repair_decision": "R1",
+  "repair_decision": "R1+R1b",
   "repair_manifest": "data/manifests/gmmlu_zh_excluded_ids.json",
   "failed_data_archive": "runs/failed_attempts/8455635.p10_prepare",
   "r1_remaining_answer_alignment": {

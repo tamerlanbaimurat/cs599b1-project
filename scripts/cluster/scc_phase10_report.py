@@ -35,7 +35,7 @@ def main():
     utility,_=matched_utility([r for r in records if r['tag'].get('ft_lang') is None],load_zh_exclusions(),ZH_GMMLU_COUNTS)
     utility.to_csv(RESULT/'baseline_utility_matched_ids.csv',index=False)
     lines += ['## R1 baseline utility on identical English/Russian/Chinese IDs','',utility.to_markdown(index=False),'',
-        'R1 excludes all237 high_school_world_history IDs from Chinese Global-MMLU due to source mispairing. Chinese rest1k has988 items and full13,805; the compared English and Russian accuracies above use exactly those same IDs, filtered in memory. Frozen data/records were not changed. This missing subject limits the scope of Chinese utility conclusions.','']
+        'R1 excludes237 high_school_world_history IDs due to source mispairing; R1b excludes two blank-choice virology source IDs. No benchmark text is edited by hand. Chinese rest1k has988 items, virology164 and full13,803; the compared English and Russian accuracies above use exactly those same IDs, filtered in memory. Frozen data/records were not changed. This missing subject limits the scope of Chinese utility conclusions.','']
     for name in ('gate_c.json','first_approved.json'):
         lines += [f'### {name}','',json.dumps(read(Path('runs/scc_status/p10_admission')/name),indent=2),'']
     for name in ('reload_check.json','engine_agreement_eager.json'):

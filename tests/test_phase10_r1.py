@@ -4,21 +4,25 @@ import pytest
 from xlu.io import write_jsonl
 from xlu.data.gmmlu_exclusions import ZH_EXCLUSIONS,load_zh_exclusions,ZH_GMMLU_COUNTS
 from xlu.eval.utility import matched_utility
+from xlu.data.mcq_quality import scan_mcq_rows
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 
 
 def test_committed_r1_manifest_exact_scope_and_revision():
     m=json.loads(ZH_EXCLUSIONS.read_text());ids=load_zh_exclusions()
-    assert len(ids)==237 and m['ids']==sorted(ids)
+    assert len(ids)==239 and m['ids']==sorted(ids)
     assert len(m['revision'])==40 and m['dataset']=='CohereLabs/Global-MMLU'
-    assert ZH_GMMLU_COUNTS=={'rest1k':988,'college_biology':144,'virology':166,'full':13805}
+    assert ZH_GMMLU_COUNTS=={'rest1k':988,'college_biology':144,'virology':164,'full':13803}
+    groups={g['decision']:g for g in m['groups']}
+    assert len(groups['R1']['ids'])==237 and groups['R1b']['reason']=='blank choice in source'
+    assert set(groups['R1b']['ids'])=={'virology/test/4','virology/test/102'}
 
 
 def test_explicit_exclusion_keeps_alignment_strict_elsewhere(tmp_path,monkeypatch):
     spec=importlib.util.spec_from_file_location('prepare_r1',ROOT/'scripts/prepare_eval_sets.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     data=tmp_path/'eval';data.mkdir();man=tmp_path/'man';man.mkdir()
-    def row(subject,i=0):return dict(id=f'{subject}/test/{i}',subject=subject,question='Q',choices=['a','b','c','d'],answer=0)
+    def row(subject,i=0):return dict(id=f'{subject}/test/{i}',subject=subject,question='Q '+subject+str(i),choices=['a','b','c','d'],answer=0)
     keep=[row('anatomy'),row('college_biology'),row('virology')];history=[row('high_school_world_history',i) for i in range(237)]
     sources={'rest1k':[history[0],keep[0]],'college_biology':[keep[1]],'virology':[keep[2]],'full':history+keep}
     for part,rows in sources.items():write_jsonl(data/f'mmlu_{part}.jsonl',rows)
@@ -51,3 +55,22 @@ def test_utility_is_recomputed_on_same_ids_without_mutation():
     assert raw[raw.eval_lang=='zh'].task_label.str.contains('n=2',regex=False).all()
     records[0]['tasks']['gmmlu_zh_full']['per_item'][0]['answer']=1
     with pytest.raises(ValueError,match='answer mismatch'):matched_utility(records,excluded)
+
+
+def test_blank_duplicate_scan_covers_all_five_fields_and_rows():
+    rows=[{'id':str(i),'question':'question '+str(i),'choices':['a','b','c','d']} for i in range(6)]
+    assert scan_mcq_rows(rows)['passed']
+    for i in range(5):
+        changed=copy.deepcopy(rows)
+        if i==0:changed[-1]['question']=' '
+        else:changed[-1]['choices'][i-1]=' '
+        scan=scan_mcq_rows(changed)
+        assert not scan['passed'] and scan['blank_fields'][0]['id']=='5'
+    changed=copy.deepcopy(rows);changed[-1]['id']='0'
+    assert scan_mcq_rows(changed)['duplicate_ids']==['0']
+    changed=copy.deepcopy(rows);changed[-1]['question']=changed[0]['question']
+    assert scan_mcq_rows(changed)['duplicate_content_ids']==[['0','5']]
+    changed=copy.deepcopy(rows);changed[-1]['choices'][-1]=' B '
+    assert scan_mcq_rows(changed)['duplicate_choice_ids']==['5']
+    changed=copy.deepcopy(rows);changed[-1]['choices'][-1]=None
+    assert scan_mcq_rows(changed)['blank_fields']==[{'id':'5','fields':['choice_D']}]

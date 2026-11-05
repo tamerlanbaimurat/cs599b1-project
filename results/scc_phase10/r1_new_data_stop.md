@@ -16,3 +16,5 @@ The proposal would restore only these two missing fields while retaining all IDs
 The retry claim/log remain in their original locations to prevent accidental resubmission. Tokenizer truncation/drop, token ratio and FLORES checks were not reached; no Phase10C–F job has been submitted. Phase10 GPU use remains0.08694h, entirely from completed translation8454853. Full diagnostic: `r1_empty_fields_stop.json`.
 
 At this STOP, all111 Mac CPU tests pass (25.66s). All122 frozen eval records,360 original FT-folder files and43 frozen result files again match the initial SHA256 inventory. Both CPU attempts are ended; no Phase10C–F job was submitted.
+
+Superseded by the human R1b decision: do not translate the missing choices. Both source IDs are excluded in a separate manifest group. The proposal above was never applied. R1b scanning then found further duplicate content/choice rows; see r1b_duplicate_stop.md.

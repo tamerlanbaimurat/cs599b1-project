@@ -8,7 +8,7 @@ def matched_utility(records,excluded,expected_counts=None):
     rows=[]
     for record in records:
         tag=record['tag'];tasks=record['tasks']
-        for scope in ('rest1k','full'):
+        for scope in ('rest1k','college_biology','virology','full'):
             names={'en':f'mmlu_{scope}','ru':f'gmmlu_ru_{scope}','zh':f'gmmlu_zh_{scope}'}
             if not all(n in tasks for n in names.values()):continue
             english=tasks[names['en']]['per_item'];ids=sorted(i['id'] for i in english if i['id'] not in excluded)

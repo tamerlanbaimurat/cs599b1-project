@@ -1,0 +1,28 @@
+{
+  "chinese_duplicate_content_groups": 76,
+  "also_identical_in_frozen_english": 73,
+  "chinese_duplicate_choice_rows": 31,
+  "also_have_duplicate_choices_in_frozen_english": 14,
+  "sample_duplicate_content_ids": [
+    [
+      "clinical_knowledge/test/7",
+      "college_medicine/test/113"
+    ],
+    [
+      "clinical_knowledge/test/8",
+      "college_medicine/test/119"
+    ],
+    [
+      "clinical_knowledge/test/13",
+      "college_medicine/test/128"
+    ]
+  ],
+  "sample_duplicate_choice_ids": [
+    "business_ethics/test/2",
+    "electrical_engineering/test/21",
+    "electrical_engineering/test/114",
+    "elementary_mathematics/test/113",
+    "elementary_mathematics/test/336"
+  ],
+  "action": "classification only; no extra exclusion, text edit or job submission"
+}

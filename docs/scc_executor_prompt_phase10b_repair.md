@@ -37,6 +37,27 @@ Steps:
 4. **Analysis:** wherever Chinese utility is compared with English or Russian, also report the English and Russian numbers on the same 988 / 13,805 IDs. Filter in memory; frozen records stay untouched. Label the zh rows with their item counts in every table.
 5. Don't touch any English or Russian file, any frozen record or the existing manifests. The other frozen-hash rules are unchanged.
 
+## Decision R1b: blank source fields (added 2026-11-05)
+
+After R1, choice D is blank in the Chinese source for `virology/test/4` and `virology/test/102`.
+
+**Don't fill in blanks with our own translations.** Add both IDs to `gmmlu_zh_excluded_ids.json` as a separate group, with the reason "blank choice in source". The rule stays simple: we never edit benchmark text by hand; unusable source items are excluded and listed.
+
+Resulting zh sizes:
+
+| task | items |
+|---|---:|
+| `gmmlu_zh_rest1k` | 988 (unchanged) |
+| `gmmlu_zh_college_biology` | 144 |
+| `gmmlu_zh_virology` | **164** |
+| `gmmlu_zh_full` | **13,803** |
+
+Before continuing:
+- confirm the blank scan covers the question and all four choices of every retained zh row;
+- STOP again if anything else is blank or duplicated.
+
+Report the same blank/duplicate scan for the frozen Russian Global-MMLU files, as a note only: frozen numbers don't change. As with R1, report English and Russian on the same IDs wherever zh utility is compared.
+
 ## Resume
 
 1. Wait for the human to restore the socket (`ssh scc`). Then do one BatchMode check, as before.
