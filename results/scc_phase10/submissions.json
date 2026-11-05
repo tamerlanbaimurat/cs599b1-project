@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10D/10E first",
-  "status": "A1/A2 gate authorized; audited first matrix and addon jobs ready to submit",
+  "status": "First Chinese run8459598 and96-checkpoint addon8459631 submitted; remaining matrix gated",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -140,6 +140,42 @@
           "rerun": false
         }
       }
+    },
+    {
+      "kind": "matrix_first",
+      "phase": "10E first",
+      "id": 8459598,
+      "script": "runs/scc_submissions/p10_first.qsub",
+      "tasks": [
+        1
+      ],
+      "submitted_at_utc": "2026-11-05T23:14:29.900139+00:00",
+      "state": "submitted",
+      "gpu_type": "L40S",
+      "source_commit": "37a83a2",
+      "script_sha256": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
+      "run": {
+        "start": "unlearned",
+        "lang": "zh",
+        "seed": 0
+      },
+      "qsub_stdout": "8459598"
+    },
+    {
+      "kind": "addon",
+      "phase": "10D",
+      "id": 8459631,
+      "script": "scripts/cluster/phase10_addon.qsub",
+      "tasks": [
+        1,
+        2
+      ],
+      "submitted_at_utc": "2026-11-05T23:15:23.454745+00:00",
+      "state": "submitted",
+      "gpu_type": "L40S",
+      "source_commit": "37a83a2",
+      "script_sha256": "f61e6bae2213ba4d309e79d4d8c9ebe41d4b955a9f2c81197590cb3cd112033b",
+      "qsub_stdout": "8459631.1-2:1"
     }
   ],
   "last_socket_check": "Master4653 up on single BatchMode check for A1/A2 resume",
@@ -150,18 +186,18 @@
     "result_files": 43
   },
   "local_tests": {
-    "passed": 116,
-    "seconds": 25.09
+    "passed": 120,
+    "seconds": 24.82
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
     "runs/scc_submissions/p10_first.qsub": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
   },
-  "source_commit": "662c0d2",
+  "source_commit": "37a83a2",
   "stopped_at_utc": "2026-11-05T22:50:40.657478+00:00",
   "stop_reason": null,
-  "next_action": "Submit only matrix task1 and the two-task addon array; preserve first-run/adaptation/90min/disk gates before tasks2-16",
+  "next_action": "Monitor first run and addon at approximately15-minute intervals; verify first timing/artifacts/adaptation and disk before remaining tasks",
   "resumed_at_utc": "2026-11-05T23:09:28.846314+00:00",
   "frozen_end_check": {
     "eval_records": 122,
@@ -194,5 +230,11 @@
   "admission_migration_status": "complete",
   "original_admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf",
   "gate_c": "results/scc_phase10/gate_c_A1_A2.json",
-  "migration_receipt": "results/scc_phase10/a2_migration_receipt.json"
+  "migration_receipt": "results/scc_phase10/a2_migration_receipt.json",
+  "analysis_script_sha256": {
+    "results/scc_phase10/a1_a2_analysis.py": "846d1fd68f4842c982ea2258810d07a043c2d93f1f97f6fa2475d43d653be8fb",
+    "results/scc_phase10/a1_tie_robust.py": "1039ef15703e4bba4d07f0d267e88d5e2b9803c6b05087593bd3c3569609a4ce",
+    "results/scc_phase10/a1_a2_analysis.qsub": "c023bb75031eb4fbaeab09a3b61db4af85ef16a247f24e6b503b062b1d4a36a1"
+  },
+  "analysis_entrypoint": "results/scc_phase10/a1_a2_analysis.qsub"
 }

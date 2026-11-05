@@ -1,0 +1,12 @@
+#!/bin/bash -l
+#$ -P cs599b1
+#$ -N xlu_p10_an
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?}/scripts/cluster/scc_env.sh"
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+uv run --no-sync python results/scc_phase10/a1_a2_analysis.py --slice "${ANALYSIS_SLICE:?balanced or final}"

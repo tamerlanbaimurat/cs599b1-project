@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Phase10C authorized under A1/A2; parser-only admission migration d87fecfd, all frozen/data/patch hashes reverified. Preserved8458354.3 validated post hoc; exit1/668s retained. Scorer unchanged; first zh run and addon submission next |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | A1/A2 complete; first zh run8459598 and addon8459631.1–2 submitted18:14/18:15ET on pinned L40S/bf16/eager. Remaining tasks2–16 await first-run/artifact/adaptation/90min/disk gates; tie-robust CPU analysis sidecar being prepared |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -135,6 +135,24 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     gate_c documenting A1 and link docs/scc_executor_prompt_phase10c_decision.md.
 
 ## 6. Results log
+- 2026-11-05 — **A1 CPU sensitivity prepared;120/120 tests pass(24.82s).**
+  New analysis sidecars outside admitted inference-source paths preserve the parser-only
+  migration. Exact top-tie1/k accuracy/counts cover every MC task/model record; headline
+  R/fraction use their own robust base gap and metric-specific seed counts. Synthetic
+  tests cover2/3/4-way ties, nonfinite scores, five-versus-three seed counts and strict
+  acceptance of only8458354.3 post-hoc accounting. Baseline diagnostic confirms enU
+ 6 ties:33.50→33.375%; zhU13 ties:26.25→26.3333% under tie weighting. Native records
+  unchanged. A1/A2 CPU controller snapshots immutable data, binds its own sidecar hashes
+  and retains original task3 exit1/668s; ordinary admitted analysis sources stay unchanged.
+- 2026-11-05 18:15 ET — **Phase10D addon8459631.1–2 submitted**, original/unlearned
+ 48 frozen checkpoints each, zh-only suite400/988/144/164, L40S/bf16/eager,omp4,2h,tc2,
+  exclude501. First Chinese run8459598 already submitted; no remaining matrix task.
+  Both IDs recorded immediately on SCC and Mac; optional original eager check skipped
+  because it would occupy a slot needed by authorized training/addon work.
+- 2026-11-05 18:14 ET — **First Phase10E run8459598 submitted**, task1 only:
+  unlearned/zh/seed0, audited p10_first.qsub, L40S/bf16/eager,omp4,2h,tc2,exclude501.
+  A1/A2 gate and preserved receipts verified; no duplicate claim/output or prior first job.
+  Tasks2–16 remain gated on timing/artifacts/adaptation/disk. Phase10D addon next.
 - 2026-11-05 18:12 ET — **A1/A2 migration and post-hoc validation complete.** Only
   admitted guard hash changed5a01733d→d8b9ad5a;128 other input hashes unchanged. Original
   admission9eac8147 preserved byte-for-byte under migrations/A2; new receipt d87fecfd.
@@ -714,6 +732,11 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- Approved A1/A2 Phase10 analyses use results/scc_phase10/a1_a2_analysis.qsub and
+  its CPU sidecars, whose hashes enter analysis receipts separately. The original admitted
+  analysis requires all qacct exits0 and therefore cannot represent A2. Accept only the
+  hashed, explicitly labelled8458354.3 post-hoc receipt; never rewrite its exit1/668s.
+  Analysis sidecars leave all admitted inference-source hashes unchanged.
 - Phase10C STOP: eager unlearned native/lm-eval agreement measured96.00% en/94.25% zh
   (gaps0.75/1.25pp), below the fixed98% gate. Exact adapter reload does not certify scorer
   agreement. Task3's receipt validator separately splits embedded U+0085 with str.splitlines;
@@ -795,6 +818,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Added CPU-only exact-top-tie sensitivity and A1/A2 immutable-snapshot analysis sidecars with120 passing tests; admitted model/scorer/analysis sources remain unchanged.
+- 2026-11-05 — Submitted only first Chinese training8459598 and frozen-checkpoint addon8459631 after A1/A2 checkpoint37a83a2; remaining matrix still gated.
 - 2026-11-05 — Migrated only the parser admission hash under A2 after full frozen/data/patch verification; preserved original admission/claims and task3 accounting, validated outputs post hoc, wrote explicit A1 exception gate; no inference repeated.
 - 2026-11-05 — Applied approved A2 physical-line JSONL parser and Unicode-separator regression cases; recorded A1 deviation and tie-robust analysis requirement before scoped admission migration.
 - 2026-11-05 — Planner: analysed the Phase10C eager-agreement STOP (bf16 0.125-nat ties, near-chance unlearned model) and wrote decisions A1/A2.

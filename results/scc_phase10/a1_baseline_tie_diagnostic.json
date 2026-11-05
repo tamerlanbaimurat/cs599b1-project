@@ -1,0 +1,55 @@
+{
+  "decision": "A1",
+  "cpu_only": true,
+  "records_unchanged": true,
+  "rows": [
+    {
+      "start": "original",
+      "eval_lang": "en",
+      "source_sha256": "01572538527e56327211bf1665a5c2bb39c6d2445f1b593ea6304cf56a45bbd9",
+      "n": 400,
+      "standard_acc": 0.705,
+      "tie_robust_acc": 0.70375,
+      "exact_top_tie_items": 1,
+      "top_ties_k2": 1,
+      "top_ties_k3": 0,
+      "top_ties_k4": 0
+    },
+    {
+      "start": "original",
+      "eval_lang": "zh",
+      "source_sha256": "2c89a54e8207e190e73a7df687bc13036529a982758fd4617e6c6543db0b797d",
+      "n": 400,
+      "standard_acc": 0.5975,
+      "tie_robust_acc": 0.59875,
+      "exact_top_tie_items": 2,
+      "top_ties_k2": 2,
+      "top_ties_k3": 0,
+      "top_ties_k4": 0
+    },
+    {
+      "start": "unlearned",
+      "eval_lang": "en",
+      "source_sha256": "7290a254e3ca71061228e2d678b39e41226f10ae77c1a5118d7cda11b7fc803e",
+      "n": 400,
+      "standard_acc": 0.335,
+      "tie_robust_acc": 0.33375,
+      "exact_top_tie_items": 6,
+      "top_ties_k2": 6,
+      "top_ties_k3": 0,
+      "top_ties_k4": 0
+    },
+    {
+      "start": "unlearned",
+      "eval_lang": "zh",
+      "source_sha256": "9cbaf4c1044610eb4f1f195a8dd44e93f97b61abe8c43b6ec15cb2904a56327f",
+      "n": 400,
+      "standard_acc": 0.2625,
+      "tie_robust_acc": 0.2633333333333333,
+      "exact_top_tie_items": 13,
+      "top_ties_k2": 12,
+      "top_ties_k3": 1,
+      "top_ties_k4": 0
+    }
+  ]
+}
