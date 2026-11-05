@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP Phase10B2026-11-05: Global-MMLU-zh rest1k only992/1000 answer-aligned (8 mismatches); full13866/14042 (176 mismatches), all world history; inspected shared IDs contain different questions. Translation8454853 done/313s; CPU8455635 exit1/41s; human pairing repair needed; no10C–F jobs |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1 approved2026-11-05;237 Chinese world-history IDs excluded, strict remaining gate retained; repaired counts988/13805; failed8455635 claim/log archived; code/tests/manifest checkpoint in progress; translation8454853 preserved; CPU-only retry next |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -110,8 +110,29 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     Shared native-review dropped IDs affect all400-item languages, never full English Bio.
     Until the zh review is complete, label new results pre-review. Stop at data/reload/
     agreement/first-run gates,90min first wall,quota gate,6h L40S wait or >20 projected GPU-h.
+    **R1 approved2026-11-05:** exclude237 high_school_world_history IDs from all Chinese
+    Global-MMLU tasks; rest1k988/full13,805, college-bio144/virology166. Keep100%
+    alignment on all remaining IDs. Compare English/Russian utility on exactly the same
+    Chinese ID scopes in memory. Source Chinese subject is unpaired; report this limitation.
+    Manifest:data/manifests/gmmlu_zh_excluded_ids.json; frozen English/Russian unchanged.
 
 ## 6. Results log
+- 2026-11-05 — **R1 repair approved and implemented.** Single BatchMode socket check
+  passed(master4653). Reconfirmed8455635 ended exit1/41s; moved its claim and log to
+  runs/failed_attempts/8455635.p10_prepare, with SHA256 archive receipt. Translation
+  8454853 six output hashes still match. New237-ID exclusion manifest records cached
+  dataset revision0e619dbeb34206cd48705a1a0ea7fb21cae09993. Preparation, admission/
+  finish coverage and analysis/reporting now use988/13805 Chinese utility scopes; English/
+  Russian comparisons recomputed on the same IDs in memory. 111/111 Mac CPU tests pass(26.61s); commit/sync precede
+  CPU-only retry; no translation or Phase10C–F submission during repair.
+- 2026-11-05 — **Planner review of Phase10B STOP; repair R1 proposed.** Global-MMLU zh
+  high_school_world_history is wholly unpaired with English: 176/237 labels differ vs 177
+  expected under a full shuffle (English label counts 64/62/63/48); the other 56 subjects
+  (13,805 items) have 0 mismatches. Frozen gmmlu_ru_full gold labels match English on all
+  14,042 IDs, so no frozen number changes. R1: drop the 237 world-history IDs from every zh
+  Global-MMLU task (rest1k 988, full 13,805), keep the 100% alignment gate on the rest, and
+  report en/ru on the same IDs wherever zh utility is compared. Brief:
+  `docs/scc_executor_prompt_phase10b_repair.md`.
 - 2026-11-05 — **STOP-report sync deferred: SSH socket absent after interruption.**
   One BatchMode control check exited255 (No such file); no retries/reconnections or
   remote calls afterward. Both Phase10 jobs already ended:8454853 translation exit0,
@@ -649,6 +670,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Applied approved R1 Chinese-only exclusion, retained strict remaining alignment, added matched-ID utility tables and archived failed8455635 before CPU retry.
+- 2026-11-05 — Planner: diagnosed the Phase10B Global-MMLU-zh STOP (world history unpaired, all else paired, Russian unaffected) and wrote repair addendum R1.
 - 2026-11-05 — Preserved the Phase10B STOP report locally; deferred SCC sync after a single failed socket check, without retry or resubmission.
 - 2026-11-05 — Stopped at the Chinese Global-MMLU pairing gate; preserved8 rest1k/176 full answer mismatches, distinct-question examples, QA/ID diagnostics and CPU8455635 accounting.
 - 2026-11-05 — Resumed after human login; verified translation8454853/313s/exit0 and submitted CPU data checks8455635 once.

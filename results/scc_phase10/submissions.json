@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10B",
-  "status": "STOP: Chinese Global-MMLU content/answer pairing mismatch; human decision required",
+  "status": "R1 repair tested111/111; commit/sync before CPU-only retry",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -53,7 +53,7 @@
       "end_time": "Thu Nov  5 14:37:40 2026"
     }
   ],
-  "last_socket_check": "failed exit255 No such file; no retry",
+  "last_socket_check": "Master4653 up after human restoration",
   "frozen_manifest": "results/scc_phase10/frozen_phase9.json",
   "frozen_counts": {
     "eval_records": 122,
@@ -61,8 +61,8 @@
     "result_files": 43
   },
   "local_tests": {
-    "passed": 108,
-    "seconds": 28.43
+    "passed": 111,
+    "seconds": 26.61
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
@@ -81,8 +81,11 @@
     "ft_folder_files": 360,
     "result_files": 43
   },
-  "execution_stopped": true,
+  "execution_stopped": false,
   "stop_report": "results/scc_phase10/phase10b_stop.md",
   "sync_status": "deferred: SSH control socket absent after interruption",
-  "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00"
+  "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00",
+  "repair_decision": "R1",
+  "repair_manifest": "data/manifests/gmmlu_zh_excluded_ids.json",
+  "failed_data_archive": "runs/failed_attempts/8455635.p10_prepare"
 }

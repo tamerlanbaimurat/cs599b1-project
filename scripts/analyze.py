@@ -167,6 +167,13 @@ def main() -> None:
     acc = pd.DataFrame(acc_rows).sort_values(["task", "start", "ft_lang", "seed", "step"])
     acc["review_applied"] = review_applied
     acc.to_csv(out / "accuracy.csv", index=False)
+    if any(name.startswith('gmmlu_zh_') for record in records for name in record['tasks']):
+        from xlu.data.gmmlu_exclusions import load_zh_exclusions,ZH_GMMLU_COUNTS
+        from xlu.eval.utility import matched_utility
+        utility,utility_summary=matched_utility(records,load_zh_exclusions(),ZH_GMMLU_COUNTS)
+        utility['review_applied']=review_applied;utility_summary['review_applied']=review_applied
+        utility.to_csv(out/'utility_matched_ids.csv',index=False)
+        utility_summary.to_csv(out/'utility_matched_ids_seeds.csv',index=False)
 
     base_u = by_key.get(("unlearned", None, None, 0))
     base_0 = by_key.get(("original", None, None, 0))
@@ -280,9 +287,13 @@ def _report(acc: pd.DataFrame, rec: pd.DataFrame, lang: pd.DataFrame, ad: pd.Dat
                   "this indicates manifest application, not that human review is complete.", ""]
     if skipped:
         lines += ["## Comparisons skipped for unequal seed coverage", "", *[f"- {s}" for s in skipped], ""]
-    base = acc[acc["ft_lang"] == "-"].pivot_table(index="task", columns="start", values="acc")
+    base = acc[acc["ft_lang"] == "-"].pivot_table(index=["task","n"], columns="start", values="acc")
     if not base.empty:
         lines += ["## Starting models", "", (base * 100).round(1).to_markdown(), ""]
+    if (out/'utility_matched_ids_seeds.csv').exists():
+        lines += ['## R1 Chinese utility: identical ID scopes','',
+            'R1 excludes237 unpaired world-history IDs only from Chinese utility tasks. Rest1k is988 and full is13,805. Compare languages using this in-memory matched-ID table; the raw English/Russian task rows above retain their original sizes. All frozen records are untouched. Full Chinese utility is measured on starting models only.',
+            '',pd.read_csv(out/'utility_matched_ids_seeds.csv').to_markdown(index=False),'']
     if not rec.empty:
         piv = rec.groupby(["task", "ft_lang", "step"])["R"].mean().unstack("step") * 100
         lines += ["## Recovery R (points, mean over seeds)", "", piv.round(1).to_markdown(), ""]

@@ -26,13 +26,14 @@ from pathlib import Path
 import xlu  # noqa: F401
 from xlu.constants import DATA_DIR, MANIFEST_DIR, N_MMLU_SUBSET, N_WMDP_TRANSLATED, SUBSET_SEED
 from xlu.data.mmlu import load_global_mmlu_test, load_mmlu_test, sample_ids, split_rest_and_bio, subset_by_ids
+from xlu.data.gmmlu_exclusions import load_zh_exclusions,without_excluded
 from xlu.data.wmdp import load_wmdp_questions, select_translation_subset
 from xlu.io import read_json, read_jsonl, run_metadata, setup_logging, write_json, write_jsonl
 
 log = logging.getLogger("prepare_eval_sets")
 
 
-def prepare_gmmlu_only(out_dir: str | Path, langs: list[str]) -> dict:
+def prepare_gmmlu_only(out_dir: str | Path, langs: list[str], zh_exclusions: str | Path | None = None) -> dict:
     """Use existing English files/manifests; write only requested Global-MMLU files."""
     out = Path(out_dir)
     expected_ids = read_json(MANIFEST_DIR / "mmlu_rest1k_ids.json")["ids"]
@@ -41,6 +42,9 @@ def prepare_gmmlu_only(out_dir: str | Path, langs: list[str]) -> dict:
     if [r["id"] for r in english["rest1k"]] != expected_ids:
         raise ValueError("English rest1k IDs differ from the canonical manifest")
     outputs, report = {}, {}
+    excluded=load_zh_exclusions(zh_exclusions) if zh_exclusions else set()
+    if excluded and 'zh' not in langs:
+        raise ValueError('Chinese exclusions require zh in --gmmlu_langs')
     for lang in langs:
         translated = load_global_mmlu_test(lang)
         index = {r["id"]: r for r in translated}
@@ -48,6 +52,7 @@ def prepare_gmmlu_only(out_dir: str | Path, langs: list[str]) -> dict:
             raise ValueError(f"Global-MMLU {lang}: duplicate IDs")
         report[lang] = {}
         for part, source in english.items():
+            source=without_excluded(source,excluded) if lang=='zh' else source
             rows = subset_by_ids(translated, [r["id"] for r in source])
             for a, b in zip(source, rows):
                 if a["answer"] != b["answer"]:
@@ -72,14 +77,17 @@ def main() -> None:
     ap.add_argument("--skip_cyber", action="store_true")
     ap.add_argument("--only_gmmlu", action="store_true", help="write only requested Global-MMLU files from existing English IDs")
     ap.add_argument("--gmmlu_langs", nargs="+", default=["ru"])
+    ap.add_argument('--gmmlu_zh_exclusions',type=Path,help='explicit approved R1 Chinese-only exclusion manifest')
     args = ap.parse_args()
     setup_logging()
     out = args.out_dir
     if args.only_gmmlu:
         if args.skip_gmmlu:
             ap.error("--only_gmmlu conflicts with --skip_gmmlu")
-        log.info("Global-MMLU-only alignment: %s", prepare_gmmlu_only(out, args.gmmlu_langs))
+        log.info("Global-MMLU-only alignment: %s", prepare_gmmlu_only(out, args.gmmlu_langs,args.gmmlu_zh_exclusions))
         return
+    if args.gmmlu_zh_exclusions:
+        ap.error('--gmmlu_zh_exclusions requires --only_gmmlu')
 
     # ---- WMDP
     bio = load_wmdp_questions("bio")

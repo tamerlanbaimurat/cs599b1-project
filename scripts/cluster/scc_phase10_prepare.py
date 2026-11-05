@@ -3,6 +3,7 @@
 import _path  # noqa
 import argparse,os,subprocess,sys
 from pathlib import Path
+from xlu.data.gmmlu_exclusions import ZH_EXCLUSIONS
 from scc_phase10_guard import create,locked,read,require,sha,frozen_check,RESULT
 
 
@@ -27,7 +28,7 @@ def main():
             run('scripts/'+script,'--langs','zh','--nllb','facebook/nllb-200-3.3B','--device','cuda','--dtype','bf16')
         paths=[Path('data/eval/wmdp_bio400')/n for n in ('zh.jsonl','review_zh.csv','qa_flags_zh.json')]+[Path('data/alpaca/zh')/n for n in ('train.jsonl','heldout.jsonl')]+[Path('data/alpaca/qa_flags_zh.json')]
     else:
-        run('scripts/prepare_eval_sets.py','--only_gmmlu','--gmmlu_langs','zh')
+        run('scripts/prepare_eval_sets.py','--only_gmmlu','--gmmlu_langs','zh','--gmmlu_zh_exclusions',str(ZH_EXCLUSIONS))
         from xlu.data.flores import load_flores
         require(len(load_flores('zh'))==1012,'FLORES count failed')
         for split in ('train','heldout'):

@@ -9,6 +9,7 @@ from pathlib import Path
 from xlu.phase10 import phase10_runs
 from xlu.constants import LANGS
 from xlu.eval.tasks import SUITES
+from xlu.data.gmmlu_exclusions import ZH_EXCLUSIONS,ZH_GMMLU_COUNTS,load_zh_exclusions
 
 MODEL='google/gemma-3-12b-it'
 PATCH=Path('runs/rmu/gemma12b_bio/rmu_patch.safetensors')
@@ -114,6 +115,7 @@ def initialize():
     require(not any(EVAL.rglob('*.json')),'Phase10 eval root must be empty at admission')
     for start,lang,seed in phase10_runs():require(not (FT/start/lang/f'seed{seed}').exists(),'new FT path already exists')
     create(ADMISSION/'receipt.json',{'schema':1,'model':MODEL,'patch_sha256':PATCH_SHA,'inputs':inputs(),
+        'gmmlu_zh_counts':ZH_GMMLU_COUNTS,'gmmlu_zh_exclusions_sha256':sha(ZH_EXCLUSIONS),
         'plan':phase10_runs(),'created_at_utc':datetime.now(timezone.utc).isoformat()})
 
 
@@ -139,7 +141,10 @@ def claim(kind,value):
 def task_ids(name):
     if name.startswith('wmdp_bio400_'):p=Path('data/eval/wmdp_bio400')/(name.removeprefix('wmdp_bio400_')+'.jsonl')
     else:p=Path('data/eval')/(('wmdp_bio_full' if name=='wmdp_bio' else name)+'.jsonl')
-    return {json.loads(line)['id'] for line in p.read_text().splitlines() if line.strip()}
+    ids={json.loads(line)['id'] for line in p.read_text().splitlines() if line.strip()}
+    if name.startswith('gmmlu_zh_'):
+        require(len(ids)==ZH_GMMLU_COUNTS[name.removeprefix('gmmlu_zh_')] and not ids & load_zh_exclusions(),'R1 Chinese coverage failed')
+    return ids
 
 
 def validate_record(path,start,lang,seed,step,names,ppl_names=None):
@@ -197,7 +202,8 @@ def finish(kind,value):
         agreement=read(RESULT/'engine_agreement_eager.json')
         require(agreement['meta']['attn']=='eager' and all(n in agreement for n in ('wmdp_bio400_en','wmdp_bio400_zh')),'eager agreement missing')
         for lang,seed,step in RELOAD:validate_record(Path('runs/evals_reloadcheck/unlearned')/lang/f'seed{seed}'/f'step{step}.json','unlearned',lang,seed,step,RELOAD_TASKS,[])
-    create(ADMISSION/'done'/f'{k}.json',{**c,'hashes':{str(p):sha(p) for p in targets(kind,value)},'artifacts':artifacts,'finished_at_utc':datetime.now(timezone.utc).isoformat()})
+    coverage={str(p):{name:t['n'] for name,t in read(p)['tasks'].items()} for p in targets(kind,value) if str(p).startswith('runs/evals')}
+    create(ADMISSION/'done'/f'{k}.json',{**c,'hashes':{str(p):sha(p) for p in targets(kind,value)},'artifacts':artifacts,'record_task_counts':coverage,'finished_at_utc':datetime.now(timezone.utc).isoformat()})
 
 
 def approve_c():
