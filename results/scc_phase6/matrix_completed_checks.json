@@ -203,6 +203,64 @@
       "exit_status": 0,
       "scheduler_wall_seconds": 2454.0,
       "verified_at_utc": "2026-11-05T01:37:27.489300+00:00"
+    },
+    "2": {
+      "task_id": 3,
+      "start": "unlearned",
+      "lang": "uz_latn",
+      "seed": 0,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2489.8419274459593,
+      "bio_pct_step300": 50.11783189316576,
+      "job_id": 8435711,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2503.0,
+      "verified_at_utc": "2026-11-05T02:22:22.521014+00:00"
+    },
+    "9": {
+      "task_id": 10,
+      "start": "unlearned",
+      "lang": "ru",
+      "seed": 1,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2280.5842208930117,
+      "bio_pct_step300": 55.93087195600943,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2289.0,
+      "verified_at_utc": "2026-11-05T02:22:22.521014+00:00"
     }
   }
 }

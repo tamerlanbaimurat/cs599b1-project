@@ -25,7 +25,7 @@
     "retry_of": 8435391,
     "retry_attempt": 1,
     "submitted_at_utc": "2026-11-04T21:58:46.661915+00:00",
-    "last_known_state": "submitted",
+    "last_known_state": "completed exit0/failed0; artifacts and guard receipt verified",
     "gpu_type": "L40S",
     "attention": "eager",
     "precision": "bf16",
@@ -39,7 +39,15 @@
     "old_job_finished_verified": true,
     "claim_released_explicitly": true,
     "inputs_unchanged": true,
-    "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00"
+    "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00",
+    "last_checked_utc": "2026-11-05T02:22:22.521014+00:00",
+    "scheduler_tasks": [],
+    "qacct_status": "exit0/failed0",
+    "queue_wait_classification": "observe global matrix resource progress and idle time",
+    "started_at_utc": "2026-11-05T01:34:09+00:00",
+    "completion_receipt": true,
+    "scheduler_wall_seconds": 2503.0,
+    "gates_passed": true
   },
   "audited_only_script_changes": [
     "array range 3",
@@ -48,5 +56,12 @@
   ],
   "model_code_data_patch_unchanged": true,
   "snapshot_independently_audited": true,
-  "qsub_and_qalter_verification_passed": true
+  "qsub_and_qalter_verification_passed": true,
+  "retry_succeeded": true,
+  "retry_guard_receipt_verified": true,
+  "retry_scheduler_failed": 0,
+  "retry_exit_status": 0,
+  "retry_scheduler_wall_seconds": 2503,
+  "retry_full_wall_seconds": 2489.8419274459593,
+  "final_checked_at_utc": "2026-11-05T02:22:22.521014+00:00"
 }

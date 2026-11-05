@@ -189,7 +189,33 @@
       "start_time": "Wed Nov  4 19:52:09 2026",
       "end_time": "Wed Nov  4 20:33:03 2026",
       "gpu_hours": 0.6816666666666666
+    },
+    {
+      "id": 8435391,
+      "task_id": 10,
+      "phase": "9 remaining matrix",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-505.scc.bu.edu",
+      "wall_seconds": 2289.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Wed Nov  4 20:31:52 2026",
+      "end_time": "Wed Nov  4 21:10:01 2026",
+      "gpu_hours": 0.6358333333333334
+    },
+    {
+      "id": 8435711,
+      "task_id": 3,
+      "phase": "9 retry matrix task3",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-503.scc.bu.edu",
+      "wall_seconds": 2503.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Wed Nov  4 20:34:09 2026",
+      "end_time": "Wed Nov  4 21:15:52 2026",
+      "gpu_hours": 0.6952777777777778
     }
   ],
-  "total_gpu_hours": 6.601111111111111
+  "total_gpu_hours": 7.932222222222222
 }
