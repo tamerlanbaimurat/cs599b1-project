@@ -1,15 +1,53 @@
 {
   "schema": 1,
-  "phase": "10A",
-  "status": "10A tests passed; commit and sync pending",
+  "phase": "10B",
+  "status": "CPU Chinese data checks submitted after human SSH login",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
   "attention": "eager",
   "expected_gpu_hours": 14,
   "gpu_hour_stop": 20,
-  "jobs": [],
-  "last_socket_check": "Master44583 up",
+  "jobs": [
+    {
+      "kind": "translate",
+      "phase": "10B",
+      "script": "scripts/cluster/phase10_translate.qsub",
+      "tasks": [
+        1
+      ],
+      "id": 8454853,
+      "submitted_at_utc": "2026-11-05T18:49:53.511929+00:00",
+      "state": "complete",
+      "source_commit": "bac4932",
+      "gpu_type": "L40S",
+      "host": "scc-505.scc.bu.edu",
+      "start_at_et": "2026-11-05 13:57:43",
+      "last_observed_at_et": "2026-11-05 13:58",
+      "last_confirmed_state": "running",
+      "last_log_observed_at_utc": "2026-11-05T19:02:47Z",
+      "last_log_progress": "train/zh/output 0/97 batches; instruction/input translation finished",
+      "failed": 0,
+      "exit_status": 0,
+      "wall_seconds": 313,
+      "start_time": "Thu Nov  5 13:57:44 2026",
+      "end_time": "Thu Nov  5 14:02:57 2026"
+    },
+    {
+      "kind": "data",
+      "phase": "10B",
+      "id": 8455635,
+      "script": "scripts/cluster/phase10_data.qsub",
+      "tasks": [
+        1
+      ],
+      "submitted_at_utc": "2026-11-05T19:35:09.155270+00:00",
+      "state": "submitted",
+      "gpu_type": null,
+      "source_commit": "bac4932"
+    }
+  ],
+  "last_socket_check": "Master51384 up after human login",
   "frozen_manifest": "results/scc_phase10/frozen_phase9.json",
   "frozen_counts": {
     "eval_records": 122,
@@ -24,5 +62,10 @@
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
     "runs/scc_submissions/p10_first.qsub": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
-  }
+  },
+  "source_commit": "bac4932",
+  "stopped_at_utc": "2026-11-05T19:27:10Z",
+  "stop_reason": "BatchMode exit255 Permission denied; current compute state unknown",
+  "next_action": "After human ssh scc, inspect job8454853 scheduler/qacct and translation receipt; never submit another translation if already active/complete",
+  "resumed_at_utc": "2026-11-05T19:33:57Z"
 }

@@ -1,6 +1,21 @@
 {
   "schema": 1,
   "complete": false,
-  "jobs": [],
-  "total_gpu_hours": 0
+  "jobs": [
+    {
+      "id": 8454853,
+      "task_id": 1,
+      "phase": "10B translation",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-505.scc.bu.edu",
+      "wall_seconds": 313,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 13:57:44 2026",
+      "end_time": "Thu Nov  5 14:02:57 2026",
+      "gpu_hours": 0.08694444444444445
+    }
+  ],
+  "total_gpu_hours": 0.08694444444444445,
+  "note": "Translation verified. CPU data checks and later Phase10 jobs pending; initial SSH outage did not interrupt compute."
 }

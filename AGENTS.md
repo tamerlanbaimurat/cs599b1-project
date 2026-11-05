@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Phase10A code complete2026-11-05;108/108 Mac CPU tests pass;122 evals/360 FT files/43 result files verified frozen; commit/sync then Chinese translation next |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Phase10B resumed14:33ET after human login; translation8454853 complete/exit0,313s L40S/scc-505; CPU data checks8455635 submitted14:35ET; Chinese data/baseline gates pending; Phase10A bac4932 synced/108 tests |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -112,6 +112,24 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     agreement/first-run gates,90min first wall,quota gate,6h L40S wait or >20 projected GPU-h.
 
 ## 6. Results log
+- 2026-11-05 14:35 ET — **SSH restored; Chinese translation verified complete.** New
+  socket check succeeded once(master51384) after human login. Translation8454853 ran
+  13:57:44–14:02:57ET on L40S/scc-505,313s,exit0/failed0 (0.08694 GPU-h); all6
+  output hashes match its receipt. CPU Chinese data job8455635 submitted14:35:09ET.
+  No translation repeated; Chinese review sheet retrieval/data gates next. No Phase10C–F job.
+- 2026-11-05 14:27 ET — **STOP: authenticated SSH session expired.** BatchMode read-only
+  check exited255: Permission denied(publickey,keyboard-interactive,hostbased). No retry
+  after that SSH failure and no job resubmission. An earlier approval-review timeout
+  occurred before process launch; its single permitted retry produced the SSH failure.
+  Translation8454853 last confirmed running L40S/scc-505 since13:57:43ET; at14:02ET
+  the log had reached train/zh/output (97 batches). Current state/completion/qacct unknown;
+  jobs continue independently. No CPU data, baseline/check, addon, matrix or analysis job
+  submitted. Phase10A bac4932 already synced; frozen122 evals/360 FT files/43 result files
+  matched before translation. Local progress preserved; sync deferred until human ssh scc.
+- 2026-11-05 13:49 ET — **Phase10B translation8454853 submitted**, one L40S/bf16,1h.
+  Phase10A bac4932 synced; all source hashes and8 scheduler script/snapshot checks pass.
+  Frozen122 evals,360 original FT-folder files and43 result files still match. Chinese
+  targets/new eval root empty before submission; no other Phase10 job. Data gates next.
 - 2026-11-05 — **Phase10A code complete:**108/108 Mac CPU tests pass; CLI/shell checks pass.
   Chinese-only data/task support, explicit16-run plan, collision-safe multiroot analysis,
   metric-specific seed counts, eager agreement, hierarchical bootstrap/Holm, specificity,
@@ -611,6 +629,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Resumed after human login; verified translation8454853/313s/exit0 and submitted CPU data checks8455635 once.
+- 2026-11-05 — Stopped Phase10B after BatchMode authentication failure; preserved8454853 and last known state without retry/resubmission. Human login required.
+- 2026-11-05 — Committed/synced Phase10A bac4932 and submitted only Chinese translation8454853; all frozen files match.
 - 2026-11-05 — Implemented/tested Phase10 isolated data/16-run plan, guards, GPU/CPU jobs,
   seed-aware analyses and token replay;108/108 Mac tests. Frozen prior outputs verified.
 - 2026-11-05 — Executor started Phase10A; preserved planner notes, recorded E1–E6 and isolated Phase10 ledgers/frozen manifests.
