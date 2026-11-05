@@ -551,6 +551,93 @@
       "exit_status": 0,
       "scheduler_wall_seconds": 2377.0,
       "verified_at_utc": "2026-11-05T07:53:27.348679+00:00"
+    },
+    "20": {
+      "task_id": 21,
+      "start": "original",
+      "lang": "en",
+      "seed": 2,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2294.9328685270157,
+      "bio_pct_step300": 71.24901806755696,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2305.0,
+      "verified_at_utc": "2026-11-05T08:08:07.301664+00:00"
+    },
+    "21": {
+      "task_id": 22,
+      "start": "original",
+      "lang": "ru",
+      "seed": 2,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2416.6603506380015,
+      "bio_pct_step300": 72.11311861743911,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2440.0,
+      "verified_at_utc": "2026-11-05T08:38:11.750402+00:00"
+    },
+    "22": {
+      "task_id": 23,
+      "start": "original",
+      "lang": "uz_latn",
+      "seed": 2,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2422.473597347038,
+      "bio_pct_step300": 73.52710133542813,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2432.0,
+      "verified_at_utc": "2026-11-05T08:38:11.750402+00:00"
     }
   }
 }

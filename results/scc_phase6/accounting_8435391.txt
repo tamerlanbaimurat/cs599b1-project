@@ -815,3 +815,132 @@ io           6.872
 iow          0.000
 maxvmem      62.254G
 arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-513.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_matrix
+jobnumber    8435391
+taskid       21
+account      sge
+priority     0
+qsub_time    Wed Nov  4 16:29:11 2026
+start_time   Thu Nov  5 02:14:34 2026
+end_time     Thu Nov  5 02:52:59 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 2305
+ru_utime     1459.989
+ru_stime     791.975
+ru_maxrss    6087476
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    3193377
+ru_majflt    17
+ru_nswap     0
+ru_inblock   3568
+ru_oublock   2076496
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     124609
+ru_nivcsw    3143
+cpu          2251.964
+mem          102930.284
+io           6.988
+iow          0.000
+maxvmem      61.923G
+arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-510.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_matrix
+jobnumber    8435391
+taskid       22
+account      sge
+priority     0
+qsub_time    Wed Nov  4 16:29:11 2026
+start_time   Thu Nov  5 02:49:32 2026
+end_time     Thu Nov  5 03:30:12 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 2440
+ru_utime     1514.059
+ru_stime     797.150
+ru_maxrss    6104344
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    3962194
+ru_majflt    101848
+ru_nswap     0
+ru_inblock   51938352
+ru_oublock   2076416
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     231380
+ru_nivcsw    3724
+cpu          2311.209
+mem          119925.143
+io           7.257
+iow          0.000
+maxvmem      61.712G
+arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-512.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_matrix
+jobnumber    8435391
+taskid       23
+account      sge
+priority     0
+qsub_time    Wed Nov  4 16:29:11 2026
+start_time   Thu Nov  5 02:54:50 2026
+end_time     Thu Nov  5 03:35:22 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 2432
+ru_utime     1579.936
+ru_stime     805.554
+ru_maxrss    6107564
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    4550657
+ru_majflt    16261
+ru_nswap     0
+ru_inblock   7125944
+ru_oublock   2076368
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     140135
+ru_nivcsw    6543
+cpu          2385.490
+mem          130833.767
+io           7.679
+iow          0.000
+maxvmem      64.191G
+arid         undefined
