@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10B",
-  "status": "R1 repair tested111/111; commit/sync before CPU-only retry",
+  "status": "STOP: R1 alignment passed; two Chinese choice-D fields blank; human repair decision pending",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -51,6 +51,25 @@
       "host": "scc-ge4.scc.bu.edu",
       "start_time": "Thu Nov  5 14:36:59 2026",
       "end_time": "Thu Nov  5 14:37:40 2026"
+    },
+    {
+      "kind": "data_retry_R1",
+      "phase": "10B R1",
+      "id": 8457337,
+      "script": "scripts/cluster/phase10_data.qsub",
+      "tasks": [
+        1
+      ],
+      "submitted_at_utc": "2026-11-05T21:16:51.230567+00:00",
+      "state": "failed_validation_STOP",
+      "gpu_type": null,
+      "source_commit": "196a0ef",
+      "failed": 0,
+      "exit_status": 1,
+      "wall_seconds": 39,
+      "host": "scc-gf1.scc.bu.edu",
+      "start_time": "Thu Nov  5 16:18:57 2026",
+      "end_time": "Thu Nov  5 16:19:36 2026"
     }
   ],
   "last_socket_check": "Master4653 up after human restoration",
@@ -62,30 +81,34 @@
   },
   "local_tests": {
     "passed": 111,
-    "seconds": 26.61
+    "seconds": 25.66
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
     "runs/scc_submissions/p10_first.qsub": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
   },
-  "source_commit": "bac4932",
+  "source_commit": "196a0ef",
   "stopped_at_utc": "2026-11-05T19:41:43Z",
-  "stop_reason": "rest1k992/1000 answer-aligned; full13866/14042; inspected shared IDs have different questions",
-  "next_action": "Review content pairing and authorize a repair; preserve translations, do not proceed to10C or retry CPU data claim without an audited resolution",
+  "stop_reason": "virology/test/4 and102 Chinese choiceD whitespace; English nonempty",
+  "next_action": "Await approval for proposed two-field repair; preserve8457337 claim/log before any subsequent CPU-only retry",
   "resumed_at_utc": "2026-11-05T19:33:57Z",
   "frozen_end_check": {
     "passed": true,
-    "checked_at_utc": "2026-11-05T19:46:32.087459+00:00",
+    "checked_at_utc": "2026-11-05T21:26:09.100796+00:00",
     "eval_records": 122,
     "ft_folder_files": 360,
     "result_files": 43
   },
-  "execution_stopped": false,
-  "stop_report": "results/scc_phase10/phase10b_stop.md",
-  "sync_status": "deferred: SSH control socket absent after interruption",
+  "execution_stopped": true,
+  "stop_report": "results/scc_phase10/r1_new_data_stop.md",
+  "sync_status": "R1 code/manifest and authoritative ledgers synced",
   "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00",
   "repair_decision": "R1",
   "repair_manifest": "data/manifests/gmmlu_zh_excluded_ids.json",
-  "failed_data_archive": "runs/failed_attempts/8455635.p10_prepare"
+  "failed_data_archive": "runs/failed_attempts/8455635.p10_prepare",
+  "r1_remaining_answer_alignment": {
+    "aligned": 13805,
+    "total": 13805
+  }
 }

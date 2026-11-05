@@ -1,0 +1,54 @@
+{
+  "decision": "R1",
+  "excluded": 237,
+  "retained": 13805,
+  "answer_mismatch_ids": [],
+  "invalid_retained_rows": [
+    {
+      "id": "virology/test/4",
+      "empty_zh_fields": [
+        "choice_D"
+      ],
+      "zh_question_chars": 30,
+      "zh_choice_chars": [
+        14,
+        12,
+        26,
+        1
+      ],
+      "en_question_chars": 101,
+      "en_choice_chars": [
+        38,
+        37,
+        75,
+        6
+      ],
+      "english_answer": 1,
+      "zh_answer": 1
+    },
+    {
+      "id": "virology/test/102",
+      "empty_zh_fields": [
+        "choice_D"
+      ],
+      "zh_question_chars": 26,
+      "zh_choice_chars": [
+        2,
+        17,
+        23,
+        1
+      ],
+      "en_question_chars": 91,
+      "en_choice_chars": [
+        7,
+        60,
+        67,
+        16
+      ],
+      "english_answer": 1,
+      "zh_answer": 1
+    }
+  ],
+  "gmmlu_files_written": [],
+  "failed_job_id": 8457337
+}

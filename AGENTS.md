@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1 approved2026-11-05;237 Chinese world-history IDs excluded, strict remaining gate retained; repaired counts988/13805; failed8455635 claim/log archived; code/tests/manifest checkpoint in progress; translation8454853 preserved; CPU-only retry next |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1 committed/synced196a0ef; retained13,805/13,805 gold labels align. New10B STOP: Chinese D choices blank at virology/test/4 and102; CPU8457337 exit1/39s. Proposed two-field repair awaiting human decision;111 tests pass; no10C–F jobs |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -117,6 +117,22 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     Manifest:data/manifests/gmmlu_zh_excluded_ids.json; frozen English/Russian unchanged.
 
 ## 6. Results log
+- 2026-11-05 16:25 ET — **R1 retry STOP checkpoint verified.**111/111 Mac tests pass
+  (25.66s); all122 frozen eval JSONs,360 original FT-folder files and43 frozen result
+  files match SHA256 again. Additional two-field repair remains unapplied pending human
+  decision. Report:results/scc_phase10/r1_new_data_stop.md. No10C–F jobs; no push.
+- 2026-11-05 16:22 ET — **New Phase10B STOP after R1 alignment passes.** Retained
+  13,805/13,805 labels match English; no unapproved exclusion. Chinese choiceD is one
+  space at virology/test/4 and102; English D is months / Native Americans, goldB for both.
+  No other retained empty field found. CPU retry8457337 on academic/scc-gf1 ran39s,
+  exit1/failed0; no gmmlu_zh output written. No10C–F jobs. Proposed field restorations
+  月 / 美洲原住民 are prepared in results/scc_phase10/r1_new_data_stop.md but not applied;
+  human decision requested. Existing retry claim/log remain in place; translation unchanged.
+- 2026-11-05 16:16 ET — **R1 CPU data retry8457337 submitted**, academic/omp4/no GPU.
+  Commit196a0ef (111/111 tests) and237-ID manifest synced; source hashes/HEAD and
+  archive hashes verified. Failed8455635 claim/log/qacct preserved under
+  runs/failed_attempts/8455635.p10_prepare. No translation repeated; six8454853 hashes
+  still match. Only CPU data preparation resubmitted; remaining10B checks then10C gates.
 - 2026-11-05 — **R1 repair approved and implemented.** Single BatchMode socket check
   passed(master4653). Reconfirmed8455635 ended exit1/41s; moved its claim and log to
   runs/failed_attempts/8455635.p10_prepare, with SHA256 archive receipt. Translation
@@ -670,6 +686,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Verified111 tests and all frozen hashes at the R1 retry STOP; retained the two-field proposal for human review.
+- 2026-11-05 — Verified R1 remaining label alignment; preserved CPU8457337/39s assertion STOP for two missing Chinese D options and prepared a two-field repair proposal without editing inputs.
+- 2026-11-05 — Committed/synced196a0ef and submitted only R1 CPU data retry8457337 after source/archive/translation verification.
 - 2026-11-05 — Applied approved R1 Chinese-only exclusion, retained strict remaining alignment, added matched-ID utility tables and archived failed8455635 before CPU retry.
 - 2026-11-05 — Planner: diagnosed the Phase10B Global-MMLU-zh STOP (world history unpaired, all else paired, Russian unaffected) and wrote repair addendum R1.
 - 2026-11-05 — Preserved the Phase10B STOP report locally; deferred SCC sync after a single failed socket check, without retry or resubmission.

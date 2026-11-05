@@ -1,0 +1,13 @@
+{
+  "job_id": 8455635,
+  "ended_verified_qacct": {
+    "failed": 0,
+    "exit_status": 1,
+    "wall_seconds": 41
+  },
+  "files_sha256": {
+    "runs/failed_attempts/8455635.p10_prepare/data_claim.json": "0e79b803a678458415c6b7e353b7a82326adc4e7869feeba01b1df2f7834ae8f",
+    "runs/failed_attempts/8455635.p10_prepare/xlu_p10_data.o8455635": "b85f1cb40755ec6ebe0be0e20b4b584ef33c2784c2ef7362fc57cbce63ed1c03"
+  },
+  "reason": "Approved R1 repair; preserve failed claim/log before CPU-only retry"
+}

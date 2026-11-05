@@ -28,8 +28,22 @@
       "end_time": "Thu Nov  5 14:37:40 2026",
       "gpu_hours": 0,
       "reason": "Intentional data-alignment assertion STOP; no labels or inputs corrected"
+    },
+    {
+      "id": 8457337,
+      "task_id": 1,
+      "phase": "10B R1 CPU data retry",
+      "gpu": null,
+      "host": "scc-gf1.scc.bu.edu",
+      "wall_seconds": 39,
+      "failed": 0,
+      "exit_status": 1,
+      "start_time": "Thu Nov  5 16:18:57 2026",
+      "end_time": "Thu Nov  5 16:19:36 2026",
+      "gpu_hours": 0,
+      "reason": "R1 remaining answer labels align; stopped on two whitespace-only Chinese D choices"
     }
   ],
   "total_gpu_hours": 0.08694444444444445,
-  "note": "Phase10B stopped on Chinese Global-MMLU pairing failure; only translation GPU313s and CPU data validation41s submitted. Later phases unsubmitted."
+  "note": "Completed translation313 GPU-seconds plus CPU data attempts41s and39s; no later jobs. New two-field repair decision pending."
 }
