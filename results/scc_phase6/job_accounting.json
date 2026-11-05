@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "source": "SGE qacct; scheduler dates America/New_York; each l40s task used one GPU",
-  "complete": false,
+  "complete": true,
   "completed_phases": [
     "6 refinement",
     "8 baselines",
     "9 first-task gate",
-    "9 seed0 preview"
+    "9 seed0 preview",
+    "9 remaining matrix",
+    "9 final analysis"
   ],
   "jobs": [
     {
@@ -398,7 +400,33 @@
       "start_time": "Thu Nov  5 02:54:50 2026",
       "end_time": "Thu Nov  5 03:35:22 2026",
       "gpu_hours": 0.6755555555555556
+    },
+    {
+      "id": 8435391,
+      "task_id": 24,
+      "phase": "9 remaining matrix",
+      "gpu": "NVIDIA L40S",
+      "host": "scc-503.scc.bu.edu",
+      "wall_seconds": 2501.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 03:32:58 2026",
+      "end_time": "Thu Nov  5 04:14:39 2026",
+      "gpu_hours": 0.6947222222222222
+    },
+    {
+      "id": 8451657,
+      "task_id": null,
+      "phase": "9 CPU final analysis",
+      "gpu": null,
+      "host": "scc-gf4.scc.bu.edu",
+      "wall_seconds": 156.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 10:11:57 2026",
+      "end_time": "Thu Nov  5 10:14:33 2026",
+      "gpu_hours": 0
     }
   ],
-  "total_gpu_hours": 16.608055555555556
+  "total_gpu_hours": 17.302777777777777
 }

@@ -87,7 +87,7 @@
     "tasks": "2-24",
     "matrix_indices": "1-23",
     "submitted_at_utc": "2026-11-04T21:29:11.900018+00:00",
-    "last_known_state": "8435391.24 running l40s@scc-503.scc.bu.edu",
+    "last_known_state": "completed all24 main runs (including isolated task3 retry); exit0/failed0 and guard/artifacts verified",
     "script": "runs/scc_submissions/matrix_remaining.qsub",
     "script_sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb",
     "source_commit": "dbf2a37",
@@ -97,17 +97,8 @@
     "h_rt": "02:00:00",
     "concurrency": 2,
     "initial_queue_deadline_utc": "2026-11-05T03:29:11.900018+00:00",
-    "last_checked_utc": "2026-11-05T08:52:54.561263+00:00",
-    "scheduler_tasks": [
-      {
-        "JB_job_number": "8435391",
-        "state": "r",
-        "tasks": "24",
-        "queue_name": "l40s@scc-503.scc.bu.edu",
-        "JAT_start_time": "2026-11-05T03:32:58",
-        "JB_submission_time": null
-      }
-    ],
+    "last_checked_utc": "2026-11-05T15:05:24.026588+00:00",
+    "scheduler_tasks": [],
     "completed_task_ids": [
       2,
       4,
@@ -129,7 +120,8 @@
       20,
       21,
       22,
-      23
+      23,
+      24
     ],
     "completion_receipt_indices": [
       0,
@@ -154,7 +146,8 @@
       19,
       20,
       21,
-      22
+      22,
+      23
     ],
     "first_resource_progress_utc": "2026-11-04T21:32:23Z",
     "qacct_status": "Completed task accounting saved; only original task3 failure known, isolated retry tracked separately",
@@ -324,23 +317,47 @@
         0,
         10,
         30,
-        100
+        100,
+        300
       ]
     },
     "failed_task_ids": [
       3
     ],
     "accounted_task_ids": [
-      3
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
     ],
     "excluded_hosts": [
       "scc-501*"
     ],
-    "last_resource_progress_utc": "2026-11-05T08:35:22+00:00",
+    "last_resource_progress_utc": "2026-11-05T09:14:39+00:00",
     "resource_idle_since_utc": null,
     "resource_idle_seconds": 0,
     "seed0_missing_task_ids": [],
-    "verification_status": "Last scheduler state retained; current state unknown after SSH socket failure recorded2026-11-05T09:07:27Z"
+    "verification_status": "all24 main runs verified2026-11-05T15:05:24Z",
+    "resource_wait_classification": "complete; no queued GPU work remains"
   },
   "matrix_order": [
     "seed",
@@ -385,7 +402,7 @@
   "followup": {
     "kind": "same-chat heartbeat",
     "id": "scc-phases-6-9-execution",
-    "status": "PAUSED",
+    "status": "COMPLETE",
     "interval_minutes": 15,
     "purpose": "continue all authorized remaining Phase8\u20139 work and gates; quiet when unchanged",
     "stop_on": [
@@ -396,13 +413,17 @@
       "complete final report"
     ],
     "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
-    "latest_progress_commit": "b8576b7",
-    "last_check_utc": "2026-11-05T09:07:27+00:00",
-    "last_result": "Paused on missing SSH socket; last scheduler check2026-11-05T08:52:54Z:23/24 verified and8435391.24 running L40S/scc-503; no remote retries/resubmissions",
-    "last_scheduler_check_utc": "2026-11-05T08:52:54.561263+00:00",
-    "last_action_utc": "2026-11-05T02:24:28.416135+00:00",
+    "last_check_utc": "2026-11-05T15:15:48.583233+00:00",
+    "last_result": "Phases6-9 complete:24 runs,122 records,80 three-seed headline cells verified; final report pre-review",
+    "last_scheduler_check_utc": "2026-11-05T15:15:48.583233+00:00",
+    "last_action_utc": "2026-11-05T15:10:08.790683+00:00",
     "paused_at_utc": "2026-11-05T09:07:27+00:00",
-    "pause_reason": "SSH control socket absent (exit255); human must log in with ssh scc"
+    "resumed_at_utc": "2026-11-05T15:05:24.026588+00:00",
+    "completed_at_utc": "2026-11-05T15:23:03+00:00",
+    "automation_deleted": true,
+    "automation_deleted_at_utc": "2026-11-05T15:23:03+00:00",
+    "last_progress_commit_before_final": "3137eb3",
+    "final_report": "results/scc_phase6/final_notes.md"
   },
   "controller_fixes": [
     {
@@ -446,7 +467,7 @@
       "claim_released_explicitly": true,
       "inputs_unchanged": true,
       "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00",
-      "last_checked_utc": "2026-11-05T08:52:54.561263+00:00",
+      "last_checked_utc": "2026-11-05T15:05:24.026588+00:00",
       "scheduler_tasks": [],
       "qacct_status": "exit0/failed0",
       "queue_wait_classification": "completed; no queue wait",
@@ -483,12 +504,14 @@
       "result": "Control socket absent; exit255",
       "remote_retry_attempts_before_human_login": 0,
       "heartbeat_paused": true,
-      "human_confirmed_login": false,
+      "human_confirmed_login": true,
       "last_scheduler_check_utc": "2026-11-05T08:52:54.561263+00:00",
       "last_known_job_state": "8435391.24 running l40s@scc-503.scc.bu.edu",
       "verified_matrix_runs": 23,
       "jobs_not_resubmitted_for_ssh_loss": true,
-      "compute_failure": false
+      "compute_failure": false,
+      "reconnected_before_utc": "2026-11-05T15:05:24.026588+00:00",
+      "new_master_pid": 37918
     }
   ],
   "analysis_seed0": {
@@ -519,5 +542,36 @@
     "all_five_plots_inspected": true,
     "n_seeds": 1,
     "checks": "results/scc_phase6/seed0_preview_checks.json"
+  },
+  "analysis_final": {
+    "job_id": 8451657,
+    "slice": "final",
+    "phase": "9 CPU final analysis",
+    "submitted_at_utc": "2026-11-05T15:10:08.790683+00:00",
+    "last_known_state": "completed exit0/failed0; all80 three-seed headline cells independently verified; all5 plots inspected",
+    "script": "scripts/cluster/scc/phase9_analysis.qsub",
+    "script_sha256": "7834486b370f10bfe87f705d7358e26e7d08dd7ce778df3b5a521d7a6a4bdc16",
+    "cpu_slots": 4,
+    "h_rt": "00:30:00",
+    "gpu_count": 0,
+    "expected_records": 122,
+    "expected_receipts": 26,
+    "review_applied": false,
+    "pre_review": true,
+    "output": "results/analysis",
+    "verification": "verification: found suitable queue(s)\n",
+    "last_checked_utc": "2026-11-05T15:15:48.583233+00:00",
+    "scheduler_wall_seconds": 156,
+    "exit_status": 0,
+    "failed": 0,
+    "start_time": "Thu Nov  5 10:11:57 2026",
+    "end_time": "Thu Nov  5 10:14:33 2026",
+    "host": "scc-gf4.scc.bu.edu",
+    "record_count": 122,
+    "validated_at_utc": "2026-11-05T15:18:18.709488+00:00",
+    "all_five_plots_inspected": true,
+    "n_seeds": 3,
+    "checks": "results/scc_phase6/final_analysis_checks.json",
+    "qa_passed": true
   }
 }

@@ -944,3 +944,46 @@ io           7.679
 iow          0.000
 maxvmem      64.191G
 arid         undefined
+==============================================================
+qname        l40s
+hostname     scc-503.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_matrix
+jobnumber    8435391
+taskid       24
+account      sge
+priority     0
+qsub_time    Wed Nov  4 16:29:11 2026
+start_time   Thu Nov  5 03:32:58 2026
+end_time     Thu Nov  5 04:14:39 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 2501
+ru_utime     1564.335
+ru_stime     850.716
+ru_maxrss    6100380
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    4364743
+ru_majflt    77091
+ru_nswap     0
+ru_inblock   38669616
+ru_oublock   2076552
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     193612
+ru_nivcsw    3696
+cpu          2415.051
+mem          129467.925
+io           6.605
+iow          0.000
+maxvmem      62.130G
+arid         undefined

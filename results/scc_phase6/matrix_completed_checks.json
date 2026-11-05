@@ -638,6 +638,35 @@
       "exit_status": 0,
       "scheduler_wall_seconds": 2432.0,
       "verified_at_utc": "2026-11-05T08:38:11.750402+00:00"
+    },
+    "23": {
+      "task_id": 24,
+      "start": "original",
+      "lang": "uz_cyrl",
+      "seed": 2,
+      "checkpoint_steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "eval_steps": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "train_summary": true,
+      "run_info": true,
+      "full_wall_seconds": 2491.932081908919,
+      "bio_pct_step300": 72.82010997643363,
+      "job_id": 8435391,
+      "guard_receipt_and_artifact_hashes_verified": true,
+      "scheduler_failed": 0,
+      "exit_status": 0,
+      "scheduler_wall_seconds": 2501.0,
+      "verified_at_utc": "2026-11-05T15:05:24.026588+00:00"
     }
   }
 }

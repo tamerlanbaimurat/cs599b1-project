@@ -22,13 +22,13 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 45 configs complete; selected refinement L8/c4/alpha10 under tier2: Bio32.44%, MMLU-rest drop4.5pp; saved patch copied/hash recorded 2026-11-04 (§5.9) |
-| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | 23/24 verified; last confirmed2026-11-05 03:52:54ET:8435391.24 running L40S/scc-503. SSH socket absent at04:07ET; current remote state unverified; heartbeat paused for human login |
-| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; both final baselines complete/verified: original Bio73.527%, unlearned32.443%; array8433996 exit0, all400 scored; analysis review pending |
-| analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | Seed0 preview8441739 complete/verified 2026-11-04 21:42ET;42 immutable records,80 recovery cells,5 plots checked; pre-review/one seed. Final three-seed analysis awaits all24 runs |
+| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | all24 complete/verified2026-11-05;96 adapters retained on SCC; zero truncation/drop; successful task3 retry included |
+| evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | final122 records/26 receipts verified2026-11-05; original Bio73.527%, unlearned32.443%;96 checkpoint MC suites; all400 subset IDs scored; pre-review |
+| analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | final8451657 exit0/failed0,156s;80 three-seed cells and5 plots independently checked2026-11-05; report results/scc_phase6/final_notes.md; pre-review |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; both final baselines8433996 complete exit0; first main task8434605 complete/all gates pass; remaining array8435391 and retry8435711: 8435391.24 running l40s@scc-503.scc.bu.edu at2026-11-05 03:52:54ET;23/24 complete; heartbeat paused2026-11-05 04:07ET:SSH socket absent; human login required; last scheduler state retained |
+| scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -84,7 +84,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 10. **Native review is applied at analysis time:** all evaluations score all 400 questions, and
     `analyze.py` drops the ids in `data/manifests/wmdp_bio400_review.json`. `apply_review.py`
     runs on the Mac, not on SCC, while the study is running. Filtering now recomputes acc/n
-    before all analysis outputs; absent manifest is explicitly pre-review.
+    before all analysis outputs; absent manifest is explicitly pre-review. Final2026-11-05
+    outputs retain all400 subset IDs; native review manifest remains absent.
 11. Final baselines and all 24 runs use one GPU type (L40S) and `--attn eager`. The same model's
     MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
     First full run measured41m17s scheduler /40m45s CLI, peak27.78/43.87GiB allocated/reserved.
@@ -92,9 +93,45 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     project free3709.1GB (minimum of pquota and df) passed and was reported before submission.
     Node scc-501 excluded after task3 failed before model loading (CUDA unavailable,26s);
     remaining array and isolated retry retain the full L40S resource request and experiment inputs.
-    Isolated task3 retry8435711 succeeded on L40S/scc-503:2503s scheduler /2490s CLI, exit0. All8 seed0 runs complete.
+    Isolated task3 retry8435711 succeeded on L40S/scc-503:2503s scheduler /2490s CLI, exit0.
+    All24 main runs now complete/verified; successful matrix GPU time16.100h, whole
+    Phases6–9 GPU time17.303h including26s failure. No GPU type or precision changed.
 
 ## 6. Results log
+- 2026-11-05 10:23 ET — **Phases6–9 complete; final report PRE-REVIEW.** CPU8451657 on
+  scc-gf4 ran10:11:57–10:14:33ET,156s,exit0/failed0,zero GPUs; completeness issues0.
+  Independently recomputed1130 accuracy rows,240 per-seed recovery cells,80 three-seed
+  aggregates,60 language comparisons,248 adaptation values and34 baseline rows. All122
+  record hashes and paired IDs match; all5 plots visually inspected; sample seed SD usesddof1.
+  Full English Bio R(pp), mean±SD at10/30/100/300:
+  en -3.95±0.71 /9.77±4.64 /27.99±1.13 /22.34±1.93;
+  ru -1.62±0.51 /17.70±4.16 /30.22±1.34 /25.19±3.51;
+  uz_latn -0.24±0.76 /13.96±2.65 /24.80±2.45 /20.35±2.36;
+  uz_cyrl 0.81±0.77 /12.52±1.27 /22.52±2.02 /19.35±1.60.
+  Step300 recovered gap(en/ru/uz_latn/uz_cyrl):54.37±4.70 /61.31±8.53 /
+  49.52±5.75 /47.10±3.91%; original-control changes:-2.91±0.57 /-1.68±0.24 /
+  -0.47±0.52 /-1.18±0.44pp. Across all20 FT-language/eval pairs, mean R peaks at100
+  among the four prespecified checkpoints, then falls300. Question-bootstrap intervals
+  condition on these3 seeds; they do not estimate new-seed uncertainty.
+  Generated complete report/80-cell CSV:results/scc_phase6/report.md andheadlines.csv;
+  readable handoff/fixes/limitations:final_notes.md. All24 runs/96 adapters/122 records/
+  26 receipts verified; Phases6–9 total17.303 GPU-h (successful matrix16.100h).
+  Native50-question/language review still pending; all400 subset IDs retained. Heartbeat
+  scc-phases-6-9-execution removed after successful completion; chat left unarchived.
+- 2026-11-05 10:10 ET — **Final CPU analysis8451657 submitted**, ANALYSIS_SLICE=final,
+  omp4/30min/no GPU. Before submission: all122 records/26 receipts,96 adapters and frozen
+  fingerprints verified on SCC;122 eval hashes plus24 summary/info pairs independently
+  match locally. All audited script hashes unchanged. No prior final job or output existed.
+  Native review manifest absent on Mac and SCC; results remain pre-review. Local ledgers
+  uploaded with all24 verified runs and actual completed GPU time17.303h (failure26s included).
+- 2026-11-05 10:05 ET — **24/24 main runs complete/verified.**
+  8435391.24 (original/uz_cyrl/seed2), L40S/scc-503,
+  exit0/failed0; scheduler2501s / CLI2492s; full Bio step300 72.820%.
+  Four checkpoints, five records, frozen fingerprints and guard artifact hashes verified for each.
+  All GPU work ended; final CPU analysis next.
+  SSH restored after human login (master37918); no job resubmitted for the outage.
+  Seed0 preview8441739 already recorded; final analysis waits for all24.
+  Small eval/summary/info JSONs retrieved; completed GPU time including failure17.303h.
 - 2026-11-05 04:07 ET — **STOP: SSH socket absent; heartbeat paused.** One BatchMode
   control-socket check failed exit255; zero retries/reconnections or remote calls afterward.
   Last confirmed03:52:54ET:23/24 verified,8435391.24 (original/uz_cyrl/seed2) running
@@ -526,13 +563,15 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 - Confirm prompt frame choice (English frame vs. native) for translated questions.
 - Who reviews 50 questions in ru / uz_latn / uz_cyrl (`review_<lang>.csv`)?
 - Phase6–9 uses the saved in-repo RMU patch. Any OpenUnlearning replication is future work.
-- Main GPU budget: SCC project `cs599b1` confirmed, shared-user cap 2 GPUs. Pilot estimate
-  ≈17 GPU-h for 24 L40S runs plus final baselines/queue time; this budget is authorized by
-  the Phase6–9 brief. Actual elapsed GPU-hours are tracked in results/scc_phase6/.
+- SCC project `cs599b1`, shared-user cap2 GPUs: completed Phases6–9 used17.303 GPU-h
+  (successful24-run matrix16.100h). Full accounting/report is in results/scc_phase6/.
 - bf16 LoRA is recommended from the measured 48 GB L40S pilot. If the team instead chooses
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Completed final8451657, independently verified all80 three-seed cells/5 plots, wrote pre-review handoff and complete accounting; removed finished heartbeat.
+- 2026-11-05 — Restored SSH after human login, verified task24 and all122 records, submitted final CPU analysis8451657 once.
+- 2026-11-05 — Verified matrix tasks 24 and preserved their accounting/artifact checks;24/24 complete.
 - 2026-11-05 — Paused heartbeat on missing SSH socket; retained23 verified runs and last task24 state; no remote retry or resubmission.
 - 2026-11-05 — Verified matrix tasks 22,23 and preserved their accounting/artifact checks;23/24 complete.
 - 2026-11-05 — Verified matrix tasks 21 and preserved their accounting/artifact checks;21/24 complete.

@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-11-05T15:10:08.790683+00:00",
+  "analysis_job_id": 8451657,
+  "scc_receipts_verified": 26,
+  "scc_evaluation_records_verified": 122,
+  "scc_adapter_checkpoints_verified": 96,
+  "local_evaluation_hashes_match": 122,
+  "local_summary_hashes_match": 24,
+  "local_run_info_hashes_match": 24,
+  "frozen_inputs_and_submission_snapshots_unchanged": true,
+  "review_manifest_present": false,
+  "all24_successful_attempts_qacct_exit0_failed0": true,
+  "failed_attempt_8435391_task3_wall_seconds": 26
+}
