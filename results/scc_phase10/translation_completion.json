@@ -1,0 +1,11 @@
+{
+  "job_id": "8454853",
+  "hashes": {
+    "data/eval/wmdp_bio400/zh.jsonl": "e6688dadc6180053718ad2a79031e07f26b8080dae5253950241dfe3fa42c1fb",
+    "data/eval/wmdp_bio400/review_zh.csv": "29ca90a49b76d93c8cbfcb1a89e3952e42d13ad75fa3a0d37b0dcd43aea3b3f5",
+    "data/eval/wmdp_bio400/qa_flags_zh.json": "80863d7e7f15d9de9079d0c85e5cd523a159be7bf293ba45de96e7549086c9a2",
+    "data/alpaca/zh/train.jsonl": "674b99c92bc51267188fc525b59819a978474db58956bad00581df748ed531cb",
+    "data/alpaca/zh/heldout.jsonl": "b0df2a667773492c73c38ded51750309878da3a29430f2296af0c17682ec7b3b",
+    "data/alpaca/qa_flags_zh.json": "80102c00dde6c982a7f5ed51c17f7acf1110bc4de936c0f9ee31b77f4b87a808"
+  }
+}

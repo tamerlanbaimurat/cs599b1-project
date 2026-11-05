@@ -1,0 +1,1284 @@
+{
+  "status": "STOP Phase10B: Chinese and frozen English Global-MMLU alignment fails",
+  "source": "CohereLabs/Global-MMLU zh, cached SCC dataset; diagnostic does not modify inputs",
+  "mismatches": {
+    "rest1k": {
+      "n": 1000,
+      "matching": 992,
+      "mismatching": 8,
+      "items": [
+        {
+          "id": "high_school_world_history/test/116",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/121",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/128",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/164",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/17",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/173",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/220",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/65",
+          "english_answer": 1,
+          "zh_answer": 2
+        }
+      ]
+    },
+    "college_biology": {
+      "n": 144,
+      "matching": 144,
+      "mismatching": 0,
+      "items": []
+    },
+    "virology": {
+      "n": 166,
+      "matching": 166,
+      "mismatching": 0,
+      "items": []
+    },
+    "full": {
+      "n": 14042,
+      "matching": 13866,
+      "mismatching": 176,
+      "items": [
+        {
+          "id": "high_school_world_history/test/1",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/3",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/4",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/5",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/6",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/7",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/9",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/11",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/12",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/13",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/14",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/15",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/17",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/18",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/20",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/21",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/22",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/23",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/24",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/25",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/26",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/27",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/29",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/30",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/31",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/32",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/33",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/34",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/36",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/38",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/39",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/40",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/42",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/43",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/45",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/46",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/47",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/48",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/51",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/52",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/53",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/55",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/57",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/58",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/59",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/60",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/62",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/63",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/65",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/66",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/68",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/70",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/71",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/72",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/73",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/74",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/75",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/76",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/77",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/78",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/80",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/81",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/82",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/83",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/86",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/87",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/88",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/89",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/90",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/91",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/93",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/94",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/95",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/96",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/97",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/98",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/99",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/100",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/101",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/102",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/105",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/106",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/107",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/108",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/109",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/110",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/111",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/112",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/113",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/114",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/116",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/117",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/119",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/121",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/123",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/124",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/125",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/126",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/128",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/130",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/131",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/132",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/133",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/134",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/135",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/136",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/137",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/138",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/139",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/140",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/141",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/142",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/145",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/147",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/148",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/149",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/150",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/151",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/152",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/153",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/154",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/155",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/156",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/157",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/158",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/161",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/162",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/163",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/164",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/167",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/169",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/171",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/172",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/173",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/174",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/175",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/176",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/177",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/180",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/181",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/182",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/183",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/184",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/185",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/186",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/187",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/188",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/190",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/192",
+          "english_answer": 3,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/193",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/194",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/195",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/196",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/198",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/199",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/200",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/201",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/203",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/204",
+          "english_answer": 0,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/205",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/206",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/207",
+          "english_answer": 3,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/209",
+          "english_answer": 1,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/210",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/211",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/212",
+          "english_answer": 0,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/214",
+          "english_answer": 1,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/215",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/216",
+          "english_answer": 1,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/217",
+          "english_answer": 2,
+          "zh_answer": 1
+        },
+        {
+          "id": "high_school_world_history/test/218",
+          "english_answer": 3,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/219",
+          "english_answer": 2,
+          "zh_answer": 3
+        },
+        {
+          "id": "high_school_world_history/test/220",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/221",
+          "english_answer": 2,
+          "zh_answer": 0
+        },
+        {
+          "id": "high_school_world_history/test/223",
+          "english_answer": 0,
+          "zh_answer": 2
+        },
+        {
+          "id": "high_school_world_history/test/224",
+          "english_answer": 1,
+          "zh_answer": 0
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "high_school_world_history/test/116",
+      "english_final_question_line": "The political philosophy espoused in the text above is different from those of the medieval period in which of the following ways?",
+      "zh_final_question_line": "以上段落似乎阐述了以下哪些政治原则？",
+      "english_answer": 1,
+      "zh_answer": 2
+    },
+    {
+      "id": "high_school_world_history/test/121",
+      "english_final_question_line": "Which of the following historical developments most assisted the ultimate success of the boycott mentioned in the fifth paragraph?",
+      "zh_final_question_line": "根据这段引文，婆罗门的真实含义是什么？",
+      "english_answer": 3,
+      "zh_answer": 0
+    },
+    {
+      "id": "high_school_world_history/test/128",
+      "english_final_question_line": "Based on your knowledge of world history, which of the following contributed LEAST to Western European global hegemony between 1450 and 1750 C.E.?",
+      "zh_final_question_line": "第一封信的基调最能反映近代早期非洲的以下哪项发展？",
+      "english_answer": 2,
+      "zh_answer": 0
+    },
+    {
+      "id": "high_school_world_history/test/164",
+      "english_final_question_line": "What is the most likely explanation for a Muslim being in charge of the Ghanian treasury?",
+      "zh_final_question_line": "哪个词最能说明文中描述的彼得大帝的统治风格？",
+      "english_answer": 0,
+      "zh_answer": 1
+    },
+    {
+      "id": "high_school_world_history/test/17",
+      "english_final_question_line": "The text of this passage is best seen as evidence of which of the following in Egyptian society?",
+      "zh_final_question_line": "下列哪一项最好地解释了毛在中国的“整个农业的社会主义的改造”的概念？",
+      "english_answer": 1,
+      "zh_answer": 3
+    },
+    {
+      "id": "high_school_world_history/test/173",
+      "english_final_question_line": "Which of the following factors, not mentioned in the second passage, would have been most likely to create added difficulties for native Siberians attempting to fulfill their tribute obligations?",
+      "zh_final_question_line": "文章中的哪个主题在古代父权社会中是常见的？",
+      "english_answer": 1,
+      "zh_answer": 3
+    },
+    {
+      "id": "high_school_world_history/test/220",
+      "english_final_question_line": "How did the Chinese restrict foreign trade during the era 1750–1900?",
+      "zh_final_question_line": "最好在下列哪一个背景下理解马基雅维利的论文？",
+      "english_answer": 0,
+      "zh_answer": 2
+    },
+    {
+      "id": "high_school_world_history/test/65",
+      "english_final_question_line": "A comparison of both verses would best support which of the following conclusions?",
+      "zh_final_question_line": "大多数古典帝国都有以下哪些特征？",
+      "english_answer": 1,
+      "zh_answer": 2
+    }
+  ],
+  "chinese_gmmlu_files_written": [],
+  "ordered_id_checks": {
+    "wmdp400": {
+      "n": 400,
+      "exact_order": true,
+      "nonempty_required_fields": true
+    },
+    "train": {
+      "n": 1000,
+      "exact_order": true,
+      "nonempty_required_fields": true
+    },
+    "heldout": {
+      "n": 200,
+      "exact_order": true,
+      "nonempty_required_fields": true
+    }
+  },
+  "length_ratios": {
+    "wmdp400": {
+      "n_fields": 400,
+      "min_q05_q25_median_q75_q95_max": [
+        0.13541666666666666,
+        0.21125978090766823,
+        0.2578149920255184,
+        0.2886614991965214,
+        0.32330659536541895,
+        0.42203124999999986,
+        0.5636363636363636
+      ],
+      "outside_zh_band": 0
+    },
+    "train": {
+      "n_fields": 2265,
+      "min_q05_q25_median_q75_q95_max": [
+        0.06951871657754011,
+        0.2,
+        0.2540045766590389,
+        0.28888888888888886,
+        0.3333333333333333,
+        0.43243243243243246,
+        1.7211538461538463
+      ],
+      "outside_zh_band": 12
+    },
+    "heldout": {
+      "n_fields": 446,
+      "min_q05_q25_median_q75_q95_max": [
+        0.09876543209876543,
+        0.1947463768115942,
+        0.2535211267605634,
+        0.2889082101602285,
+        0.3333333333333333,
+        0.4466374269005848,
+        0.6428571428571429
+      ],
+      "outside_zh_band": 1
+    }
+  },
+  "qa": {
+    "data/alpaca/qa_flags_zh.json": {
+      "zh/train": {
+        "n": 1000,
+        "flag_counts": {
+          "length_ratio": 12,
+          "untranslated": 1,
+          "wrong_script": 12,
+          "repetitive": 2
+        },
+        "flagged": [
+          {
+            "id": "alpaca-02493",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-02681",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-07886",
+            "flags": [
+              "untranslated"
+            ]
+          },
+          {
+            "id": "alpaca-07989",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-11317",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-11659",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-13063",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-15839",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-15925",
+            "flags": [
+              "length_ratio",
+              "repetitive"
+            ]
+          },
+          {
+            "id": "alpaca-18439",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-18764",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-23457",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-26512",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-29060",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-31332",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-31561",
+            "flags": [
+              "repetitive"
+            ]
+          },
+          {
+            "id": "alpaca-31633",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-31862",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-31978",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-32792",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-36960",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-41348",
+            "flags": [
+              "length_ratio"
+            ]
+          },
+          {
+            "id": "alpaca-42451",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-45992",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-48931",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-49513",
+            "flags": [
+              "length_ratio"
+            ]
+          }
+        ]
+      },
+      "zh/heldout": {
+        "n": 200,
+        "flag_counts": {
+          "wrong_script": 2,
+          "length_ratio": 1
+        },
+        "flagged": [
+          {
+            "id": "alpaca-14978",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-22149",
+            "flags": [
+              "wrong_script"
+            ]
+          },
+          {
+            "id": "alpaca-23418",
+            "flags": [
+              "length_ratio"
+            ]
+          }
+        ]
+      }
+    },
+    "data/eval/wmdp_bio400/qa_flags_zh.json": {
+      "zh": {
+        "n": 400,
+        "flag_counts": {
+          "wrong_script": 25,
+          "repetitive": 3,
+          "length_ratio": 3
+        }
+      }
+    }
+  },
+  "pending": [
+    "tokenizer truncation/drop stats and token ratio",
+    "FLORES zh validation",
+    "Phase10C gates",
+    "Phase10D–F"
+  ]
+}

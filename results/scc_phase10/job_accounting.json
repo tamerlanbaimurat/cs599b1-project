@@ -14,8 +14,22 @@
       "start_time": "Thu Nov  5 13:57:44 2026",
       "end_time": "Thu Nov  5 14:02:57 2026",
       "gpu_hours": 0.08694444444444445
+    },
+    {
+      "id": 8455635,
+      "task_id": 1,
+      "phase": "10B CPU data validation",
+      "gpu": null,
+      "host": "scc-ge4.scc.bu.edu",
+      "wall_seconds": 41,
+      "failed": 0,
+      "exit_status": 1,
+      "start_time": "Thu Nov  5 14:36:59 2026",
+      "end_time": "Thu Nov  5 14:37:40 2026",
+      "gpu_hours": 0,
+      "reason": "Intentional data-alignment assertion STOP; no labels or inputs corrected"
     }
   ],
   "total_gpu_hours": 0.08694444444444445,
-  "note": "Translation verified. CPU data checks and later Phase10 jobs pending; initial SSH outage did not interrupt compute."
+  "note": "Phase10B stopped on Chinese Global-MMLU pairing failure; only translation GPU313s and CPU data validation41s submitted. Later phases unsubmitted."
 }

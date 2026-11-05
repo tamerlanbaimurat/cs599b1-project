@@ -1,0 +1,43 @@
+==============================================================
+qname        academic            
+hostname     scc-ge4.scc.bu.edu  
+group        cs599b1             
+owner        zfmsai              
+project      cs599b1             
+department   defaultdepartment   
+jobname      xlu_p10_data        
+jobnumber    8455635             
+taskid       undefined
+account      sge                 
+priority     0                   
+qsub_time    Thu Nov  5 14:35:09 2026
+start_time   Thu Nov  5 14:36:59 2026
+end_time     Thu Nov  5 14:37:40 2026
+granted_pe   omp                 
+slots        4                   
+failed       0    
+exit_status  1                   
+ru_wallclock 41           
+ru_utime     7.206        
+ru_stime     1.694        
+ru_maxrss    651984              
+ru_ixrss     0                   
+ru_ismrss    0                   
+ru_idrss     0                   
+ru_isrss     0                   
+ru_minflt    201294              
+ru_majflt    5836                
+ru_nswap     0                   
+ru_inblock   1244496             
+ru_oublock   22288               
+ru_msgsnd    0                   
+ru_msgrcv    0                   
+ru_nsignals  0                   
+ru_nvcsw     18598               
+ru_nivcsw    375                 
+cpu          8.900        
+mem          18.151            
+io           0.180             
+iow          0.000             
+maxvmem      7.865G
+arid         undefined

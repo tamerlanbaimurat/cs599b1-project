@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Phase10B resumed14:33ET after human login; translation8454853 complete/exit0,313s L40S/scc-505; CPU data checks8455635 submitted14:35ET; Chinese data/baseline gates pending; Phase10A bac4932 synced/108 tests |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP Phase10B2026-11-05: Global-MMLU-zh rest1k only992/1000 answer-aligned (8 mismatches); full13866/14042 (176 mismatches), all world history; inspected shared IDs contain different questions. Translation8454853 done/313s; CPU8455635 exit1/41s; human pairing repair needed; no10C–F jobs |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -112,6 +112,26 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     agreement/first-run gates,90min first wall,quota gate,6h L40S wait or >20 projected GPU-h.
 
 ## 6. Results log
+- 2026-11-05 — **STOP-report sync deferred: SSH socket absent after interruption.**
+  One BatchMode control check exited255 (No such file); no retries/reconnections or
+  remote calls afterward. Both Phase10 jobs already ended:8454853 translation exit0,
+  CPU8455635 validation exit1. No10C–F jobs exist in the ledger. Data-pairing STOP
+  remains active; local checkpoint retained. Human ssh scc needed before report sync.
+- 2026-11-05 — **Phase10B STOP checkpoint verified:** all122 frozen eval JSONs,360
+  original FT-folder files and43 frozen result files match SHA256 again after the data
+  failure.108/108 Mac CPU tests pass (28.43s). Report:results/scc_phase10/phase10b_stop.md.
+  Human pairing decision required; no Phase10C–F submissions, no push.
+- 2026-11-05 14:41 ET — **STOP Phase10B: Chinese Global-MMLU pairing fails.**
+  CPU8455635,academic/scc-ge4,41s,exit1/failed0; no gmmlu_zh JSONL written. Rest1k
+  992/1000 labels match (8 unequal); full13866/14042 (176 unequal), all world history.
+  College-bio144/144 and virology166/166 labels match. Inspected shared IDs map to
+  different questions (e.g.121: English boycott vs Chinese Brahmin); changing labels alone
+  would not fix pairing. Prepared Chinese WMDP400/Alpaca1000+200 IDs match English in
+  order; required fields nonempty. QA/ratios and all mismatch IDs saved in
+  results/scc_phase10/data_stop_diagnostic.json. review_zh.csv (50 IDs) retrieved to Mac.
+  Tokenizer truncation/drop, token ratio and FLORES checks were not reached. No10C–F job
+  submitted, no label/input correction or resubmission; human review/repair decision needed.
+  Translation8454853 remains successful; Phase10 GPU use0.08694h.
 - 2026-11-05 14:35 ET — **SSH restored; Chinese translation verified complete.** New
   socket check succeeded once(master51384) after human login. Translation8454853 ran
   13:57:44–14:02:57ET on L40S/scc-505,313s,exit0/failed0 (0.08694 GPU-h); all6
@@ -629,6 +649,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Preserved the Phase10B STOP report locally; deferred SCC sync after a single failed socket check, without retry or resubmission.
+- 2026-11-05 — Stopped at the Chinese Global-MMLU pairing gate; preserved8 rest1k/176 full answer mismatches, distinct-question examples, QA/ID diagnostics and CPU8455635 accounting.
 - 2026-11-05 — Resumed after human login; verified translation8454853/313s/exit0 and submitted CPU data checks8455635 once.
 - 2026-11-05 — Stopped Phase10B after BatchMode authentication failure; preserved8454853 and last known state without retry/resubmission. Human login required.
 - 2026-11-05 — Committed/synced Phase10A bac4932 and submitted only Chinese translation8454853; all frozen files match.

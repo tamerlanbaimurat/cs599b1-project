@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10B",
-  "status": "CPU Chinese data checks submitted after human SSH login",
+  "status": "STOP: Chinese Global-MMLU content/answer pairing mismatch; human decision required",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -42,12 +42,18 @@
         1
       ],
       "submitted_at_utc": "2026-11-05T19:35:09.155270+00:00",
-      "state": "submitted",
+      "state": "failed_validation_STOP",
       "gpu_type": null,
-      "source_commit": "bac4932"
+      "source_commit": "bac4932",
+      "failed": 0,
+      "exit_status": 1,
+      "wall_seconds": 41,
+      "host": "scc-ge4.scc.bu.edu",
+      "start_time": "Thu Nov  5 14:36:59 2026",
+      "end_time": "Thu Nov  5 14:37:40 2026"
     }
   ],
-  "last_socket_check": "Master51384 up after human login",
+  "last_socket_check": "failed exit255 No such file; no retry",
   "frozen_manifest": "results/scc_phase10/frozen_phase9.json",
   "frozen_counts": {
     "eval_records": 122,
@@ -56,7 +62,7 @@
   },
   "local_tests": {
     "passed": 108,
-    "seconds": 27.21
+    "seconds": 28.43
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
@@ -64,8 +70,19 @@
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
   },
   "source_commit": "bac4932",
-  "stopped_at_utc": "2026-11-05T19:27:10Z",
-  "stop_reason": "BatchMode exit255 Permission denied; current compute state unknown",
-  "next_action": "After human ssh scc, inspect job8454853 scheduler/qacct and translation receipt; never submit another translation if already active/complete",
-  "resumed_at_utc": "2026-11-05T19:33:57Z"
+  "stopped_at_utc": "2026-11-05T19:41:43Z",
+  "stop_reason": "rest1k992/1000 answer-aligned; full13866/14042; inspected shared IDs have different questions",
+  "next_action": "Review content pairing and authorize a repair; preserve translations, do not proceed to10C or retry CPU data claim without an audited resolution",
+  "resumed_at_utc": "2026-11-05T19:33:57Z",
+  "frozen_end_check": {
+    "passed": true,
+    "checked_at_utc": "2026-11-05T19:46:32.087459+00:00",
+    "eval_records": 122,
+    "ft_folder_files": 360,
+    "result_files": 43
+  },
+  "execution_stopped": true,
+  "stop_report": "results/scc_phase10/phase10b_stop.md",
+  "sync_status": "deferred: SSH control socket absent after interruption",
+  "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00"
 }
