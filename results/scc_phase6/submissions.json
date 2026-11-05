@@ -87,7 +87,7 @@
     "tasks": "2-24",
     "matrix_indices": "1-23",
     "submitted_at_utc": "2026-11-04T21:29:11.900018+00:00",
-    "last_known_state": "8435391.13 running l40s@scc-504.scc.bu.edu; 8435391.14-24:1 queued",
+    "last_known_state": "8435391.17 running l40s@scc-503.scc.bu.edu; 8435391.18-24:1 queued",
     "script": "runs/scc_submissions/matrix_remaining.qsub",
     "script_sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb",
     "source_commit": "dbf2a37",
@@ -97,20 +97,20 @@
     "h_rt": "02:00:00",
     "concurrency": 2,
     "initial_queue_deadline_utc": "2026-11-05T03:29:11.900018+00:00",
-    "last_checked_utc": "2026-11-05T03:22:29.623090+00:00",
+    "last_checked_utc": "2026-11-05T06:23:16.068372+00:00",
     "scheduler_tasks": [
       {
         "JB_job_number": "8435391",
         "state": "r",
-        "tasks": "13",
-        "queue_name": "l40s@scc-504.scc.bu.edu",
-        "JAT_start_time": "2026-11-04T22:00:14",
+        "tasks": "17",
+        "queue_name": "l40s@scc-503.scc.bu.edu",
+        "JAT_start_time": "2026-11-05T00:42:20",
         "JB_submission_time": null
       },
       {
         "JB_job_number": "8435391",
         "state": "qw",
-        "tasks": "14-24:1",
+        "tasks": "18-24:1",
         "queue_name": "",
         "JAT_start_time": null,
         "JB_submission_time": "2026-11-04T16:29:11"
@@ -126,7 +126,11 @@
       9,
       10,
       11,
-      12
+      12,
+      13,
+      14,
+      15,
+      16
     ],
     "completion_receipt_indices": [
       0,
@@ -140,7 +144,11 @@
       8,
       9,
       10,
-      11
+      11,
+      12,
+      13,
+      14,
+      15
     ],
     "first_resource_progress_utc": "2026-11-04T21:32:23Z",
     "qacct_status": "Completed task accounting saved; only original task3 failure known, isolated retry tracked separately",
@@ -233,7 +241,36 @@
         0,
         10,
         30,
-        100
+        100,
+        300
+      ],
+      "14": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "15": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "16": [
+        0,
+        10,
+        30,
+        100,
+        300
+      ],
+      "17": [
+        0,
+        10,
+        30,
+        100,
+        300
       ]
     },
     "failed_task_ids": [
@@ -245,7 +282,7 @@
     "excluded_hosts": [
       "scc-501*"
     ],
-    "last_resource_progress_utc": "2026-11-05T03:14:02+00:00",
+    "last_resource_progress_utc": "2026-11-05T06:21:17+00:00",
     "resource_idle_since_utc": null,
     "resource_idle_seconds": 0,
     "seed0_missing_task_ids": []
@@ -304,10 +341,10 @@
       "complete final report"
     ],
     "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
-    "latest_progress_commit": "7dd74cc",
-    "last_check_utc": "2026-11-05T03:22:29.623090+00:00",
-    "last_result": "12/24 verified complete; 8435391.13 running l40s@scc-504.scc.bu.edu; 8435391.14-24:1 queued; seed0 missing []",
-    "last_scheduler_check_utc": "2026-11-05T03:22:29.623090+00:00",
+    "latest_progress_commit": "7fd7273",
+    "last_check_utc": "2026-11-05T06:23:16.068372+00:00",
+    "last_result": "16/24 verified complete; 8435391.17 running l40s@scc-503.scc.bu.edu; 8435391.18-24:1 queued; seed0 missing []",
+    "last_scheduler_check_utc": "2026-11-05T06:23:16.068372+00:00",
     "last_action_utc": "2026-11-05T02:24:28.416135+00:00"
   },
   "controller_fixes": [
@@ -352,7 +389,7 @@
       "claim_released_explicitly": true,
       "inputs_unchanged": true,
       "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00",
-      "last_checked_utc": "2026-11-05T03:22:29.623090+00:00",
+      "last_checked_utc": "2026-11-05T06:23:16.068372+00:00",
       "scheduler_tasks": [],
       "qacct_status": "exit0/failed0",
       "queue_wait_classification": "completed; no queue wait",
