@@ -1,0 +1,43 @@
+==============================================================
+qname        academic
+hostname     scc-gf3.scc.bu.edu
+group        cs599b1
+owner        zfmsai
+project      cs599b1
+department   defaultdepartment
+jobname      xlu_analysis
+jobnumber    8441739
+taskid       undefined
+account      sge
+priority     0
+qsub_time    Wed Nov  4 21:24:28 2026
+start_time   Wed Nov  4 21:25:59 2026
+end_time     Wed Nov  4 21:27:19 2026
+granted_pe   omp
+slots        4
+failed       0
+exit_status  0
+ru_wallclock 80
+ru_utime     34.661
+ru_stime     7.717
+ru_maxrss    973428
+ru_ixrss     0
+ru_ismrss    0
+ru_idrss     0
+ru_isrss     0
+ru_minflt    611251
+ru_majflt    5778
+ru_nswap     0
+ru_inblock   18577008
+ru_oublock   268024
+ru_msgsnd    0
+ru_msgrcv    0
+ru_nsignals  0
+ru_nvcsw     29946
+ru_nivcsw    914
+cpu          42.378
+mem          63.289
+io           18.362
+iow          0.000
+maxvmem      4.868G
+arid         undefined

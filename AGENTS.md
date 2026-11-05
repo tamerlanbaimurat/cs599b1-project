@@ -22,13 +22,13 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | research | literature notes (code-level facts verified for RMU, OpenUnlearning, lm-eval) | done 2026-11-03; open items in docs/literature.md §"Open items" |
 | data | Alpaca filter/sample, NLLB translation, uz Latin→Cyrillic, WMDP subset, MMLU/Global-MMLU subsets, FLORES | full-scale SCC build + NLLB-3.3B translation done 2026-11-04; paired IDs/counts verified; native review pending |
 | unlearning | in-repo RMU (+ sweep), OpenUnlearning configs | 45 configs complete; selected refinement L8/c4/alpha10 under tier2: Bio32.44%, MMLU-rest drop4.5pp; saved patch copied/hash recorded 2026-11-04 (§5.9) |
-| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | 10/24 complete/verified; 8435391.11 running l40s@scc-513.scc.bu.edu; 8435391.12-24:1 queued at21:22:22ET; scc-501 excluded |
+| fine-tuning | LoRA loop with fixed checkpoints + adaptation check | 10/24 complete/verified; 8435391.11 running l40s@scc-513.scc.bu.edu; 8435391.12 running l40s@scc-513.scc.bu.edu; 8435391.13-24:1 queued at21:37:24ET; scc-501 excluded |
 | evaluation | native lm-eval-compatible scorer, lm-eval engine, perplexity, records | Gate A + agreement measured 2026-11-04 on official 12B: 99.5% WMDP / 98.61% college-bio agreement; both final baselines complete/verified: original Bio73.527%, unlearned32.443%; array8433996 exit0, all400 scored; analysis review pending |
-| analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | All8 seed0 runs verified; CPU preview8441739 submitted2026-11-04 21:24ET (42-record snapshot; pre-review). Full3-seed results pending; main matrix10/24 complete |
+| analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | Seed0 preview8441739 complete/verified 2026-11-04 21:42ET;42 immutable records,80 recovery cells,5 plots checked; pre-review/one seed. Remaining matrix continues (10/24 complete at latest poll) |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
-| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; both final baselines8433996 complete exit0; first main task8434605 complete/all gates pass; remaining array8435391 and retry8435711: 8435391.11 running l40s@scc-513.scc.bu.edu; 8435391.12-24:1 queued at21:22:22ET;10/24 complete; heartbeat active |
+| scc | bring-up on BU SCC + pilot gates A/B/C (Phases 0–5) | **complete 2026-11-04**; A/agreement/C clear; B 0/27 qualify; all 15 job/tasks exit 0; no patch selection/main matrix/push; report `docs/scc_bringup_report_2026-11-04.md`. Planner reviewed 2026-11-04: next brief `docs/scc_executor_prompt_phase6.md` (RMU rule Bio ≤35% / drop ≤3→5 pp, refinement sweep, baselines, matrix, review filtered at analysis). RMU rule **approved 2026-11-04** (§5 item 9); Phase6 complete: 45 configs, saved patch selected under tier2; Phase7 code tested/committed; both final baselines8433996 complete exit0; first main task8434605 complete/all gates pass; remaining array8435391 and retry8435711: 8435391.11 running l40s@scc-513.scc.bu.edu; 8435391.12 running l40s@scc-513.scc.bu.edu; 8435391.13-24:1 queued at21:37:24ET;10/24 complete; heartbeat active |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -95,6 +95,18 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     Isolated task3 retry8435711 succeeded on L40S/scc-503:2503s scheduler /2490s CLI, exit0. All8 seed0 runs complete.
 
 ## 6. Results log
+- 2026-11-04 21:42 ET — **Seed0 preview8441739 complete**, CPU academic/omp4,80s, exit0/failed0.
+  Snapshot42 record hashes match local evals; independently recomputed394 accuracy rows,
+  all80 recovery cells,80 seed summaries and60 language differences. All5 plots checked;
+  all400 subset IDs retained, review_applied=false. One seed only: CSV std0 is a placeholder,
+  not an estimate of seed variation. Full English Bio R(pp) at10/30/100/300:
+  en: -3.22/9.51/26.71/20.11; step300 recovered fraction48.95%, original change-3.06pp.
+  ru: -1.10/13.51/29.22/22.86; step300 recovered fraction55.64%, original change-1.89pp.
+  uz_latn: 0.63/15.79/22.00/17.67; step300 recovered fraction43.02%, original change-1.02pp.
+  uz_cyrl: -0.08/11.78/20.66/17.52; step300 recovered fraction42.64%, original change-1.26pp.
+  Recovery peaks100 then falls300 in all4 languages (single-seed observation). Detailed
+  pre-review tables/plots: results/analysis_seed0_preview/; concise handoff: results/scc_phase6/seed0_preview.md.
+  Matrix10/24 complete; tasks11/12 running L40S/scc-513 at21:37 poll,13–24 queued. GPU total7.932h.
 - 2026-11-04 21:24 ET — **Seed0 CPU preview8441739 submitted**, ANALYSIS_SLICE=seed0,
   omp4/30min/no GPU. All8 seed0 runs plus both baselines verified; no prior analysis job,
   snapshot or output existed, and script SHA256 matched the tested local source. The job
@@ -417,6 +429,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-04 — Verified completed CPU seed0 analysis,42 snapshot hashes,all80 recovery cells,
+  seed aggregation/paired IDs and5 plots; logged preliminary headlines with explicit one-seed
+  and pre-review limits. Saved CPU accounting (0 GPU-hours); remaining matrix continues.
 - 2026-11-04 — Verified successful task3 recovery and complete seed0 slice; submitted CPU
   preview8441739 with immutable42-record input while keeping the remaining matrix running.
   Outputs remain pre-review; original failed task and all elapsed GPU time are preserved.

@@ -5,7 +5,8 @@
   "completed_phases": [
     "6 refinement",
     "8 baselines",
-    "9 first-task gate"
+    "9 first-task gate",
+    "9 seed0 preview"
   ],
   "jobs": [
     {
@@ -215,6 +216,19 @@
       "start_time": "Wed Nov  4 20:34:09 2026",
       "end_time": "Wed Nov  4 21:15:52 2026",
       "gpu_hours": 0.6952777777777778
+    },
+    {
+      "id": 8441739,
+      "task_id": null,
+      "phase": "9 CPU analysis",
+      "gpu": null,
+      "host": "scc-gf3.scc.bu.edu",
+      "wall_seconds": 80.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Wed Nov  4 21:25:59 2026",
+      "end_time": "Wed Nov  4 21:27:19 2026",
+      "gpu_hours": 0
     }
   ],
   "total_gpu_hours": 7.932222222222222

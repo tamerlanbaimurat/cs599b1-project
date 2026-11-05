@@ -87,7 +87,7 @@
     "tasks": "2-24",
     "matrix_indices": "1-23",
     "submitted_at_utc": "2026-11-04T21:29:11.900018+00:00",
-    "last_known_state": "8435391.11 running l40s@scc-513.scc.bu.edu; 8435391.12-24:1 queued",
+    "last_known_state": "8435391.11 running l40s@scc-513.scc.bu.edu; 8435391.12 running l40s@scc-513.scc.bu.edu; 8435391.13-24:1 queued",
     "script": "runs/scc_submissions/matrix_remaining.qsub",
     "script_sha256": "f1e11efe5431fab4630a081f7abae38f3e22b9de1bf82ce6ff90886eac0b47cb",
     "source_commit": "dbf2a37",
@@ -97,7 +97,7 @@
     "h_rt": "02:00:00",
     "concurrency": 2,
     "initial_queue_deadline_utc": "2026-11-05T03:29:11.900018+00:00",
-    "last_checked_utc": "2026-11-05T02:22:22.521014+00:00",
+    "last_checked_utc": "2026-11-05T02:37:24.256484+00:00",
     "scheduler_tasks": [
       {
         "JB_job_number": "8435391",
@@ -109,8 +109,16 @@
       },
       {
         "JB_job_number": "8435391",
+        "state": "r",
+        "tasks": "12",
+        "queue_name": "l40s@scc-513.scc.bu.edu",
+        "JAT_start_time": "2026-11-04T21:34:02",
+        "JB_submission_time": null
+      },
+      {
+        "JB_job_number": "8435391",
         "state": "qw",
-        "tasks": "12-24:1",
+        "tasks": "13-24:1",
         "queue_name": "",
         "JAT_start_time": null,
         "JB_submission_time": "2026-11-04T16:29:11"
@@ -213,7 +221,12 @@
       ],
       "11": [
         0,
-        10
+        10,
+        30,
+        100
+      ],
+      "12": [
+        0
       ]
     },
     "failed_task_ids": [
@@ -225,7 +238,7 @@
     "excluded_hosts": [
       "scc-501*"
     ],
-    "last_resource_progress_utc": "2026-11-05T02:16:55+00:00",
+    "last_resource_progress_utc": "2026-11-05T02:34:02+00:00",
     "resource_idle_since_utc": null,
     "resource_idle_seconds": 0,
     "seed0_missing_task_ids": []
@@ -284,10 +297,10 @@
       "complete final report"
     ],
     "local_read_only_watcher": "stopped to prevent duplicate polling; no SCC jobs stopped",
-    "latest_progress_commit": "b6b7755",
-    "last_check_utc": "2026-11-05T02:22:22.521014+00:00",
-    "last_result": "All8 seed0 runs complete;10/24 overall. CPU seed0 analysis 8441739 submitted; remaining matrix continues",
-    "last_scheduler_check_utc": "2026-11-05T02:22:22.521014+00:00",
+    "latest_progress_commit": "d32a858",
+    "last_check_utc": "2026-11-05T02:37:24.256484+00:00",
+    "last_result": "Seed0 preview complete and verified (80s CPU);10/24 matrix complete,11/12 running at latest scheduler poll; pre-review single-seed outputs",
+    "last_scheduler_check_utc": "2026-11-05T02:37:24.256484+00:00",
     "last_action_utc": "2026-11-05T02:24:28.416135+00:00"
   },
   "controller_fixes": [
@@ -332,7 +345,7 @@
       "claim_released_explicitly": true,
       "inputs_unchanged": true,
       "initial_queue_deadline_utc": "2026-11-05T03:58:46.662290+00:00",
-      "last_checked_utc": "2026-11-05T02:22:22.521014+00:00",
+      "last_checked_utc": "2026-11-05T02:37:24.256484+00:00",
       "scheduler_tasks": [],
       "qacct_status": "exit0/failed0",
       "queue_wait_classification": "observe global matrix resource progress and idle time",
@@ -369,7 +382,7 @@
     "slice": "seed0",
     "phase": "9 CPU seed0 preview",
     "submitted_at_utc": "2026-11-05T02:24:28.416135+00:00",
-    "last_known_state": "submitted",
+    "last_known_state": "completed exit0/failed0; immutable42-record snapshot and all80 recovery cells independently verified",
     "script": "scripts/cluster/scc/phase9_analysis.qsub",
     "script_sha256": "7834486b370f10bfe87f705d7358e26e7d08dd7ce778df3b5a521d7a6a4bdc16",
     "cpu_slots": 4,
@@ -379,6 +392,18 @@
     "expected_snapshot_jsons": 42,
     "review_applied": false,
     "pre_review": true,
-    "verification": "verification: found suitable queue(s)\n"
+    "verification": "verification: found suitable queue(s)\n",
+    "last_checked_utc": "2026-11-05T02:42:17.813359+00:00",
+    "validated_at_utc": "2026-11-05T02:42:17.813359+00:00",
+    "scheduler_wall_seconds": 80,
+    "exit_status": 0,
+    "failed": 0,
+    "start_time": "Wed Nov  4 21:25:59 2026",
+    "end_time": "Wed Nov  4 21:27:19 2026",
+    "record_count": 42,
+    "output": "results/analysis_seed0_preview",
+    "all_five_plots_inspected": true,
+    "n_seeds": 1,
+    "checks": "results/scc_phase6/seed0_preview_checks.json"
   }
 }

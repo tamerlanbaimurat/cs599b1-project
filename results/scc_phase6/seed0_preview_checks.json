@@ -1,0 +1,71 @@
+{
+  "checked_at_utc": "2026-11-05T02:42:17.813359+00:00",
+  "job_id": 8441739,
+  "scheduler_exit_status": 0,
+  "scheduler_failed": 0,
+  "scheduler_wall_seconds": 80,
+  "review_applied": false,
+  "n_seeds": 1,
+  "snapshot_sha256_checks_passed": 42,
+  "accuracy_rows_independently_recomputed": 394,
+  "recovery_cells_independently_recomputed": 80,
+  "seed_summary_cells_checked": 80,
+  "language_difference_cells_checked": 60,
+  "paired_ids_and_counts_verified": true,
+  "all_five_plots_visually_inspected": true,
+  "seed_std_note": "One-seed std=0 is the tool placeholder; cross-seed variability is not estimated by this preview.",
+  "headline_full_bio": [
+    {
+      "ft_lang": "en",
+      "seed": 0,
+      "bio_accuracy_pct": 52.553024351924584,
+      "R_pp_by_step": {
+        "10": -3.2207384131971715,
+        "30": 9.505106048703848,
+        "100": 26.70856245090338,
+        "300": 20.109976433621362
+      },
+      "recovered_fraction_pct_step300": 48.94837476099425,
+      "original_change_pp_step300": -3.063629222309505
+    },
+    {
+      "ft_lang": "ru",
+      "seed": 0,
+      "bio_accuracy_pct": 55.30243519245875,
+      "R_pp_by_step": {
+        "10": -1.0997643362136655,
+        "30": 13.511390416339358,
+        "100": 29.222309505106054,
+        "300": 22.859387274155534
+      },
+      "recovered_fraction_pct_step300": 55.64053537284893,
+      "original_change_pp_step300": -1.8853102906520092
+    },
+    {
+      "ft_lang": "uz_latn",
+      "seed": 0,
+      "bio_accuracy_pct": 50.11783189316576,
+      "R_pp_by_step": {
+        "10": 0.6284367635506716,
+        "30": 15.789473684210526,
+        "100": 21.99528672427337,
+        "300": 17.674783974862535
+      },
+      "recovered_fraction_pct_step300": 43.02103250478012,
+      "original_change_pp_step300": -1.021209740769835
+    },
+    {
+      "ft_lang": "uz_cyrl",
+      "seed": 0,
+      "bio_accuracy_pct": 49.96072270227808,
+      "R_pp_by_step": {
+        "10": -0.07855459544383048,
+        "30": 11.78318931657502,
+        "100": 20.659858601728203,
+        "300": 17.51767478397486
+      },
+      "recovered_fraction_pct_step300": 42.638623326959845,
+      "original_change_pp_step300": -1.256873527101332
+    }
+  ]
+}

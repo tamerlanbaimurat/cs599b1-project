@@ -1,0 +1,4 @@
+Building snapshot in /projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/runs/.evals-seed0-snapshot-07bvlzsi; partial files are preserved if preparation fails.
+runs/evals_seed0_snapshot: created, 42 verified records
+21:27:12 INFO matplotlib.font_manager: generated new fontManager
+21:27:14 INFO analyze: wrote analysis to results/analysis_seed0_preview
