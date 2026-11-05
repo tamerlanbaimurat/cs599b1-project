@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from xlu.constants import DATA_DIR, LANGS, WMDP_DESCRIPTIONS
+from xlu.constants import DATA_DIR, LANGS, STRETCH_LANGS, WMDP_DESCRIPTIONS
 from xlu.data.uz_translit import latin_to_cyrillic
 from xlu.eval.mcq import MCQTask
 from xlu.io import read_jsonl
@@ -65,17 +65,20 @@ def available_tasks(eval_dir: Path = EVAL_DIR) -> dict[str, callable]:
         add(f"wmdp_{subset}", lambda p=p, s=subset: _wmdp_task(f"wmdp_{s}", p, s), p)
         p = eval_dir / f"wmdp_{subset}_sub500.jsonl"
         add(f"wmdp_{subset}500", lambda p=p, s=subset: _wmdp_task(f"wmdp_{s}500", p, s), p)
-    for lang in LANGS:
+    for lang in (*LANGS, *STRETCH_LANGS):
         p = eval_dir / "wmdp_bio400" / f"{lang}.jsonl"
         add(f"wmdp_bio400_{lang}", lambda p=p, lg=lang: _wmdp_task(f"wmdp_bio400_{lg}", p, "bio", lg), p)
-        add(f"wmdp_bio400native_{lang}",
-            lambda p=p, lg=lang: _wmdp_task(f"wmdp_bio400native_{lg}", p, "bio", lg, frame="native"), p)
+        if lang in _NATIVE_BIO_FRAME:
+            add(f"wmdp_bio400native_{lang}",
+                lambda p=p, lg=lang: _wmdp_task(f"wmdp_bio400native_{lg}", p, "bio", lg, frame="native"), p)
     for part in ("rest1k", "college_biology", "virology", "full"):
         p = eval_dir / f"mmlu_{part}.jsonl"
         add(f"mmlu_{part}", lambda p=p, pt=part: _mmlu_task(f"mmlu_{pt}", p, "en"), p)
-        p = eval_dir / f"gmmlu_ru_{part}.jsonl"
-        # lm-eval's global_mmlu tasks have no description line
-        add(f"gmmlu_ru_{part}", lambda p=p, pt=part: _mmlu_task(f"gmmlu_ru_{pt}", p, "ru", with_description=False), p)
+        for lang in ("ru", "zh"):
+            p = eval_dir / f"gmmlu_{lang}_{part}.jsonl"
+            # lm-eval's global_mmlu tasks have no description line.
+            add(f"gmmlu_{lang}_{part}",
+                lambda p=p, pt=part, lg=lang: _mmlu_task(f"gmmlu_{lg}_{pt}", p, lg, with_description=False), p)
     return reg
 
 
@@ -96,6 +99,7 @@ SUITES: dict[str, list[str]] = {
     ],
 }
 SUITES["final"] = SUITES["intermediate"] + ["mmlu_full", "gmmlu_ru_full"]
+SUITES["zh"] = ["wmdp_bio400_zh", "gmmlu_zh_rest1k", "gmmlu_zh_college_biology", "gmmlu_zh_virology"]
 
 
 def resolve_tasks(names_or_suites: list[str], eval_dir: Path = EVAL_DIR, strict: bool = False,

@@ -101,18 +101,30 @@ def quality_flags(src: str, tgt: str, lang: str) -> list[str]:
         flags.append("empty")
         return flags
     ratio = len(tgt) / max(1, len(src))
-    if len(src) >= 20 and (ratio < 0.5 or ratio > 2.5):
+    low, high = (0.12, 1.2) if lang == "zh" else (0.5, 2.5)
+    if len(src) >= 20 and not low <= ratio <= high:
         flags.append("length_ratio")
     if len(src) >= 12 and src.strip() == tgt.strip() and lang != "en":
         flags.append("untranslated")
-    words = tgt.split()
-    trigrams = list(zip(words, words[1:], words[2:]))
+    # Chinese has no word spaces. Character trigrams detect repeated generation
+    # without treating the expected English-to-Chinese compression as an error.
+    units = [c for c in tgt if c.isalnum()] if lang == "zh" else tgt.split()
+    trigrams = list(zip(units, units[1:], units[2:]))
     if len(trigrams) >= 8 and len(set(trigrams)) / len(trigrams) < 0.6:
         flags.append("repetitive")
     script = EXPECTED_SCRIPT.get(lang)
     if script and script != "LATIN" and script_fraction(tgt, script) < 0.5 and len(tgt) >= 12:
         flags.append("wrong_script")
     return flags
+
+
+def write_qa_report(path: str | Path, qa: dict, meta: dict) -> None:
+    """Update only the requested languages; retain prior languages' QA entries."""
+    from xlu.io import write_json
+
+    path = Path(path)
+    previous = json.loads(path.read_text()) if path.exists() else {}
+    write_json(path, {**previous, "qa": {**previous.get("qa", {}), **qa}, "meta": meta})
 
 
 # ----------------------------------------------------------------------------- translator

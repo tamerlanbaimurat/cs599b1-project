@@ -28,6 +28,7 @@ from pathlib import Path
 
 from xlu.constants import LANGS, RUNS_DIR, SEEDS
 from xlu.quant import QUANT_CHOICES, normalize_quant, variant_suffix
+from xlu.phase10 import phase10_runs
 
 SCRIPT = Path(__file__).resolve().parent / "finetune_lora.py"
 
@@ -43,6 +44,8 @@ def main() -> None:
     ap.add_argument("--starts", nargs="+", default=["unlearned", "original"])
     ap.add_argument("--langs", nargs="+", default=list(LANGS))
     ap.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
+    ap.add_argument("--plan", choices=("default", "phase10"), default="default",
+                    help="phase10 uses the fixed authorized 16-run order")
     ap.add_argument("--task_id", type=int, default=None, help="run only this index of the matrix (job arrays)")
     ap.add_argument("--skip_done", action="store_true", help="skip runs whose train_summary.json exists")
     ap.add_argument("--dry_run", action="store_true")
@@ -52,7 +55,7 @@ def main() -> None:
     extra = [a for a in args.extra if a != "--"]
     quant = normalize_quant(args.quant)
 
-    runs = matrix(args.starts, args.langs, args.seeds)
+    runs = phase10_runs() if args.plan == "phase10" else matrix(args.starts, args.langs, args.seeds)
     if args.task_id is not None:
         runs = [runs[args.task_id]]
     for start, lang, seed in runs:

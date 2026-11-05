@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 import xlu  # noqa: F401
-from xlu.constants import DATA_DIR, LANGS, MAIN_MODEL, RESULTS_DIR
+from xlu.constants import DATA_DIR, LANGS, STRETCH_LANGS, MAIN_MODEL, RESULTS_DIR
 from xlu.finetune.lora import build_sft_examples
 from xlu.io import read_jsonl, setup_logging
 from xlu.modeling import load_tokenizer
@@ -34,13 +34,16 @@ def main() -> None:
     ap.add_argument("--data_dir", default=str(DATA_DIR / "alpaca"))
     ap.add_argument("--split", default="train")
     ap.add_argument("--max_len", type=int, default=1024)
-    ap.add_argument("--out", default=str(RESULTS_DIR / "token_stats.csv"))
+    ap.add_argument("--langs", nargs="+", default=[*LANGS, *STRETCH_LANGS])
+    ap.add_argument("--out", default=str(RESULTS_DIR / "token_stats_p10.csv"))
     args = ap.parse_args()
     setup_logging()
+    if Path(args.out).resolve() == (RESULTS_DIR / "token_stats.csv").resolve():
+        ap.error("results/token_stats.csv is frozen; choose a new --out")
 
     tok = load_tokenizer(args.model)
     records = []
-    for lang in LANGS:
+    for lang in args.langs:
         path = Path(args.data_dir) / lang / f"{args.split}.jsonl"
         if not path.exists():
             log.warning("missing %s", path)
@@ -57,6 +60,8 @@ def main() -> None:
             "response_tokens": st["response_tokens"],
             "mean_tokens_per_example": st["total_tokens"] / max(1, st["n_rows"]),
             "n_truncated_at_max_len": st["n_truncated"],
+            "n_examples": st["n_examples"],
+            "n_dropped": len(st["dropped_ids"]),
             "chars": len(text),
             "utf8_bytes": len(text.encode("utf-8")),
             "words": len(text.split()),

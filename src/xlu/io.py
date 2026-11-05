@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
+import tempfile
 from pathlib import Path
 from typing import Iterable, Iterator
 
@@ -38,6 +40,24 @@ def write_json(path: str | Path, obj, indent: int = 2) -> Path:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=indent, default=str)
         f.write("\n")
+    return path
+
+
+def write_json_atomic(path: str | Path, obj) -> Path:
+    """Readers see the old complete record or the new complete record, never a partial JSON."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent,
+                                         prefix='.' + path.name, suffix='.tmp', delete=False) as f:
+            name = f.name
+            json.dump(obj, f, ensure_ascii=False, indent=2, default=str)
+            f.write('\n'); f.flush(); os.fsync(f.fileno())
+        os.replace(name, path)
+    finally:
+        if name is not None:
+            Path(name).unlink(missing_ok=True)
     return path
 
 

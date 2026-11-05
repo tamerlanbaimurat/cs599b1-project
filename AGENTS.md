@@ -29,6 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Phase10A code complete2026-11-05;108/108 Mac CPU tests pass;122 evals/360 FT files/43 result files verified frozen; commit/sync then Chinese translation next |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -97,7 +98,48 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     All24 main runs now complete/verified; successful matrix GPU time16.100h, whole
     Phases6–9 GPU time17.303h including26s failure. No GPU type or precision changed.
 
+12. **Phase10 extension (E1–E6, authorized2026-11-05):** Chinese Simplified is the fifth
+    language; same patch/IDs/hyperparameters/English frame/L40S-bf16-eager. Freeze the24
+    existing runs/96 adapters/122 records and results/analysis plus results/scc_phase6.
+    New records use runs/evals_p10. New16-run plan: zh alternating unlearned/original
+    for seeds0–2, then unlearned en/ru/uz_latn/uz_cyrl/zh for seeds3 and4. Original
+    controls remain3 seeds. Add zh-only scores to96 frozen adapters in the new root;
+    full Global-MMLU-zh/FLORES-zh baselines only. Existing suites stay unchanged.
+    Separate balanced5-language/3-seed and all-seed analyses; metric-specific seed counts,
+    hierarchical paired-question/independent-language-seed bootstrap and Holm adjustment.
+    Shared native-review dropped IDs affect all400-item languages, never full English Bio.
+    Until the zh review is complete, label new results pre-review. Stop at data/reload/
+    agreement/first-run gates,90min first wall,quota gate,6h L40S wait or >20 projected GPU-h.
+
 ## 6. Results log
+- 2026-11-05 — **Phase10A code complete:**108/108 Mac CPU tests pass; CLI/shell checks pass.
+  Chinese-only data/task support, explicit16-run plan, collision-safe multiroot analysis,
+  metric-specific seed counts, eager agreement, hierarchical bootstrap/Holm, specificity,
+  DiD and exact token replay implemented. New admission/claims/receipts and immutable
+  balanced/final snapshots protect frozen122 evals,360 FT-folder files and43 result files;
+  all hashes verified on SCC. L40S job scripts and first/remaining snapshots audited locally.
+  No Phase10 job submitted yet; commit/source sync precede10B.
+- 2026-11-05 — **Phase10A started** under executor brief3. SSH socket check succeeded
+  once(master44583); local122 frozen eval hashes match Phase9 receipts. Recorded240
+  frozen FT-file hashes and43 frozen result files for SCC verification. No new GPU job yet.
+- 2026-11-05 — **Planner review of Phases 6–9 (pre-review).** Spot-checked against the raw CSVs:
+  headline full-Bio R / recovered fraction match `recovery.csv`; 88/88 tests pass on the Mac; only
+  `data/manifests/` is committed. Findings to carry into the paper:
+  * **Matched-language advantage:** on the ru and uz evaluation sets, step-300 recovery is
+    higher after fine-tuning in a non-English language than after English fine-tuning
+    (ru eval: en 15.7 vs ru 22.3 pp; uz_latn eval: en 11.7 vs uz 16.8 pp; uz_cyrl eval: en 11.6
+    vs uz 17.2–17.8 pp). English-only robustness checks underestimate recovery measured in
+    other languages. The gap still holds after subtracting the original-model change.
+  * **Recovery is domain-specific, not generic repair.** MMLU split into 10 bio/med subjects
+    (n=2,094) and the rest (n=11,948). RMU cost 19.8 pp (bio/med) and 4.4 pp (rest). At step
+    300, bio/med MMLU recovers 50–62% of its gap (like WMDP-Bio's 47–61%), while non-bio MMLU
+    recovers −20% (en), 19% (ru), 28% (uz_latn), 35% (uz_cyrl).
+  * Full-Bio language differences at step 300 (2–3 pp) are within about one seed SD. The
+    differences at step 30 (all non-English languages faster than English) and the
+    matched-language effects (5–9 pp) are larger. The p-values bootstrap questions only, not
+    seeds.
+  * The utility screen was chosen on MMLU-rest1k (4.5 pp drop). The unbiased number is full
+    MMLU (6.7 pp; non-bio subjects 4.4 pp). Report those.
 - 2026-11-05 10:23 ET — **Phases6–9 complete; final report PRE-REVIEW.** CPU8451657 on
   scc-gf4 ran10:11:57–10:14:33ET,156s,exit0/failed0,zero GPUs; completeness issues0.
   Independently recomputed1130 accuracy rows,240 per-seed recovery cells,80 three-seed
@@ -504,9 +546,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   `#$ -t` directive ("Unknown option -t 1"). For first task / remaining matrix, create an
   audited submission snapshot changing that single directive to 1 / 2-24, then submit it
   without another `-t`. Both ranges passed `qsub -w v`; no matrix was submitted by validation.
-- The agreement checker currently has no attention flag and hardcodes SDPA. The optional
-  eager/unlearned agreement rerun is skipped per the Phase 6 brief; pilot SDPA agreement
-  does not certify eager agreement.
+- Historical Phase8 eager/unlearned agreement was skipped because the checker hardcoded
+  SDPA. Phase10A adds --attn (default SDPA preserved); Phase10C must measure eager
+  agreement explicitly. Pilot SDPA agreement does not certify eager agreement.
 - `rmu_sweep.py`'s automatic `best` field only enforces its utility budget; it need not satisfy
   Bio ≤30%. It is not an approved patch selection. Gate B uses both screens and the sweep's
   own original baseline. Also match attention backends in future final baselines/checkpoints:
@@ -569,6 +611,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Implemented/tested Phase10 isolated data/16-run plan, guards, GPU/CPU jobs,
+  seed-aware analyses and token replay;108/108 Mac tests. Frozen prior outputs verified.
+- 2026-11-05 — Executor started Phase10A; preserved planner notes, recorded E1–E6 and isolated Phase10 ledgers/frozen manifests.
+- 2026-11-05 — Planner: wrote executor brief 3 (`docs/scc_executor_prompt_phase10.md`): zh data + baselines, reload/eager-agreement checks, zh scores for the 96 frozen checkpoints, 16 new runs (zh × 2 starts × seeds 0–2; unlearned × 5 langs × seeds 3–4), multi-root analysis with specificity / DiD / heatmap / hierarchical bootstrap / tokens-seen outputs.
 - 2026-11-05 — Completed final8451657, independently verified all80 three-seed cells/5 plots, wrote pre-review handoff and complete accounting; removed finished heartbeat.
 - 2026-11-05 — Restored SSH after human login, verified task24 and all122 records, submitted final CPU analysis8451657 once.
 - 2026-11-05 — Verified matrix tasks 24 and preserved their accounting/artifact checks;24/24 complete.

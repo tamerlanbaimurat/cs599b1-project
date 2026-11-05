@@ -1,0 +1,17 @@
+#!/bin/bash -l
+#$ -P cs599b1
+#$ -N xlu_p10_tr
+#$ -cwd
+#$ -l h_rt=01:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=L40S
+#$ -l h=!scc-501*
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?}/scripts/cluster/scc_env.sh"
+nvidia-smi
+uv run --no-sync python scripts/cluster/scc_phase10_prepare.py translate

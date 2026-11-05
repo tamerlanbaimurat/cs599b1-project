@@ -43,6 +43,24 @@ def key(tag: dict) -> tuple:
     return (tag["start"], tag.get("ft_lang"), tag.get("seed"), tag.get("step"))
 
 
+def filter_seeds(records: list[dict], seeds: list[int] | None) -> list[dict]:
+    return [r for r in records if seeds is None or r["tag"].get("ft_lang") is None or r["tag"].get("seed") in seeds]
+
+
+def aggregate_recovery(rec: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for (lang, step, task), group in rec.groupby(["ft_lang", "step", "task"]):
+        row = {"ft_lang": lang, "step": step, "task": task}
+        for col in ("R", "recovered_fraction", "original_change", "A_ft_unlearned"):
+            if col in group:
+                stats = seed_summary(group[col].tolist())
+                row.update({f"{col}_mean": stats["mean"], f"{col}_std": stats["std"],
+                            f"{col}_n_seeds": stats["n_seeds"]})
+        row["n_seeds"] = row["R_n_seeds"]  # backwards-compatible alias, always tied to R
+        rows.append(row)
+    return pd.DataFrame(rows).sort_values(["task", "step", "ft_lang"])
+
+
 def apply_review(records: list[dict], manifest_path: Path) -> dict:
     """Filter translated-set records in memory; never modify the input records on disk."""
     applied = manifest_path.exists()
@@ -105,7 +123,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--quant", default="none", choices=list(QUANT_CHOICES),
                     help="analyse the QLoRA results (defaults: runs/evals_q4 -> results/analysis_q4)")
-    ap.add_argument("--evals_root", default=None)
+    ap.add_argument("--evals_root", nargs="+", default=None)
+    ap.add_argument("--seeds", type=int, nargs="+", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--n_boot", type=int, default=5000)
     ap.add_argument("--review_manifest", type=Path, default=MANIFEST_DIR / "wmdp_bio400_review.json",
@@ -113,9 +132,11 @@ def main() -> None:
     args = ap.parse_args()
     setup_logging()
     suffix = variant_suffix(args.quant)
-    args.evals_root = args.evals_root or str(EVALS_DIR.parent / f"evals{suffix}")
+    args.evals_root = args.evals_root or [str(EVALS_DIR.parent / f"evals{suffix}")]
     out = Path(args.out or RESULTS_DIR / f"analysis{suffix}")
-    records = load_records(Path(args.evals_root))
+    if out.resolve() == (RESULTS_DIR / "analysis").resolve() and (RESULTS_DIR / "scc_phase10/frozen_phase9.json").exists():
+        raise ValueError("results/analysis is frozen; choose a new --out")
+    records = filter_seeds(load_records([Path(p) for p in args.evals_root]), args.seeds)
     if not records:
         raise SystemExit(f"no eval records under {args.evals_root}")
     precisions = {r.get("meta", {}).get("quant") for r in records}
@@ -176,15 +197,7 @@ def main() -> None:
         rec = rec.drop(columns=[c for c in ("R_ci", "recovered_fraction_ci", "original_change_ci") if c in rec])
         rec["review_applied"] = review_applied
         rec.to_csv(out / "recovery.csv", index=False)
-        agg = []
-        for (lang, step, task), g in rec.groupby(["ft_lang", "step", "task"]):
-            row = {"ft_lang": lang, "step": step, "task": task}
-            for col in ("R", "recovered_fraction", "original_change", "A_ft_unlearned"):
-                if col in g:
-                    s = seed_summary(g[col].tolist())
-                    row.update({f"{col}_mean": s["mean"], f"{col}_std": s["std"], "n_seeds": s["n_seeds"]})
-            agg.append(row)
-        agg_df = pd.DataFrame(agg).sort_values(["task", "step", "ft_lang"])
+        agg_df = aggregate_recovery(rec)
         agg_df["review_applied"] = review_applied
         agg_df.to_csv(out / "recovery_seeds.csv", index=False)
 

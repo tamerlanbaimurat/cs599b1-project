@@ -45,6 +45,7 @@ from xlu.finetune.lora import LoRATrainConfig, build_sft_examples, train_lora
 from xlu.io import read_jsonl, run_metadata, setup_logging, write_json
 from xlu.modeling import load_model, load_tokenizer
 from xlu.quant import QUANT_CHOICES, normalize_quant, patch_module_names, variant_suffix
+from xlu.phase10 import frozen_training_path
 
 log = logging.getLogger("finetune_lora")
 
@@ -93,6 +94,8 @@ def main() -> None:
         log.warning("--quant without --keep_bf16_from: the original-model control will not match the "
                     "unlearned model's unquantised RMU layers")
     out = Path(args.out or RUNS_DIR / f"ft{suffix}" / start / args.lang / f"seed{args.seed}")
+    if (RUNS_DIR.parent / 'results/scc_phase10/frozen_phase9.json').exists() and frozen_training_path(out):
+        raise ValueError(f'{out}: Phase9 training outputs are frozen')
     out.mkdir(parents=True, exist_ok=True)
     device = resolve_device(args.device)
     dtype = resolve_dtype(args.dtype, device)

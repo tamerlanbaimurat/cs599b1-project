@@ -25,7 +25,7 @@ from collections import Counter
 
 import xlu  # noqa: F401
 from xlu.constants import DATA_DIR, NLLB_CODES, NLLB_MODEL_MAIN
-from xlu.data.translate import NLLBTranslator, quality_flags
+from xlu.data.translate import NLLBTranslator, quality_flags, write_qa_report
 from xlu.data.uz_translit import transliterate_rows
 from xlu.device import add_device_args, resolve_device, resolve_dtype
 from xlu.io import read_jsonl, run_metadata, setup_logging, write_json, write_jsonl
@@ -90,7 +90,8 @@ def main() -> None:
                 write_jsonl(f"{args.data_dir}/uz_cyrl/{split}.jsonl", cyr)
                 qa[f"uz_cyrl/{split}"] = summarize_qa(rows, cyr, "uz_cyrl")
                 log.info("uz_cyrl/%s: transliterated %d rows, flags=%s", split, len(cyr), qa[f"uz_cyrl/{split}"]["flag_counts"])
-    write_json(f"{args.data_dir}/qa_flags.json", {"qa": qa, "meta": run_metadata(args)})
+    qa_name = "qa_flags_zh.json" if args.langs == ["zh"] else "qa_flags.json"
+    write_qa_report(f"{args.data_dir}/{qa_name}", qa, run_metadata(args))
 
 
 if __name__ == "__main__":

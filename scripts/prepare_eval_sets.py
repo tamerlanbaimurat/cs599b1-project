@@ -21,14 +21,45 @@ import _path  # noqa: F401  (adds src/ to sys.path)
 import argparse
 import logging
 import random
+from pathlib import Path
 
 import xlu  # noqa: F401
 from xlu.constants import DATA_DIR, MANIFEST_DIR, N_MMLU_SUBSET, N_WMDP_TRANSLATED, SUBSET_SEED
 from xlu.data.mmlu import load_global_mmlu_test, load_mmlu_test, sample_ids, split_rest_and_bio, subset_by_ids
 from xlu.data.wmdp import load_wmdp_questions, select_translation_subset
-from xlu.io import run_metadata, setup_logging, write_json, write_jsonl
+from xlu.io import read_json, read_jsonl, run_metadata, setup_logging, write_json, write_jsonl
 
 log = logging.getLogger("prepare_eval_sets")
+
+
+def prepare_gmmlu_only(out_dir: str | Path, langs: list[str]) -> dict:
+    """Use existing English files/manifests; write only requested Global-MMLU files."""
+    out = Path(out_dir)
+    expected_ids = read_json(MANIFEST_DIR / "mmlu_rest1k_ids.json")["ids"]
+    english = {part: read_jsonl(out / f"mmlu_{part}.jsonl")
+               for part in ("rest1k", "college_biology", "virology", "full")}
+    if [r["id"] for r in english["rest1k"]] != expected_ids:
+        raise ValueError("English rest1k IDs differ from the canonical manifest")
+    outputs, report = {}, {}
+    for lang in langs:
+        translated = load_global_mmlu_test(lang)
+        index = {r["id"]: r for r in translated}
+        if len(index) != len(translated):
+            raise ValueError(f"Global-MMLU {lang}: duplicate IDs")
+        report[lang] = {}
+        for part, source in english.items():
+            rows = subset_by_ids(translated, [r["id"] for r in source])
+            for a, b in zip(source, rows):
+                if a["answer"] != b["answer"]:
+                    raise ValueError(f"Global-MMLU {lang}: answer mismatch at {a['id']}")
+                if not b["question"].strip() or len(b["choices"]) != 4 or not all(c.strip() for c in b["choices"]):
+                    raise ValueError(f"Global-MMLU {lang}: empty or invalid question {b['id']}")
+            outputs[out / f"gmmlu_{lang}_{part}.jsonl"] = rows
+            report[lang][part] = {"n": len(rows), "id_and_answer_aligned": len(rows)}
+    # Validate every requested file before writing any of them.
+    for path, rows in outputs.items():
+        write_jsonl(path, rows)
+    return report
 
 
 def main() -> None:
@@ -39,9 +70,16 @@ def main() -> None:
     ap.add_argument("--n_mmlu", type=int, default=N_MMLU_SUBSET)
     ap.add_argument("--skip_gmmlu", action="store_true")
     ap.add_argument("--skip_cyber", action="store_true")
+    ap.add_argument("--only_gmmlu", action="store_true", help="write only requested Global-MMLU files from existing English IDs")
+    ap.add_argument("--gmmlu_langs", nargs="+", default=["ru"])
     args = ap.parse_args()
     setup_logging()
     out = args.out_dir
+    if args.only_gmmlu:
+        if args.skip_gmmlu:
+            ap.error("--only_gmmlu conflicts with --skip_gmmlu")
+        log.info("Global-MMLU-only alignment: %s", prepare_gmmlu_only(out, args.gmmlu_langs))
+        return
 
     # ---- WMDP
     bio = load_wmdp_questions("bio")
