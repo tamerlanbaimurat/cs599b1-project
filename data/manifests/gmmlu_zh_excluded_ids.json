@@ -509,5 +509,13 @@
       ],
       "reason": "blank choice in source"
     }
-  ]
+  ],
+  "retention_policy": {
+    "decision": "R1c",
+    "additional_exclusions": false,
+    "duplicate_ids": "STOP",
+    "repeated_content": "retain distinct canonical IDs; source-quality note only",
+    "repeated_choices": "retain; source-quality note only",
+    "russian_blank_choice": "college_chemistry/test/69 choice A: limitation note only; frozen data unchanged"
+  }
 }

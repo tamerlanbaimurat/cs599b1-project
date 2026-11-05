@@ -12,6 +12,7 @@ from xlu.eval.records import load_records
 from xlu.eval.metrics import correctness_vector,seed_summary
 from xlu.eval.phase10_stats import bootstrap_difference,holm_adjust,paired_did,subject_group
 from xlu.phase10 import PHASE10_LANGS
+from xlu.data.mcq_quality import quality_summary_rows
 
 BIO=('wmdp_bio',*(f'wmdp_bio400_{l}' for l in PHASE10_LANGS))
 STEPS=(10,30,100,300)
@@ -162,6 +163,10 @@ def main():
     lines += ['## R1 utility scope','',
         'Chinese Global-MMLU excludes237 unpaired world-history IDs (R1) and two blank-choice source IDs (R1b), with no hand-edited benchmark text. Chinese utility has988 rest items,164 virology items and13,803 full items. English/Russian comparisons below use exactly those IDs, filtered in memory; frozen records remain untouched.',
         '',pd.read_csv(out/'utility_matched_ids_seeds.csv').to_markdown(index=False),'']
+    quality=json.loads(Path('results/scc_phase10/data_checks.json').read_text())['quality_scan']
+    notes=pd.DataFrame(quality_summary_rows(quality));notes.to_csv(out/'source_quality_notes.csv',index=False)
+    lines += ['## R1c source-quality notes','',notes.to_markdown(index=False),'',
+        'Distinct canonical IDs are retained, including repeated content and repeated choices (R1c). These are source-quality limitations, not additional exclusions. Frozen Russian college_chemistry/test/69 has a blank choice A; it remains in the frozen data and scores.','']
     checks=Path('results/scc_phase10')
     for name in ('reload_check.json','engine_agreement_eager.json'):
         data=json.loads((checks/name).read_text())

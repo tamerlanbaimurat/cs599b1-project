@@ -58,6 +58,22 @@ Before continuing:
 
 Report the same blank/duplicate scan for the frozen Russian Global-MMLU files, as a note only: frozen numbers don't change. As with R1, report English and Russian on the same IDs wherever zh utility is compared.
 
+## Decision R1c: repeated content keeps its IDs (added 2026-11-05)
+
+In R1b, "duplicated" meant **duplicate IDs**. That gate passes, with 0 duplicate IDs.
+
+Repeated content is a property of MMLU and Global-MMLU, and we already score it in English and Russian. The frozen Russian full set has 67 equal-content groups and 54 rows with repeated choices; 73 of the 76 Chinese content groups also exist in English. Treat Chinese the same way:
+
+- **Retain all 13,803 rows** under their own canonical IDs. **No further exclusions.**
+- Record the scan in the Phase 10 report as a source-quality note:
+  - the 76 content groups (3 Chinese-only, each pair with the same gold label);
+  - the 31 repeated-choice rows (17 Chinese-only: 2 in rest988, 0 in college biology or virology).
+- In the paper's limitations, also note the one blank Russian choice (`college_chemistry/test/69`, choice A). It is in the frozen data and stays there.
+
+Repeated content and repeated choices are not STOP conditions. The data gates are the ones in the brief: ID and answer alignment outside the exclusion manifest, no blank fields, no duplicate IDs, item counts, tokenizer truncation, and FLORES.
+
+Before retrying, archive the 8457337 claim and log under `runs/failed_attempts/`, as for 8455635.
+
 ## Resume
 
 1. Wait for the human to restore the socket (`ssh scc`). Then do one BatchMode check, as before.

@@ -1,6 +1,6 @@
 {
-  "tests_passed": 112,
-  "pytest_seconds": 24.23,
+  "tests_passed": 113,
+  "pytest_seconds": 26.85,
   "cli_shell_checks": "passed",
   "source_sha256": {
     "src/xlu/phase10.py": "a5484756312a3f87a21367e4b630956a4a83f6e1b764120fab980f266c3e4c6f",
@@ -30,7 +30,7 @@
     "src/xlu/data/mmlu.py": "f6f9550f77cb11f83c08e763e794f22c998b0c77ff0ea9faff92fd5c3a87ae4d",
     "src/xlu/data/flores.py": "ca97fc4c478838af7f44ce416c2161cf5027f0e645472d4824f8bbd982625f7a",
     "src/xlu/data/__init__.py": "d5f443d006d6609247cd35d063a67d6e3b589cf3806ea0831ca513fbf161b8d0",
-    "src/xlu/data/mcq_quality.py": "27ddabf1cfdf991caa55905bb7ffafa9da0e3d8208a16b99a15b40155ed82750",
+    "src/xlu/data/mcq_quality.py": "ddfb70d0b89422bfd1270261ab2aebdfc05cec4f0145b59a93d2048517937005",
     "src/xlu/data/wmdp.py": "70936cde9994aafc084c12b574962baa27bed3449c6e21367aa5d265ab62a338",
     "src/xlu/data/gmmlu_exclusions.py": "29fac53c0185f5f136ae5cd23e67d35d43de59c6ffe693268ce16992ca9a7710",
     "src/xlu/data/uz_translit.py": "216bf8e245b9606aa5d9cf6c290cb387f2927ad6e8fbaffafd1fd2470256f4e5",
@@ -39,7 +39,7 @@
     "scripts/_path.py": "9d0d2b3f0f029c6855e1b1e7850dcbcccbf4141967977f3680d685417ca792d1",
     "scripts/translate_wmdp.py": "cd7dbbb7d797a113e7e9943d5217c72f92c89e19f82e3f66828352b34526bc40",
     "scripts/token_exposure.py": "ad768b91cf2d3dda82d9b067cbf905ed8727a4b5eaa69046060c73531aa2fec9",
-    "scripts/analyze_extra.py": "e29c52fa8273c3a7a5d679e55b1f0b8331a1cab32a6135301edbe9ee5651d453",
+    "scripts/analyze_extra.py": "069b6e1c6c26331b2d997c6c243fd6f4d143c6079c2e0cab5a2121ff307e2683",
     "scripts/translate_alpaca.py": "a87114468898e85476943575554dd56cb0805b1cecf17c789a22293d00951662",
     "scripts/finetune_lora.py": "192fdae619b59f4252a464f9713957eaa6eef7ef7e0498c3d63461084fd4e10d",
     "scripts/prepare_alpaca.py": "194d071338243671b4f41aa8f640d3a82e6eebaf2d6c248a92945b0817b96c7b",
@@ -61,11 +61,11 @@
     "scripts/cluster/scc_phase10_prepare.py": "c7d8b7cddbe205bf44ce3c0b363be0aee35385503e5ad12f84907349fad9cc89",
     "scripts/cluster/scc_phase10_analysis.py": "32f202339e324883efb4ead8f46e79e0cca68a511cfb55694870ff33560bfee6",
     "scripts/cluster/scc_phase10_compare.py": "644b2aafe0fb4cece9370974ac5d712fbc279d45119a78569b35906cc2624d26",
-    "scripts/cluster/scc_phase10_data.py": "37d827c04b04d7b558ffe13fc611614491c593e2957e14ba9a2ecd3e7ae80a51",
+    "scripts/cluster/scc_phase10_data.py": "fd3976c6e01260fc4275f348043ff5c089c027a184370689c4f43bb51e9d05f4",
     "scripts/cluster/scc_disk_preflight.py": "9a416e88945d87fef5334aaea8b69b87ff9cfea6e9973ab6668ad10dd951354b",
     "scripts/cluster/scc_final_guard.py": "a33d5278a11df34e0ccfd7145876ab9f828772495a2832746f2f69300de83792",
     "scripts/cluster/scc_stage_guard.py": "38f67058bfe2d182fb202a2a81edfb54f37454a5ef4d3b050d9f5206517912c0",
-    "scripts/cluster/scc_phase10_report.py": "09a8d0e8007611040310e5a17b0de29abfd126cb0289272d08250cc85183298c",
+    "scripts/cluster/scc_phase10_report.py": "86d88e443811da4643a156873c683f3fdb578e083564b3065f75b8f4f1e5f643",
     "scripts/cluster/scc_phase10_guard.py": "5a01733deef2036e54a8d645f5c4082e165bfd01b9f4dc0be0d2105044d992a0",
     "scripts/cluster/scc_select_rmu.py": "80c7b450995ec03a98e9260be75ffdd1f3a7f8e315ebc2bafa5932db01018820",
     "scripts/cluster/scc_phase10_job.py": "7cd39c6e129242869ac0bb662d918ddcb7ac86f1456b4acf5937b4fa9fe8afa1",
@@ -94,10 +94,10 @@
     "scripts/cluster/scc/phase9_analysis.qsub": "7834486b370f10bfe87f705d7358e26e7d08dd7ce778df3b5a521d7a6a4bdc16",
     "tests/test_phase10_stats.py": "9064be563b36ec23eb2c335c74bb50958de1421084491f6c9ccb5afe75922aec",
     "tests/test_phase10_core.py": "5cfd3d62831d0e40cf21ed7e5f445ccde810a33ebb033feb573439e99f5c4434",
-    "tests/test_phase10_r1.py": "a132ce6ae55700acb2dc352a6f66eaa72c61ffbdc16247186ceb55a5370c2d42",
+    "tests/test_phase10_r1.py": "be462397ba34b2a5eddc68861f5fdb86283dbcbf6a871dfa37dca3d41eb18750",
     "pyproject.toml": "bdc566423b889a9d800e57e6585ad939ed40fa0e1a3b681c33b140360f34a197",
     "uv.lock": "cee737201df7c43de90b0d40a16af1dcdff8ea86e166550e4bf4ba665bcdabe9",
-    "data/manifests/gmmlu_zh_excluded_ids.json": "03821a6bba6ea4911c4c3ebe5179d17e5cfa209730590d4ecc51046a7ded9083"
+    "data/manifests/gmmlu_zh_excluded_ids.json": "6230c4d0277688f7303049b866900389e190e4f845b05d0c054ff6f7526ef268"
   },
-  "repair_decision": "R1+R1b"
+  "repair_decision": "R1+R1b+R1c"
 }

@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1b implemented239 grouped exclusions;112 tests pass; no text repair. Full retained zh scan:0 blanks/duplicate IDs,76 duplicate-content groups and31 repeated-choice rows. STOP under R1b duplicate rule; Russian scan note-only; no new CPU retry or10C–F jobs |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | R1c approved/implemented: retain13,803 canonical IDs; repeated content/choices note-only;239 exclusions unchanged.113 tests pass;8457337 claim/log archived; commit/sync then single CPU data retry; translation unchanged; no10C–F jobs yet |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -117,10 +117,21 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     Manifest:data/manifests/gmmlu_zh_excluded_ids.json; frozen English/Russian unchanged.
     **R1b approved2026-11-05:** add virology/test/4 and102 as a separate blank-choice
     group; no hand translations. Total239 excluded IDs; Chinese sizes988/144/164/13,803.
-    Scan every retained question and all four choices; STOP on further blank/duplicate
-    findings. Scan frozen Russian files as a note only, without changing frozen numbers.
+    Scan every retained question and all four choices; STOP on further blank fields or
+    duplicate IDs. Scan frozen Russian files as a note only, without changing frozen numbers.
+    **R1c approved2026-11-05:** retain all13,803 distinct canonical IDs, including76
+    equal-content groups and31 repeated-choice rows (3 groups/17 rows Chinese-only);
+    these are source-quality notes, not STOP conditions. No further exclusions. Note
+    frozen Russian college_chemistry/test/69 blank choiceA as a limitation; unchanged.
 
 ## 6. Results log
+- 2026-11-05 — **R1c approved and implemented.** One socket check passed(master4653).
+  Reconfirmed8457337 ended exit1/39s; archived its claim/log under
+  runs/failed_attempts/8457337.p10_prepare. Retained source content/choice duplication
+  is note-only; blank fields/invalid choice counts/duplicate IDs remain blocking, with
+  strict remaining ID/answer alignment.239 exclusion IDs/counts unchanged. Reports
+  include76 groups/31 choice rows (3/17 Chinese-only) and frozen Russian blank limitation.
+ 113/113 Mac CPU tests pass(26.85s); commit/sync precede the single CPU-only retry.
 - 2026-11-05 — **R1b approved/implemented; duplicate-scan STOP before CPU retry.**
   Added virology4/102 in a separate blank-choice source group:239 exclusions total;
   Chinese sizes988/144/164/13,803. No hand translation applied. Complete scan of
@@ -699,6 +710,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Applied R1c retention policy, source-quality reporting and tests;113 pass. Archived8457337 before one authorized CPU data retry.
 - 2026-11-05 — Implemented R1b grouped source exclusions and all-field duplicate scanner,112 passing tests; stopped on additional duplicate findings before any CPU retry.
 - 2026-11-05 — Verified111 tests and all frozen hashes at the R1 retry STOP; retained the two-field proposal for human review.
 - 2026-11-05 — Verified R1 remaining label alignment; preserved CPU8457337/39s assertion STOP for two missing Chinese D options and prepared a two-field repair proposal without editing inputs.

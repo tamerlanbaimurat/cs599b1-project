@@ -8,6 +8,7 @@ from scc_phase10_guard import RESULT,read,frozen_check,require
 from xlu.eval.utility import matched_utility
 from xlu.eval.records import load_records
 from xlu.data.gmmlu_exclusions import load_zh_exclusions,ZH_GMMLU_COUNTS
+from xlu.data.mcq_quality import quality_summary_rows
 
 
 def headline(frame):
@@ -25,6 +26,10 @@ def main():
     lines=['# Phase10 final report','',
         'Chinese extends the fixed-content study to five languages. The balanced analysis has three seeds for both starting models; the headline analysis has five unlearned-start seeds and three original controls. SD means sample SD across training seeds.',
         '', '## Chinese data','',json.dumps(data,ensure_ascii=False,indent=2),'','## Chinese starting-model measurements','']
+    quality=pd.DataFrame(quality_summary_rows(data['quality_scan']))
+    quality.to_csv(RESULT/'source_quality_notes.csv',index=False)
+    lines += ['## R1c source-quality notes','',quality.to_markdown(index=False),'',
+        'All13,803 Chinese rows retain canonical IDs. The76 equal-content groups and31 repeated-choice rows (3 groups and17 rows Chinese-only) are retained as source properties. The frozen Russian blank at college_chemistry/test/69, choice A, is a limitation; no frozen Russian text or score changes.','']
     baseline=[]
     for start in ('original','unlearned'):
         r=read(Path('runs/evals_p10/base')/f'{start}.json')

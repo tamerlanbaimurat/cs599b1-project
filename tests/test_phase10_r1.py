@@ -4,7 +4,7 @@ import pytest
 from xlu.io import write_jsonl
 from xlu.data.gmmlu_exclusions import ZH_EXCLUSIONS,load_zh_exclusions,ZH_GMMLU_COUNTS
 from xlu.eval.utility import matched_utility
-from xlu.data.mcq_quality import scan_mcq_rows
+from xlu.data.mcq_quality import scan_mcq_rows,duplicate_origin
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 
@@ -17,6 +17,7 @@ def test_committed_r1_manifest_exact_scope_and_revision():
     groups={g['decision']:g for g in m['groups']}
     assert len(groups['R1']['ids'])==237 and groups['R1b']['reason']=='blank choice in source'
     assert set(groups['R1b']['ids'])=={'virology/test/4','virology/test/102'}
+    assert m['retention_policy']['decision']=='R1c'
 
 
 def test_explicit_exclusion_keeps_alignment_strict_elsewhere(tmp_path,monkeypatch):
@@ -67,10 +68,24 @@ def test_blank_duplicate_scan_covers_all_five_fields_and_rows():
         scan=scan_mcq_rows(changed)
         assert not scan['passed'] and scan['blank_fields'][0]['id']=='5'
     changed=copy.deepcopy(rows);changed[-1]['id']='0'
-    assert scan_mcq_rows(changed)['duplicate_ids']==['0']
+    assert scan_mcq_rows(changed)['duplicate_ids']==['0'] and not scan_mcq_rows(changed)['passed']
     changed=copy.deepcopy(rows);changed[-1]['question']=changed[0]['question']
     assert scan_mcq_rows(changed)['duplicate_content_ids']==[['0','5']]
+    assert scan_mcq_rows(changed)['passed']  # R1c retains distinct canonical IDs
     changed=copy.deepcopy(rows);changed[-1]['choices'][-1]=' B '
     assert scan_mcq_rows(changed)['duplicate_choice_ids']==['5']
+    assert scan_mcq_rows(changed)['passed']
     changed=copy.deepcopy(rows);changed[-1]['choices'][-1]=None
     assert scan_mcq_rows(changed)['blank_fields']==[{'id':'5','fields':['choice_D']}]
+
+
+def test_repeated_content_choice_notes_are_classified_without_mutation():
+    rows=[{'id':str(i),'question':'same','choices':['a','a','c','d']} for i in range(2)]
+    reference=copy.deepcopy(rows);before=copy.deepcopy(rows)
+    scan=scan_mcq_rows(rows);assert scan['passed'] and scan['duplicate_content_ids']==[['0','1']]
+    notes=duplicate_origin(scan,reference)
+    assert notes['also_duplicate_content_in_english']==1 and notes['also_duplicate_choices_in_english']==2
+    reference[1]['question']='different';reference[1]['choices'][1]='b'
+    notes=duplicate_origin(scan,reference)
+    assert notes['chinese_only_content_groups']==[['0','1']] and notes['chinese_only_repeated_choice_ids']==['1']
+    assert rows==before
