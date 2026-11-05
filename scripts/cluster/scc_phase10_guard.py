@@ -138,10 +138,16 @@ def claim(kind,value):
     return True
 
 
+def jsonl_ids(path):
+    # JSON strings may contain Unicode separators that str.splitlines() splits.
+    with Path(path).open(encoding='utf-8') as rows:
+        return [json.loads(line)['id'] for line in rows if line.strip()]
+
+
 def task_ids(name):
     if name.startswith('wmdp_bio400_'):p=Path('data/eval/wmdp_bio400')/(name.removeprefix('wmdp_bio400_')+'.jsonl')
     else:p=Path('data/eval')/(('wmdp_bio_full' if name=='wmdp_bio' else name)+'.jsonl')
-    ids={json.loads(line)['id'] for line in p.read_text().splitlines() if line.strip()}
+    ids=set(jsonl_ids(p))
     if name.startswith('gmmlu_zh_'):
         require(len(ids)==ZH_GMMLU_COUNTS[name.removeprefix('gmmlu_zh_')] and not ids & load_zh_exclusions(),'R1 Chinese coverage failed')
     return ids
@@ -177,7 +183,7 @@ def finish(kind,value):
         require(all(summary['config'][p]==v for p,v in expected.items()),f'{out}: hyperparameters changed')
         require([x['step'] for x in summary['checkpoints']]==list(STEPS),f'{out}: checkpoints incomplete')
         from xlu.finetune.lora import OrderedSampler
-        ids=[json.loads(line)['id'] for line in Path(f'data/alpaca/{lang}/train.jsonl').read_text().splitlines() if line.strip()]
+        ids=jsonl_ids(Path(f'data/alpaca/{lang}/train.jsonl'))
         sampler=OrderedSampler(len(ids),seed)
         require(summary['first_example_ids']==[ids[i] for i in sampler.take(32)],f'{out}: example order mismatch')
         for field,n in (('train_token_stats',1000),('heldout_token_stats',200)):

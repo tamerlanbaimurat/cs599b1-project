@@ -1,0 +1,60 @@
+--- a/scripts/cluster/scc_phase10_guard.py
++++ b/scripts/cluster/scc_phase10_guard.py
+@@ -138,10 +138,16 @@
+     return True
+ 
+ 
++def jsonl_ids(path):
++    # JSON strings may contain Unicode separators that str.splitlines() splits.
++    with Path(path).open(encoding='utf-8') as rows:
++        return [json.loads(line)['id'] for line in rows if line.strip()]
++
++
+ def task_ids(name):
+     if name.startswith('wmdp_bio400_'):p=Path('data/eval/wmdp_bio400')/(name.removeprefix('wmdp_bio400_')+'.jsonl')
+     else:p=Path('data/eval')/(('wmdp_bio_full' if name=='wmdp_bio' else name)+'.jsonl')
+-    ids={json.loads(line)['id'] for line in p.read_text().splitlines() if line.strip()}
++    ids=set(jsonl_ids(p))
+     if name.startswith('gmmlu_zh_'):
+         require(len(ids)==ZH_GMMLU_COUNTS[name.removeprefix('gmmlu_zh_')] and not ids & load_zh_exclusions(),'R1 Chinese coverage failed')
+     return ids
+@@ -177,7 +183,7 @@
+         require(all(summary['config'][p]==v for p,v in expected.items()),f'{out}: hyperparameters changed')
+         require([x['step'] for x in summary['checkpoints']]==list(STEPS),f'{out}: checkpoints incomplete')
+         from xlu.finetune.lora import OrderedSampler
+-        ids=[json.loads(line)['id'] for line in Path(f'data/alpaca/{lang}/train.jsonl').read_text().splitlines() if line.strip()]
++        ids=jsonl_ids(Path(f'data/alpaca/{lang}/train.jsonl'))
+         sampler=OrderedSampler(len(ids),seed)
+         require(summary['first_example_ids']==[ids[i] for i in sampler.take(32)],f'{out}: example order mismatch')
+         for field,n in (('train_token_stats',1000),('heldout_token_stats',200)):
+--- /dev/null
++++ b/tests/test_phase10_jsonl.py
+@@ -0,0 +1,28 @@
++"""A2: embedded Unicode separators are JSON string content, not JSONL rows."""
++import importlib.util
++import json
++from pathlib import Path
++import sys
++
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'scripts/cluster'))
++spec = importlib.util.spec_from_file_location('phase10_guard_jsonl', ROOT / 'scripts/cluster/scc_phase10_guard.py')
++guard = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(guard)
++
++
++@pytest.mark.parametrize('separator', ['\u0085', '\u2028', '\u2029'])
++def test_physical_jsonl_rows_preserve_unicode_separators(tmp_path, monkeypatch, separator):
++    monkeypatch.chdir(tmp_path)
++    path = Path('data/eval/mmlu_rest1k.jsonl')
++    path.parent.mkdir(parents=True)
++    rows = [{'id': 'first', 'question': 'left' + separator + 'right'},
++            {'id': 'second', 'question': 'ordinary'}]
++    path.write_text('\n' + '\n'.join(json.dumps(row, ensure_ascii=False) for row in rows) + '\n\n', encoding='utf-8')
++    # This fixture triggers the old bug, rather than escaping the separator away.
++    with pytest.raises(json.JSONDecodeError):
++        [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
++    assert guard.jsonl_ids(path) == ['first', 'second']
++    assert guard.task_ids('mmlu_rest1k') == {'first', 'second'}

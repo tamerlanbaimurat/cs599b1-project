@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10C",
-  "status": "STOP: eager scorer agreement fails on English and Chinese; task3 receipt validator also failed",
+  "status": "A1/A2 approved; parser tested; scoped admission migration and post-hoc task3 validation pending",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -140,7 +140,7 @@
       }
     }
   ],
-  "last_socket_check": "Master4653 up after human restoration",
+  "last_socket_check": "Master4653 up on single BatchMode check for A1/A2 resume",
   "frozen_manifest": "results/scc_phase10/frozen_phase9.json",
   "frozen_counts": {
     "eval_records": 122,
@@ -148,8 +148,8 @@
     "result_files": 43
   },
   "local_tests": {
-    "passed": 113,
-    "seconds": 27.58
+    "passed": 116,
+    "seconds": 26.53
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
@@ -158,9 +158,9 @@
   },
   "source_commit": "014d258",
   "stopped_at_utc": "2026-11-05T22:50:40.657478+00:00",
-  "stop_reason": "Phase10C agreement: en96.00%/0.75pp, zh94.25%/1.25pp; requires >=98% and <=1pp on each task",
-  "next_action": "Human/planner review of measured eager gate failure and separately proposed JSONL parser repair; do not retry or submit addon/matrix/analysis",
-  "resumed_at_utc": "2026-11-05T19:33:57Z",
+  "stop_reason": null,
+  "next_action": "Sync reviewed parser/test, migrate only its admission hash, validate preserved task3 and write A1/A2 gate; never rerun task3",
+  "resumed_at_utc": "2026-11-05T23:09:28.846314+00:00",
   "frozen_end_check": {
     "passed": true,
     "checked_at_utc": "2026-11-05T22:51:18.043554+00:00",
@@ -176,7 +176,7 @@
     "gate_c_exists": false,
     "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf"
   },
-  "execution_stopped": true,
+  "execution_stopped": false,
   "stop_report": "results/scc_phase10/phase10c_stop.md",
   "sync_status": "STOP checkpoint committed/synced with unchanged guarded source and only small new Phase10 results",
   "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00",
@@ -191,5 +191,8 @@
   "failed_data_archive_R1": "runs/failed_attempts/8457337.p10_prepare",
   "data_gates_passed": true,
   "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf",
-  "gate_results": "results/scc_phase10/phase10c_gate_results.json"
+  "gate_results": "results/scc_phase10/phase10c_gate_results.json",
+  "decision": "A1+A2",
+  "decision_file": "docs/scc_executor_prompt_phase10c_decision.md",
+  "admission_migration_status": "pending"
 }

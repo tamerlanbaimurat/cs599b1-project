@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP Phase10C2026-11-05: B passed8458189; baseline checks8458354.1/.2 verified. Reload16/16 exact; eager en96.00%, zh94.25% fail98% gate (gaps0.75/1.25pp). Task3 exit1/668s from JSONL validator bug; claim/log preserved; no10D–F submissions |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Resuming under approved A1/A2: fixed eager thresholds remain failed/documented; scorer unchanged. A2 physical-line parser/test and hash-scoped admission migration in progress; preserved task3 post-hoc validation precedes10D/E |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -123,8 +123,31 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     equal-content groups and31 repeated-choice rows (3 groups/17 rows Chinese-only);
     these are source-quality notes, not STOP conditions. No further exclusions. Note
     frozen Russian college_chemistry/test/69 blank choiceA as a limitation; unchanged.
+    **A1 approved2026-11-05:** eager fixed thresholds fail (en96.00%/0.75pp,
+    zh94.25%/1.25pp) but planner accepts the documented deviation: bf16 near-ties,
+    0.125-nat logit resolution; exact McNemar p0.51/0.27. Keep native scorer/precision/
+    tie-breaking unchanged. Phase10F must add exact-top-tie1/k accuracy, tie counts per
+    record, and headline R/recovered fractions beside standard metrics, CPU only.
+    **A2 approved2026-11-05:** fix physical-line JSONL parsing only, with U+0085/U+2028/
+    U+2029 regression tests; migrate only that admitted source hash with before/after
+    receipt/diff and full frozen/data/patch reverification. Validate preserved task3 outputs
+    post hoc, label its completion receipt; retain exit1/668s, never rerun task3. Write
+    gate_c documenting A1 and link docs/scc_executor_prompt_phase10c_decision.md.
 
 ## 6. Results log
+- 2026-11-05 — **A1/A2 resume started.** One BatchMode socket check passed(master4653);
+  qstat shows no active Phase10 work and preserved checks-2 claim/no receipt. Local change
+  scope is physical-line parser plus three Unicode-separator regression cases; no scorer,
+  model, dataset, qsub or analysis input changed. Hash-scoped migration and post-hoc
+  validation next; tie-robust Phase10F requirement recorded.116/116 Mac tests pass(26.53s).
+- 2026-11-05 — **Planner review of Phase10C STOP; decisions A1/A2 approved**
+  (`docs/scc_executor_prompt_phase10c_decision.md`). Native ll values are bf16 letter logits:
+  differences come in 0.125-nat steps. Unlearned-model disagreements are near-ties (median gap
+  0.25 en / 0.125 zh nats vs median item margin 2.06/2.00; lm-eval picks native's 2nd choice
+  12/16 and 16/23); exact top ties 6 en / 13 zh (original 1). McNemar on discordant pairs
+  en 6v3 p=0.51, zh 9v4 p=0.27. A1: accept as documented deviation, keep the scorer, add
+  tie-robust accuracy (1/k credit) to Phase10F. A2: fix the U+0085 JSONL validator via a
+  hash-scoped admission migration; post-hoc task3 receipt, no rerun; write gate_c.json.
 - 2026-11-05 17:43 ET — **STOP Phase10C: eager scorer agreement fails.** Array8458354.3
   L40S/scc-503 ran668s,exit1/failed0. Reload16/16 adapter×task comparisons exact
   (100% predictions,0pp accuracy delta), independently validated from physical JSONL lines.
@@ -686,7 +709,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   (gaps0.75/1.25pp), below the fixed98% gate. Exact adapter reload does not certify scorer
   agreement. Task3's receipt validator separately splits embedded U+0085 with str.splitlines;
   JSONL must be read by physical file lines. Guarded code remains unchanged pending review;
-  do not reinitialize admission, fabricate a completion receipt or rerun checks silently.
+  A1/A2 now authorize a hash-scoped parser migration and explicitly labelled post-hoc
+  task3 validation; preserve its exit1/668s and fixed-threshold failure. Do not reinitialize
+  admission, rerun task3, change the scorer or omit tie-robust Phase10F reporting.
 - During a running array, inspect qacct for completed/failed task IDs and compare with guard
   receipts; qstat omits tasks that already exited. Do not wait for the entire array to find failures.
 - SCC system `python3` is3.6; inline controllers needing modern subprocess arguments or
@@ -761,6 +786,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Applied approved A2 physical-line JSONL parser and Unicode-separator regression cases; recorded A1 deviation and tie-robust analysis requirement before scoped admission migration.
+- 2026-11-05 — Planner: analysed the Phase10C eager-agreement STOP (bf16 0.125-nat ties, near-chance unlearned model) and wrote decisions A1/A2.
 - 2026-11-05 — Stopped Phase10C on measured eager agreement failure, preserved exact reload evidence and independent U+0085 receipt-validator diagnosis; accounted all seven job/tasks and0.483611 GPU-h; no addon/training submitted.
 - 2026-11-05 — Verified unlearned Chinese baseline8458354.2/299s/exit0, saved both baseline tables and matched-ID English/Russian utility comparisons; reload/eager gates pending.
 - 2026-11-05 — Verified original Chinese baseline8458354.1/461s/exit0 and GateA-zh59.75%; preserved small eval JSON/accounting while remaining checks continue.
