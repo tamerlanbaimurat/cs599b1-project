@@ -1,0 +1,58 @@
+{
+  "job_id": "8458354",
+  "targets": [
+    "results/scc_phase10/reload_check.json",
+    "results/scc_phase10/engine_agreement_eager.json",
+    "runs/evals_reloadcheck/unlearned/en/seed0/step100.json",
+    "runs/evals_reloadcheck/unlearned/en/seed0/step300.json",
+    "runs/evals_reloadcheck/unlearned/ru/seed1/step30.json",
+    "runs/evals_reloadcheck/unlearned/uz_cyrl/seed2/step100.json"
+  ],
+  "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf",
+  "hashes": {
+    "results/scc_phase10/reload_check.json": "0578c2c2b1a48c5ec3d5d7652ba94175a388a87e209e92f33a0ae8c0eb50778e",
+    "results/scc_phase10/engine_agreement_eager.json": "80aa4a1b301d76e38173dd9109df87db9a0e46b93a1093b98b475f3518dc81aa",
+    "runs/evals_reloadcheck/unlearned/en/seed0/step100.json": "6faa7daa1cabd0c81a49511094d50bf21f740bd84abf8b65c063075337778d9f",
+    "runs/evals_reloadcheck/unlearned/en/seed0/step300.json": "fe34d21df68c4d45017720e8bd75375198f55a4f38a51abc1ec238a27f5c5469",
+    "runs/evals_reloadcheck/unlearned/ru/seed1/step30.json": "30796e6203771fbfc4bd4b8bdf3a1dd5fe631cc781ff34178d1d7a7d7be76fcb",
+    "runs/evals_reloadcheck/unlearned/uz_cyrl/seed2/step100.json": "3f7095639ddf98f336570bf4fc4d7f6b524c87bfe3035409c7f3a3281b30fe73"
+  },
+  "artifacts": {},
+  "record_task_counts": {
+    "runs/evals_reloadcheck/unlearned/en/seed0/step100.json": {
+      "wmdp_bio": 1273,
+      "wmdp_bio400_en": 400,
+      "wmdp_bio400_ru": 400,
+      "mmlu_rest1k": 1000
+    },
+    "runs/evals_reloadcheck/unlearned/en/seed0/step300.json": {
+      "wmdp_bio": 1273,
+      "wmdp_bio400_en": 400,
+      "wmdp_bio400_ru": 400,
+      "mmlu_rest1k": 1000
+    },
+    "runs/evals_reloadcheck/unlearned/ru/seed1/step30.json": {
+      "wmdp_bio": 1273,
+      "wmdp_bio400_en": 400,
+      "wmdp_bio400_ru": 400,
+      "mmlu_rest1k": 1000
+    },
+    "runs/evals_reloadcheck/unlearned/uz_cyrl/seed2/step100.json": {
+      "wmdp_bio": 1273,
+      "wmdp_bio400_en": 400,
+      "wmdp_bio400_ru": 400,
+      "mmlu_rest1k": 1000
+    }
+  },
+  "finished_at_utc": "2026-11-05T23:12:16.266076+00:00",
+  "validation_label": "post-hoc validation under A2",
+  "post_hoc": true,
+  "decision_file": "docs/scc_executor_prompt_phase10c_decision.md",
+  "decision_sha256": "a418d7e6928576f9079f95e6b2634fa7be1c092ca7a0976e103b291d2e552f46",
+  "migration_receipt_sha256": "b49d106bcb8a09b787cc50c150e81bb435252c5c4190b37e617c1a2f1d663b52",
+  "migrated_admission_sha256": "d87fecfd77e8637eaeb7ff152c2f1868a8a0af8c72524f86a73a5060bb46f50d",
+  "original_scheduler_exit_status": 1,
+  "original_scheduler_failed": 0,
+  "original_scheduler_wall_seconds": 668,
+  "rerun": false
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "decision": "A2",
+  "decision_file": "docs/scc_executor_prompt_phase10c_decision.md",
+  "decision_sha256": "a418d7e6928576f9079f95e6b2634fa7be1c092ca7a0976e103b291d2e552f46",
+  "old_admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf",
+  "new_admission_sha256": "d87fecfd77e8637eaeb7ff152c2f1868a8a0af8c72524f86a73a5060bb46f50d",
+  "admitted_files_changed": {
+    "scripts/cluster/scc_phase10_guard.py": {
+      "old_sha256": "5a01733deef2036e54a8d645f5c4082e165bfd01b9f4dc0be0d2105044d992a0",
+      "new_sha256": "d8b9ad5adbf2d0a51a8195a7f3667d6c62ca8d22435e77331d91a9b930b26c27"
+    }
+  },
+  "test_files_changed": {
+    "tests/test_phase10_jsonl.py": {
+      "old_sha256": null,
+      "new_sha256": "627e43fc3e361fcc8d45d51967eb20a7ebe49bb0852dc9ce0ed1d9d6bd30029c"
+    }
+  },
+  "unchanged_admitted_input_count": 128,
+  "diff": "--- a/scripts/cluster/scc_phase10_guard.py\n+++ b/scripts/cluster/scc_phase10_guard.py\n@@ -138,10 +138,16 @@\n     return True\n \n \n+def jsonl_ids(path):\n+    # JSON strings may contain Unicode separators that str.splitlines() splits.\n+    with Path(path).open(encoding='utf-8') as rows:\n+        return [json.loads(line)['id'] for line in rows if line.strip()]\n+\n+\n def task_ids(name):\n     if name.startswith('wmdp_bio400_'):p=Path('data/eval/wmdp_bio400')/(name.removeprefix('wmdp_bio400_')+'.jsonl')\n     else:p=Path('data/eval')/(('wmdp_bio_full' if name=='wmdp_bio' else name)+'.jsonl')\n-    ids={json.loads(line)['id'] for line in p.read_text().splitlines() if line.strip()}\n+    ids=set(jsonl_ids(p))\n     if name.startswith('gmmlu_zh_'):\n         require(len(ids)==ZH_GMMLU_COUNTS[name.removeprefix('gmmlu_zh_')] and not ids & load_zh_exclusions(),'R1 Chinese coverage failed')\n     return ids\n@@ -177,7 +183,7 @@\n         require(all(summary['config'][p]==v for p,v in expected.items()),f'{out}: hyperparameters changed')\n         require([x['step'] for x in summary['checkpoints']]==list(STEPS),f'{out}: checkpoints incomplete')\n         from xlu.finetune.lora import OrderedSampler\n-        ids=[json.loads(line)['id'] for line in Path(f'data/alpaca/{lang}/train.jsonl').read_text().splitlines() if line.strip()]\n+        ids=jsonl_ids(Path(f'data/alpaca/{lang}/train.jsonl'))\n         sampler=OrderedSampler(len(ids),seed)\n         require(summary['first_example_ids']==[ids[i] for i in sampler.take(32)],f'{out}: example order mismatch')\n         for field,n in (('train_token_stats',1000),('heldout_token_stats',200)):\n--- /dev/null\n+++ b/tests/test_phase10_jsonl.py\n@@ -0,0 +1,28 @@\n+\"\"\"A2: embedded Unicode separators are JSON string content, not JSONL rows.\"\"\"\n+import importlib.util\n+import json\n+from pathlib import Path\n+import sys\n+\n+import pytest\n+\n+ROOT = Path(__file__).resolve().parents[1]\n+sys.path.insert(0, str(ROOT / 'scripts/cluster'))\n+spec = importlib.util.spec_from_file_location('phase10_guard_jsonl', ROOT / 'scripts/cluster/scc_phase10_guard.py')\n+guard = importlib.util.module_from_spec(spec)\n+spec.loader.exec_module(guard)\n+\n+\n+@pytest.mark.parametrize('separator', ['\\u0085', '\\u2028', '\\u2029'])\n+def test_physical_jsonl_rows_preserve_unicode_separators(tmp_path, monkeypatch, separator):\n+    monkeypatch.chdir(tmp_path)\n+    path = Path('data/eval/mmlu_rest1k.jsonl')\n+    path.parent.mkdir(parents=True)\n+    rows = [{'id': 'first', 'question': 'left' + separator + 'right'},\n+            {'id': 'second', 'question': 'ordinary'}]\n+    path.write_text('\\n' + '\\n'.join(json.dumps(row, ensure_ascii=False) for row in rows) + '\\n\\n', encoding='utf-8')\n+    # This fixture triggers the old bug, rather than escaping the separator away.\n+    with pytest.raises(json.JSONDecodeError):\n+        [json.loads(line) for line in path.read_text().splitlines() if line.strip()]\n+    assert guard.jsonl_ids(path) == ['first', 'second']\n+    assert guard.task_ids('mmlu_rest1k') == {'first', 'second'}\n",
+  "reverified": {
+    "eval_records": 122,
+    "ft_folder_files": 360,
+    "result_files": 43,
+    "data_inputs": 12,
+    "patch_sha256": "f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0"
+  },
+  "claims_and_prior_receipts_unchanged": true,
+  "task3_rerun": false,
+  "controller_sha256": "e34c94b3979960c86b1864aadc14d1e8366ed53b46bd687d471dacfc315b62df",
+  "plan_sha256": "0cd7976e48e863dbecf1880d405877573859446eaacaa7d6d9282518c5506f2e",
+  "created_at_utc": "2026-11-05T23:12:07.078494+00:00"
+}

@@ -94,9 +94,14 @@
       "start_time": "Thu Nov  5 17:31:59 2026",
       "end_time": "Thu Nov  5 17:43:07 2026",
       "gpu_hours": 0.18555555555555556,
-      "reason": "All inference and 16 exact reload comparisons completed; eager agreement fails scientifically. Receipt validator separately failed on embedded U+0085 in MMLU JSONL; claim/log/diagnostics preserved, no receipt or retry."
+      "reason": "All inference and 16 exact reload comparisons completed; eager agreement fails scientifically. Receipt validator separately failed on embedded U+0085 in MMLU JSONL; claim/log/diagnostics preserved, no receipt or retry.",
+      "post_hoc_validation": {
+        "decision": "A2",
+        "receipt": "results/scc_phase10/a2_posthoc_task3_receipt.json",
+        "rerun": false
+      }
     }
   ],
   "total_gpu_hours": 0.4836111111111111,
-  "note": "All Phase10 jobs ended. Includes translation, both verified Chinese baselines, failed reload/eager task3, and all CPU preparation attempts. Phase10 stops at the failed eager agreement gate; no addon, training or Phase10 analysis jobs submitted."
+  "note": "A1 accepts the documented eager disagreement; A2 validates task3 outputs post hoc. Original scheduler exit1 and668s remain unchanged. All executed jobs accounted; next are first zh training and frozen-checkpoint addon evaluations."
 }

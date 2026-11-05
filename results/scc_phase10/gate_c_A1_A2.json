@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "decision_file": "docs/scc_executor_prompt_phase10c_decision.md",
+  "decision_sha256": "a418d7e6928576f9079f95e6b2634fa7be1c092ca7a0976e103b291d2e552f46",
+  "original_zh_acc": 0.5975,
+  "gate_a_zh": {
+    "passed": true,
+    "threshold": 0.35,
+    "accuracy": 0.5975
+  },
+  "reload": {
+    "passed": true,
+    "comparisons": 16,
+    "prediction_agreement": 1.0,
+    "absolute_accuracy_delta": 0.0
+  },
+  "eager_agreement": {
+    "fixed_thresholds_passed": false,
+    "accepted_under": "A1",
+    "unchanged_thresholds": {
+      "prediction_agreement_min": 0.98,
+      "absolute_accuracy_gap_max": 0.01
+    },
+    "tasks": {
+      "en": {
+        "prediction_agreement": 0.96,
+        "native_acc": 0.335,
+        "lm_eval_acc": 0.3275,
+        "absolute_accuracy_gap_pp": 0.7500000000000007,
+        "fixed_thresholds_passed": false,
+        "status": "fails the fixed per-item thresholds; accepted by planner decision A1",
+        "mcnemar_p_planner": 0.51
+      },
+      "zh": {
+        "prediction_agreement": 0.9425,
+        "native_acc": 0.2625,
+        "lm_eval_acc": 0.25,
+        "absolute_accuracy_gap_pp": 1.250000000000001,
+        "fixed_thresholds_passed": false,
+        "status": "fails the fixed per-item thresholds; accepted by planner decision A1",
+        "mcnemar_p_planner": 0.27
+      }
+    }
+  },
+  "post_hoc_task3_validation": "post-hoc validation under A2",
+  "migration_receipt_sha256": "b49d106bcb8a09b787cc50c150e81bb435252c5c4190b37e617c1a2f1d663b52",
+  "checks_sha256": {
+    "results/scc_phase10/reload_check.json": "0578c2c2b1a48c5ec3d5d7652ba94175a388a87e209e92f33a0ae8c0eb50778e",
+    "results/scc_phase10/engine_agreement_eager.json": "80aa4a1b301d76e38173dd9109df87db9a0e46b93a1093b98b475f3518dc81aa"
+  },
+  "tie_robust_phase10f_required": true,
+  "created_at_utc": "2026-11-05T23:12:16.389678+00:00"
+}

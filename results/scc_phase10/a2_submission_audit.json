@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-11-05T23:12:20.100555+00:00",
+  "hashes": {
+    "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
+    "runs/scc_submissions/p10_first.qsub": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
+    "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
+  },
+  "snapshot_changes": "single array-range directive only",
+  "validation": {
+    "runs/scc_submissions/p10_first.qsub": "verification: found suitable queue(s)",
+    "runs/scc_submissions/p10_remaining.qsub": "verification: found suitable queue(s)",
+    "scripts/cluster/phase10_addon.qsub": "verification: found suitable queue(s)"
+  },
+  "gpu_type": "L40S",
+  "precision": "bf16",
+  "attention": "eager",
+  "tc": 2,
+  "h_rt": "02:00:00",
+  "no_jobs_submitted": true
+}

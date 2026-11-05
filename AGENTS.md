@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Resuming under approved A1/A2: fixed eager thresholds remain failed/documented; scorer unchanged. A2 physical-line parser/test and hash-scoped admission migration in progress; preserved task3 post-hoc validation precedes10D/E |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | Phase10C authorized under A1/A2; parser-only admission migration d87fecfd, all frozen/data/patch hashes reverified. Preserved8458354.3 validated post hoc; exit1/668s retained. Scorer unchanged; first zh run and addon submission next |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -135,6 +135,15 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     gate_c documenting A1 and link docs/scc_executor_prompt_phase10c_decision.md.
 
 ## 6. Results log
+- 2026-11-05 18:12 ET — **A1/A2 migration and post-hoc validation complete.** Only
+  admitted guard hash changed5a01733d→d8b9ad5a;128 other input hashes unchanged. Original
+  admission9eac8147 preserved byte-for-byte under migrations/A2; new receipt d87fecfd.
+  Reverified122 evals/360 FT files/43 results,12 data inputs and selected patch. Task3
+  preserved four scratch records/16 exact comparisons and eager diagnostics pass structural
+  validation; labelled post-hoc A2 completion, no rerun; qacct exit1/668s retained.
+  gate_c explicitly records fixed eager thresholds failed/accepted under A1, unchanged
+  scorer and mandatory tie-robust CPU analysis. Audited first/remaining/addon scripts
+  pass qsub-w-v;116/116 Mac tests pass(25.09s). No new GPU submission yet.
 - 2026-11-05 — **A1/A2 resume started.** One BatchMode socket check passed(master4653);
   qstat shows no active Phase10 work and preserved checks-2 claim/no receipt. Local change
   scope is physical-line parser plus three Unicode-separator regression cases; no scorer,
@@ -786,6 +795,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Migrated only the parser admission hash under A2 after full frozen/data/patch verification; preserved original admission/claims and task3 accounting, validated outputs post hoc, wrote explicit A1 exception gate; no inference repeated.
 - 2026-11-05 — Applied approved A2 physical-line JSONL parser and Unicode-separator regression cases; recorded A1 deviation and tie-robust analysis requirement before scoped admission migration.
 - 2026-11-05 — Planner: analysed the Phase10C eager-agreement STOP (bf16 0.125-nat ties, near-chance unlearned model) and wrote decisions A1/A2.
 - 2026-11-05 — Stopped Phase10C on measured eager agreement failure, preserved exact reload evidence and independent U+0085 receipt-validator diagnosis; accounted all seven job/tasks and0.483611 GPU-h; no addon/training submitted.

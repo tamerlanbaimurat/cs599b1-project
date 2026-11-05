@@ -146,3 +146,7 @@ Human/planner review is required by Phase10C of `docs/scc_executor_prompt_phase1
 Checkpoint actions: update AGENTS/status/ledgers, run pytest before commit, commit on `scc-bringup`, sync source and only small new Phase10 reports to private SCC, and do not push. No frozen result directory is part of this sync.
 
 Validation: **113/113 Mac CPU tests passed in27.58s**. The STOP checkpoint is committed on `scc-bringup` and synced to private SCC; guarded Python/qsub/data inputs retain their admitted hashes. No push.
+
+## Resolution: approved A1/A2
+
+The planner decision in `docs/scc_executor_prompt_phase10c_decision.md` accepts the unchanged eager measurements as a documented deviation (fixed thresholds still fail), requires tie-robust CPU analysis, and authorizes the parser-only admission migration. `a2_migration_receipt.json` records all reverified hashes and the limited diff. `a2_posthoc_task3_receipt.json` validates the preserved outputs without a rerun; original exit1/668s are retained. `gate_c_A1_A2.json` authorizes the next phase under these explicit decisions. The historical STOP results above are unchanged.

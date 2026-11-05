@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "phase": "10C",
-  "status": "A1/A2 approved; parser tested; scoped admission migration and post-hoc task3 validation pending",
+  "phase": "10D/10E first",
+  "status": "A1/A2 gate authorized; audited first matrix and addon jobs ready to submit",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
   "attention": "eager",
-  "expected_gpu_hours": 14,
+  "expected_gpu_hours": 14.016944444444444,
   "gpu_hour_stop": 20,
   "jobs": [
     {
@@ -101,7 +101,7 @@
         3
       ],
       "submitted_at_utc": "2026-11-05T22:18:24.462561+00:00",
-      "state": "ended_STOP",
+      "state": "complete_with_A1_A2_posthoc_exception",
       "gpu_type": "L40S",
       "source_commit": "014d258",
       "last_observed_at_utc": "2026-11-05T22:50:40.657478+00:00",
@@ -127,7 +127,7 @@
           "completion_receipt": true
         },
         "3": {
-          "state": "failed_receipt_validation_STOP",
+          "state": "post_hoc_validated_A2",
           "host": "scc-503.scc.bu.edu",
           "start_at_et": "2026-11-05 17:31:57",
           "wall_seconds": 668.0,
@@ -135,7 +135,9 @@
           "exit_status": 1,
           "start_time": "Thu Nov  5 17:31:59 2026",
           "end_time": "Thu Nov  5 17:43:07 2026",
-          "completion_receipt": false
+          "completion_receipt": true,
+          "post_hoc": true,
+          "rerun": false
         }
       }
     }
@@ -149,36 +151,31 @@
   },
   "local_tests": {
     "passed": 116,
-    "seconds": 26.53
+    "seconds": 25.09
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
     "runs/scc_submissions/p10_first.qsub": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
   },
-  "source_commit": "014d258",
+  "source_commit": "662c0d2",
   "stopped_at_utc": "2026-11-05T22:50:40.657478+00:00",
   "stop_reason": null,
-  "next_action": "Sync reviewed parser/test, migrate only its admission hash, validate preserved task3 and write A1/A2 gate; never rerun task3",
+  "next_action": "Submit only matrix task1 and the two-task addon array; preserve first-run/adaptation/90min/disk gates before tasks2-16",
   "resumed_at_utc": "2026-11-05T23:09:28.846314+00:00",
   "frozen_end_check": {
-    "passed": true,
-    "checked_at_utc": "2026-11-05T22:51:18.043554+00:00",
     "eval_records": 122,
     "ft_folder_files": 360,
     "result_files": 43,
-    "admission_inputs_unchanged": true,
-    "baseline_receipts_verified": [
-      "8458354",
-      "8458354"
-    ],
-    "checks3_receipt_exists": false,
-    "gate_c_exists": false,
-    "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf"
+    "data_inputs": 12,
+    "patch_sha256": "f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0",
+    "passed": true,
+    "checked_at_utc": "2026-11-05T23:12:07.078494+00:00",
+    "admission_inputs_unchanged_except_approved_parser": true
   },
   "execution_stopped": false,
   "stop_report": "results/scc_phase10/phase10c_stop.md",
-  "sync_status": "STOP checkpoint committed/synced with unchanged guarded source and only small new Phase10 results",
+  "sync_status": "A1/A2 migration receipts and gate checkpoint synced; ready for first/addon submission",
   "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00",
   "repair_decision": "R1+R1b+R1c",
   "repair_manifest": "data/manifests/gmmlu_zh_excluded_ids.json",
@@ -190,9 +187,12 @@
   "resolved_stop_reason": "0 blank fields/duplicate IDs;76 duplicate-content groups and31 repeated-choice rows",
   "failed_data_archive_R1": "runs/failed_attempts/8457337.p10_prepare",
   "data_gates_passed": true,
-  "admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf",
+  "admission_sha256": "d87fecfd77e8637eaeb7ff152c2f1868a8a0af8c72524f86a73a5060bb46f50d",
   "gate_results": "results/scc_phase10/phase10c_gate_results.json",
   "decision": "A1+A2",
   "decision_file": "docs/scc_executor_prompt_phase10c_decision.md",
-  "admission_migration_status": "pending"
+  "admission_migration_status": "complete",
+  "original_admission_sha256": "9eac814724f1f8dfe5f3788f09abd842a3ff328b754975ad6ab87fb76bf4dfdf",
+  "gate_c": "results/scc_phase10/gate_c_A1_A2.json",
+  "migration_receipt": "results/scc_phase10/a2_migration_receipt.json"
 }
