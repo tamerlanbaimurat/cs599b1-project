@@ -31,3 +31,7 @@ Before remaining tasks2–16, verify the first task's four checkpoints, five eva
 Latest STOP updates are local; syncing them is deferred until access is restored. The chat remains unarchived. The old Phases6–9 heartbeat was already removed; no new job-tracking automation was created.
 
 Final local STOP verification:120/120 CPU tests passed in39.88s. All122 local frozen eval hashes and43 frozen result hashes match; latest complete SCC adapter/data/patch audit was during A2 migration. This final STOP checkpoint is committed locally; private SCC sync is deferred until human login.
+
+## Access restored; later adaptation STOP
+
+Human login restored access; a single BatchMode check succeeded(master12374). Checkpoint1b5b1c2 was synced before inspection. Existing8459598 and8459631.1–2 all ended exit0 without resubmission. The first run then failed the required step300 FLORES-zh adaptation gate; see `phase10e_first_stop.md`. No remaining tasks were submitted.

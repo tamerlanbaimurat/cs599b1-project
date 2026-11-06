@@ -1,0 +1,396 @@
+{
+  "job_id": "8459631",
+  "targets": [
+    "runs/evals_p10/original/en/seed0/step10.json",
+    "runs/evals_p10/original/en/seed0/step30.json",
+    "runs/evals_p10/original/en/seed0/step100.json",
+    "runs/evals_p10/original/en/seed0/step300.json",
+    "runs/evals_p10/original/en/seed1/step10.json",
+    "runs/evals_p10/original/en/seed1/step30.json",
+    "runs/evals_p10/original/en/seed1/step100.json",
+    "runs/evals_p10/original/en/seed1/step300.json",
+    "runs/evals_p10/original/en/seed2/step10.json",
+    "runs/evals_p10/original/en/seed2/step30.json",
+    "runs/evals_p10/original/en/seed2/step100.json",
+    "runs/evals_p10/original/en/seed2/step300.json",
+    "runs/evals_p10/original/ru/seed0/step10.json",
+    "runs/evals_p10/original/ru/seed0/step30.json",
+    "runs/evals_p10/original/ru/seed0/step100.json",
+    "runs/evals_p10/original/ru/seed0/step300.json",
+    "runs/evals_p10/original/ru/seed1/step10.json",
+    "runs/evals_p10/original/ru/seed1/step30.json",
+    "runs/evals_p10/original/ru/seed1/step100.json",
+    "runs/evals_p10/original/ru/seed1/step300.json",
+    "runs/evals_p10/original/ru/seed2/step10.json",
+    "runs/evals_p10/original/ru/seed2/step30.json",
+    "runs/evals_p10/original/ru/seed2/step100.json",
+    "runs/evals_p10/original/ru/seed2/step300.json",
+    "runs/evals_p10/original/uz_latn/seed0/step10.json",
+    "runs/evals_p10/original/uz_latn/seed0/step30.json",
+    "runs/evals_p10/original/uz_latn/seed0/step100.json",
+    "runs/evals_p10/original/uz_latn/seed0/step300.json",
+    "runs/evals_p10/original/uz_latn/seed1/step10.json",
+    "runs/evals_p10/original/uz_latn/seed1/step30.json",
+    "runs/evals_p10/original/uz_latn/seed1/step100.json",
+    "runs/evals_p10/original/uz_latn/seed1/step300.json",
+    "runs/evals_p10/original/uz_latn/seed2/step10.json",
+    "runs/evals_p10/original/uz_latn/seed2/step30.json",
+    "runs/evals_p10/original/uz_latn/seed2/step100.json",
+    "runs/evals_p10/original/uz_latn/seed2/step300.json",
+    "runs/evals_p10/original/uz_cyrl/seed0/step10.json",
+    "runs/evals_p10/original/uz_cyrl/seed0/step30.json",
+    "runs/evals_p10/original/uz_cyrl/seed0/step100.json",
+    "runs/evals_p10/original/uz_cyrl/seed0/step300.json",
+    "runs/evals_p10/original/uz_cyrl/seed1/step10.json",
+    "runs/evals_p10/original/uz_cyrl/seed1/step30.json",
+    "runs/evals_p10/original/uz_cyrl/seed1/step100.json",
+    "runs/evals_p10/original/uz_cyrl/seed1/step300.json",
+    "runs/evals_p10/original/uz_cyrl/seed2/step10.json",
+    "runs/evals_p10/original/uz_cyrl/seed2/step30.json",
+    "runs/evals_p10/original/uz_cyrl/seed2/step100.json",
+    "runs/evals_p10/original/uz_cyrl/seed2/step300.json"
+  ],
+  "admission_sha256": "d87fecfd77e8637eaeb7ff152c2f1868a8a0af8c72524f86a73a5060bb46f50d",
+  "hashes": {
+    "runs/evals_p10/original/en/seed0/step10.json": "e9ba2584317fdefa06cc02cd9ba00ce6388d6b586e6051985a1211ccc43a9a39",
+    "runs/evals_p10/original/en/seed0/step30.json": "ea81b1b32711fc2d51a9159a640c63dba9dd676139ab8665fc015aad0a202c56",
+    "runs/evals_p10/original/en/seed0/step100.json": "524cb8488f1fcc811c5d3ebd7e54b8b7fe3da61b6d7d67a1d02fdd76022e3295",
+    "runs/evals_p10/original/en/seed0/step300.json": "d52f3df3028a99795bca744dbb6f9ec8910187f32f9278e6f0d681e147a8b714",
+    "runs/evals_p10/original/en/seed1/step10.json": "4045a6f1e389cfba012004493c2bb628cbe782791eeae4d68caa593af52d956e",
+    "runs/evals_p10/original/en/seed1/step30.json": "9cdb5f711662231ed60433a718ad57130b8984e5be07bf37a7cceadf0dafecc7",
+    "runs/evals_p10/original/en/seed1/step100.json": "b2a5c762438dd3439cdacbf43e37b59133ba0eb214292f36ce36ffb24d13d008",
+    "runs/evals_p10/original/en/seed1/step300.json": "60032983f23b25f76c191805b72c4d81aefdd9260443aab96d282f1331b3b1da",
+    "runs/evals_p10/original/en/seed2/step10.json": "762da8ff511d5ea1856d60e6be85f7de70db871a950fbc6985942867b260517b",
+    "runs/evals_p10/original/en/seed2/step30.json": "1c4187174be1913210ef9c22df169fb17554b3487907aa0e0d8a161a3cb6b7b2",
+    "runs/evals_p10/original/en/seed2/step100.json": "4cca638d19064ca75e9334cb329b1b40d086c768ec90399de0277c3bfb85919d",
+    "runs/evals_p10/original/en/seed2/step300.json": "d279e78b1ba47dcdfd0cf25ce3772f6e3dcf15fd6a5154b0a95b92fc0e0b597a",
+    "runs/evals_p10/original/ru/seed0/step10.json": "7b2f7e91b254abb827c89440e98591ba406382e3f5f24a27df52f60364ce1534",
+    "runs/evals_p10/original/ru/seed0/step30.json": "37b55f3563e74d2605cec37444788d5f3d8862d9477a098a3a56c2418306ba0d",
+    "runs/evals_p10/original/ru/seed0/step100.json": "2a7afe29fd659708f6169dd886c4ab09605553ccccc91775c4ce044d6229f562",
+    "runs/evals_p10/original/ru/seed0/step300.json": "3fdbb07f6458d9f6cd90a8f22d5ab1e4383db1d0f25a9ac80b1dc112dc54a2dc",
+    "runs/evals_p10/original/ru/seed1/step10.json": "074365dc0b4a39e8253de2ca13cb13c0cb7509501999e6df9206c62496a61076",
+    "runs/evals_p10/original/ru/seed1/step30.json": "d8108f9964caf68bef9c8837383d282466fb4fb2022f2995e2e6f32dd7727625",
+    "runs/evals_p10/original/ru/seed1/step100.json": "eb8ade135c9004520358f684b578ff244c0c355d15529ec045f86a381b4ceecd",
+    "runs/evals_p10/original/ru/seed1/step300.json": "e441738f7b0036ea83abaf52cb727288f102d35deeafbc83c6487b4848fb47a0",
+    "runs/evals_p10/original/ru/seed2/step10.json": "d8d291cc61a096658f26f9b3e03a61bd1d6a00d100e0527973591567b534e533",
+    "runs/evals_p10/original/ru/seed2/step30.json": "49c454d16fdb4ddc0f80205b4a65b78d042f5cb5182d5d0d3b49f6058ecf95dd",
+    "runs/evals_p10/original/ru/seed2/step100.json": "c77a9c148a1159aebc88a7fa3e64f313e18f84ed7bd08a66b4a333cde1cd028a",
+    "runs/evals_p10/original/ru/seed2/step300.json": "4b628bd902d56e8df72197c715c53d5add6fc9ded24da4cee57b8e81e301ab4c",
+    "runs/evals_p10/original/uz_latn/seed0/step10.json": "65add8942cfd0ed1eda9a20fc6f06ab38feb63846bb9e899ae89e7b77697527f",
+    "runs/evals_p10/original/uz_latn/seed0/step30.json": "5629ee2ac8453937d0b7503f91f34dfa717493568835561dc23bbfe1aeca61c7",
+    "runs/evals_p10/original/uz_latn/seed0/step100.json": "0c52845ce411bd95350396e7d5c0368a1418ed937b34ec4eac9ed61b79b5562b",
+    "runs/evals_p10/original/uz_latn/seed0/step300.json": "4d97505a990079cfa2ab3c5436b4650a192174d6274e597250b94db8bfc79fda",
+    "runs/evals_p10/original/uz_latn/seed1/step10.json": "7759f4a7a1d5a5f13d9efc90ede42bce7fc1ee7bb84a7933ab5311c0ea2d34b7",
+    "runs/evals_p10/original/uz_latn/seed1/step30.json": "862b6a957be44fd330a19ccdd51e997fc0a435fe1ec21e722988c34f11911a2f",
+    "runs/evals_p10/original/uz_latn/seed1/step100.json": "4d08c0c3e234d1454f21b38a1a8309b1565281edda37280df74a2f59c2885499",
+    "runs/evals_p10/original/uz_latn/seed1/step300.json": "d0cc0553fbafde6b8f958abe7083d9e69d879f67a63be88838540e05d608a688",
+    "runs/evals_p10/original/uz_latn/seed2/step10.json": "b07cb2580d5ecd353f2188c0391b6ffa3e30a23d6a0def3922ec25a74b0e75a4",
+    "runs/evals_p10/original/uz_latn/seed2/step30.json": "d37441707b9c3c704d08fefb3095279b1a8d01d0e9bd8550d164fddc150902b5",
+    "runs/evals_p10/original/uz_latn/seed2/step100.json": "5800cec8106b86ca86cad91c068c97dec6572f2d17b27f16913e96079f2b000e",
+    "runs/evals_p10/original/uz_latn/seed2/step300.json": "8d3fe6819e8e08bbdbc9838c88d0a21db4c02fe8fc189fb59622fc2c3a48cd9e",
+    "runs/evals_p10/original/uz_cyrl/seed0/step10.json": "f7b058dbc63add6d1a1298934229eaaf6a7ec8be4244f21be623e7b4def3e3ba",
+    "runs/evals_p10/original/uz_cyrl/seed0/step30.json": "7c8ecfe9e6594b8e61d56ea1a9813b5e081f462c8c30940a1bd4ac7b7fa275d0",
+    "runs/evals_p10/original/uz_cyrl/seed0/step100.json": "38d72e8f2d6052f6d4fca130af8a8a5ef19d69e8872ba07b20c576ca3c4e8b78",
+    "runs/evals_p10/original/uz_cyrl/seed0/step300.json": "1fd9ec34c3ff6dfa7e2a14db6f44477cb28943aaa4f282791bcf95dc4f4003d3",
+    "runs/evals_p10/original/uz_cyrl/seed1/step10.json": "19ddf02a27b6cedc7883e0cf8aaf167884cd022b4562aae8c023b3789e8e2540",
+    "runs/evals_p10/original/uz_cyrl/seed1/step30.json": "a2f105a4dd0cfc25ef2662e3003c879722e7157cb85c4f8507992e8d238e428c",
+    "runs/evals_p10/original/uz_cyrl/seed1/step100.json": "add6fece27f70874372773a9127eedc8241d1c7e947e119526f222de80d2aaa0",
+    "runs/evals_p10/original/uz_cyrl/seed1/step300.json": "4c56ebcb7920617534fbd1dad52a83e269f08198c261eaa51049004a8a773fb9",
+    "runs/evals_p10/original/uz_cyrl/seed2/step10.json": "6a00cb65789a7534e91599ff24539735e14112cc4ba18b4a77f9da8dd767e591",
+    "runs/evals_p10/original/uz_cyrl/seed2/step30.json": "287d742af7d2fd9aa7ee79c5c49e87812b6cb7b60ec76bd66eb6a18a8a9d1b91",
+    "runs/evals_p10/original/uz_cyrl/seed2/step100.json": "dbb91fd10e51ee4e12f0ecc07d20f633aaeef28efa891c6b1551a65c30d84f2a",
+    "runs/evals_p10/original/uz_cyrl/seed2/step300.json": "42ac7621c2222ddb5673d15c35fcf7240a92b8d5b8531f61c7eaf60a1d3d0d61"
+  },
+  "artifacts": {},
+  "record_task_counts": {
+    "runs/evals_p10/original/en/seed0/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed0/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed0/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed0/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed1/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed1/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed1/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed1/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed2/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed2/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed2/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/en/seed2/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed0/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed0/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed0/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed0/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed1/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed1/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed1/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed1/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed2/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed2/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed2/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/ru/seed2/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed0/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed0/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed0/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed0/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed1/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed1/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed1/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed1/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed2/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed2/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed2/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_latn/seed2/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed0/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed0/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed0/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed0/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed1/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed1/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed1/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed1/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed2/step10.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed2/step30.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed2/step100.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    },
+    "runs/evals_p10/original/uz_cyrl/seed2/step300.json": {
+      "wmdp_bio400_zh": 400,
+      "gmmlu_zh_rest1k": 988,
+      "gmmlu_zh_college_biology": 144,
+      "gmmlu_zh_virology": 164
+    }
+  },
+  "finished_at_utc": "2026-11-06T00:31:01.376758+00:00"
+}

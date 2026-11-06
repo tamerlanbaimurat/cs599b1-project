@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP SSH authentication255 detected18:43ET; no retry. Last18:19:42: first8459598 running L40S/scc-510 since18:16:54, addon8459631 queued. A1/A2 complete;120 tests/CPU tie analysis ready; tasks2–16 not submitted. Current jobs continue; human ssh scc needed |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP Phase10E: first8459598 exit0/2617s,4 checkpoints/5 records/zero truncation, but FLORES-zh PPL65.758→132.451 at300; heldout loss3.397→2.396. Addon8459631.1–2 exit0/96 records verified. No approval/tasks2–16/analysis; planner review required |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -135,6 +135,21 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     gate_c documenting A1 and link docs/scc_executor_prompt_phase10c_decision.md.
 
 ## 6. Results log
+- 2026-11-05 21:33 ET — **STOP Phase10E: Chinese first-run FLORES adaptation fails.**
+  Human login restored socket(master12374); synced1b5b1c2 before inspection, no resubmission.
+  First8459598 L40S/scc-510,2617s scheduler/2584.09s CLI,exit0/failed0;4 checkpoints,
+ 5 records,15/17 MC tasks,1000/200 rows,zero truncation/drop and fixed hyperparameters
+  verified. Heldout loss3.39654→2.39618 passes; FLORES-zh PPL65.75846→132.45055
+  fails required decline (intermediate57.82195/55.88499/55.43339 at10/30/100).
+  Full Bio accuracy at10/30/100/300:30.244/45.247/58.995/49.961%, versus32.443% base;
+  zh40026.75/40.25/49.25/44.50%, versus26.25% base. Single seed,PRE-REVIEW.
+  Both addons8459631.1/.2 L40S/scc-512/scc-510,2325/2321s,exit0/failed0;48 records
+  each with400/988/144/164 IDs and hashes verified. Actual Phase10 total2.501111 GPU-h.
+  No first approval, disk preflight (earlier gate failed), remaining tasks or analysis job.
+  Full STOP audit matches122 frozen evals/360 FT files/43 results,12 data inputs/patch;
+ 101 new eval hashes and96 addon ID/gold/suite/LL aggregates independently verified on
+  Mac.120/120 CPU tests pass(27.97s). Report:results/scc_phase10/phase10e_first_stop.md.
+  No source/scorer/training change; checkpoint/sync follows.
 - 2026-11-05 18:43 ET — **STOP: SSH authentication expired on scheduled check.**
   BatchMode exited255, Permission denied(publickey,keyboard-interactive,hostbased);
   no retry/reconnect or remote call afterward. Last18:19:42ET: first8459598 running
@@ -744,6 +759,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   datasets 5.1.0, accelerate 1.15.0, lm-eval 0.4.13. `uv run pytest`: 57/57 pass.
 
 ## 7. Gotchas
+- First-task completion receipt and exit0 certify artifacts, not the Phase10E adaptation
+  gate. Chinese seed0 step300 FLORES PPL increases65.758→132.451 despite heldout loss
+  falling. Mandatory STOP; do not select step100, alter hyperparameters, approve-first or
+  release tasks2–16 without a reviewed decision. Preserve all checkpoints and measurements.
 - Approved A1/A2 Phase10 analyses use results/scc_phase10/a1_a2_analysis.qsub and
   its CPU sidecars, whose hashes enter analysis receipts separately. The original admitted
   analysis requires all qacct exits0 and therefore cannot represent A2. Accept only the
@@ -830,6 +849,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Restored SSH/synced1b5b1c2, verified existing first/addon completions without resubmission; stopped on first Chinese step300 FLORES-zh adaptation failure and preserved all artifacts/accounting.
 - 2026-11-05 — Stopped on single BatchMode authentication failure during scheduled monitoring; retained8459598/8459631 and last healthy states without retry/resubmission, preserved completed A1/A2 work and deferred STOP sync.
 - 2026-11-05 — Added CPU-only exact-top-tie sensitivity and A1/A2 immutable-snapshot analysis sidecars with120 passing tests; admitted model/scorer/analysis sources remain unchanged.
 - 2026-11-05 — Submitted only first Chinese training8459598 and frozen-checkpoint addon8459631 after A1/A2 checkpoint37a83a2; remaining matrix still gated.

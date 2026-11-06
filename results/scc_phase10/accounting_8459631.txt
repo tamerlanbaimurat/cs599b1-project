@@ -1,0 +1,86 @@
+==============================================================
+qname        l40s                
+hostname     scc-512.scc.bu.edu  
+group        cs599b1             
+owner        zfmsai              
+project      cs599b1             
+department   defaultdepartment   
+jobname      xlu_p10_add         
+jobnumber    8459631             
+taskid       1                   
+account      sge                 
+priority     0                   
+qsub_time    Thu Nov  5 18:15:23 2026
+start_time   Thu Nov  5 18:52:16 2026
+end_time     Thu Nov  5 19:31:01 2026
+granted_pe   omp                 
+slots        4                   
+failed       0    
+exit_status  0                   
+ru_wallclock 2325         
+ru_utime     1324.295     
+ru_stime     968.898      
+ru_maxrss    6034996             
+ru_ixrss     0                   
+ru_ismrss    0                   
+ru_idrss     0                   
+ru_isrss     0                   
+ru_minflt    4409633             
+ru_majflt    61                  
+ru_nswap     0                   
+ru_inblock   24613456            
+ru_oublock   48536               
+ru_msgsnd    0                   
+ru_msgrcv    0                   
+ru_nsignals  0                   
+ru_nvcsw     108513              
+ru_nivcsw    4790                
+cpu          2293.193     
+mem          107498.223        
+io           14.270            
+iow          0.000             
+maxvmem      62.751G
+arid         undefined
+==============================================================
+qname        l40s                
+hostname     scc-510.scc.bu.edu  
+group        cs599b1             
+owner        zfmsai              
+project      cs599b1             
+department   defaultdepartment   
+jobname      xlu_p10_add         
+jobnumber    8459631             
+taskid       2                   
+account      sge                 
+priority     0                   
+qsub_time    Thu Nov  5 18:15:23 2026
+start_time   Thu Nov  5 19:01:38 2026
+end_time     Thu Nov  5 19:40:19 2026
+granted_pe   omp                 
+slots        4                   
+failed       0    
+exit_status  0                   
+ru_wallclock 2321         
+ru_utime     1313.513     
+ru_stime     972.122      
+ru_maxrss    6019752             
+ru_ixrss     0                   
+ru_ismrss    0                   
+ru_idrss     0                   
+ru_isrss     0                   
+ru_minflt    3526086             
+ru_majflt    19201               
+ru_nswap     0                   
+ru_inblock   34169680            
+ru_oublock   48216               
+ru_msgsnd    0                   
+ru_msgrcv    0                   
+ru_nsignals  0                   
+ru_nvcsw     123811              
+ru_nivcsw    2796                
+cpu          2285.635     
+mem          107407.578        
+io           14.197            
+iow          0.000             
+maxvmem      62.876G
+arid         undefined

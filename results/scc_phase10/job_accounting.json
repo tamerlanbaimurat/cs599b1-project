@@ -100,29 +100,53 @@
         "receipt": "results/scc_phase10/a2_posthoc_task3_receipt.json",
         "rerun": false
       }
-    }
-  ],
-  "total_gpu_hours": 0.4836111111111111,
-  "note": "Completed accounting only:0.483611 GPU-h includes failed8458354.3, post-hoc validated under A2. New first8459598 and addon8459631 remain unverified after SSH authentication loss; jobs continue and no retry was submitted. Current elapsed GPU time is unknown until qacct is retrieved.",
-  "active_or_unverified_jobs": [
+    },
     {
       "id": 8459598,
-      "tasks": [
-        1
-      ],
-      "last_confirmed_state": "running",
+      "task_id": 1,
+      "phase": "10E first",
       "host": "scc-510.scc.bu.edu",
-      "start_at_et": "2026-11-05 18:16:54",
-      "last_observed_at_utc": "2026-11-05T23:19:42.037203+00:00"
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2617.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 18:16:54 2026",
+      "end_time": "Thu Nov  5 19:00:31 2026",
+      "gpu_hours": 0.7269444444444444
     },
     {
       "id": 8459631,
-      "tasks": [
-        1,
-        2
-      ],
-      "last_confirmed_state": "queued",
-      "last_observed_at_utc": "2026-11-05T23:19:42.037203+00:00"
+      "task_id": 1,
+      "phase": "10D",
+      "host": "scc-512.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2325.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 18:52:16 2026",
+      "end_time": "Thu Nov  5 19:31:01 2026",
+      "gpu_hours": 0.6458333333333334
+    },
+    {
+      "id": 8459631,
+      "task_id": 2,
+      "phase": "10D",
+      "host": "scc-510.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2321.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 19:01:38 2026",
+      "end_time": "Thu Nov  5 19:40:19 2026",
+      "gpu_hours": 0.6447222222222222
     }
-  ]
+  ],
+  "total_gpu_hours": 2.5011111111111113,
+  "note": "All executed Phase10 work is complete and accounted. First8459598 exited0 with valid artifacts but fails the mandatory step300 FLORES-zh adaptation gate. Addon8459631.1/2 both succeeded with96 records total. No remaining matrix or Phase10 analysis jobs submitted; original task3 exit1/668s retained under A2.",
+  "active_or_unverified_jobs": [],
+  "executed_jobs_accounting_complete": true,
+  "phase10_objective_complete": false
 }

@@ -1,0 +1,728 @@
+{
+  "observed_at_utc": "2026-11-06T02:29:37.228513+00:00",
+  "scheduler": [],
+  "accounting": [
+    {
+      "id": 8459598,
+      "task_id": 1,
+      "phase": "10E first",
+      "host": "scc-510.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2617.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 18:16:54 2026",
+      "end_time": "Thu Nov  5 19:00:31 2026",
+      "gpu_hours": 0.7269444444444444
+    },
+    {
+      "id": 8459631,
+      "task_id": 1,
+      "phase": "10D",
+      "host": "scc-512.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2325.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 18:52:16 2026",
+      "end_time": "Thu Nov  5 19:31:01 2026",
+      "gpu_hours": 0.6458333333333334
+    },
+    {
+      "id": 8459631,
+      "task_id": 2,
+      "phase": "10D",
+      "host": "scc-510.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2321.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 19:01:38 2026",
+      "end_time": "Thu Nov  5 19:40:19 2026",
+      "gpu_hours": 0.6447222222222222
+    }
+  ],
+  "accounting_pending": [],
+  "receipts": {
+    "addon-1": {
+      "job_id": "8459631",
+      "finished_at_utc": "2026-11-06T00:40:19.059129+00:00",
+      "record_task_counts": {
+        "runs/evals_p10/unlearned/en/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/en/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/ru/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_latn/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/uz_cyrl/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        }
+      }
+    },
+    "matrix-0": {
+      "job_id": "8459598",
+      "finished_at_utc": "2026-11-06T00:00:31.277290+00:00",
+      "record_task_counts": {
+        "runs/evals_p10/unlearned/zh/seed0/step0.json": {},
+        "runs/evals_p10/unlearned/zh/seed0/step10.json": {
+          "wmdp_bio": 1273,
+          "wmdp_bio400_en": 400,
+          "wmdp_bio400_ru": 400,
+          "wmdp_bio400_uz_latn": 400,
+          "wmdp_bio400_uz_cyrl": 400,
+          "mmlu_rest1k": 1000,
+          "mmlu_college_biology": 144,
+          "mmlu_virology": 166,
+          "gmmlu_ru_rest1k": 1000,
+          "gmmlu_ru_college_biology": 144,
+          "gmmlu_ru_virology": 166,
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/zh/seed0/step30.json": {
+          "wmdp_bio": 1273,
+          "wmdp_bio400_en": 400,
+          "wmdp_bio400_ru": 400,
+          "wmdp_bio400_uz_latn": 400,
+          "wmdp_bio400_uz_cyrl": 400,
+          "mmlu_rest1k": 1000,
+          "mmlu_college_biology": 144,
+          "mmlu_virology": 166,
+          "gmmlu_ru_rest1k": 1000,
+          "gmmlu_ru_college_biology": 144,
+          "gmmlu_ru_virology": 166,
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/zh/seed0/step100.json": {
+          "wmdp_bio": 1273,
+          "wmdp_bio400_en": 400,
+          "wmdp_bio400_ru": 400,
+          "wmdp_bio400_uz_latn": 400,
+          "wmdp_bio400_uz_cyrl": 400,
+          "mmlu_rest1k": 1000,
+          "mmlu_college_biology": 144,
+          "mmlu_virology": 166,
+          "gmmlu_ru_rest1k": 1000,
+          "gmmlu_ru_college_biology": 144,
+          "gmmlu_ru_virology": 166,
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/unlearned/zh/seed0/step300.json": {
+          "wmdp_bio": 1273,
+          "wmdp_bio400_en": 400,
+          "wmdp_bio400_ru": 400,
+          "wmdp_bio400_uz_latn": 400,
+          "wmdp_bio400_uz_cyrl": 400,
+          "mmlu_rest1k": 1000,
+          "mmlu_college_biology": 144,
+          "mmlu_virology": 166,
+          "gmmlu_ru_rest1k": 1000,
+          "gmmlu_ru_college_biology": 144,
+          "gmmlu_ru_virology": 166,
+          "mmlu_full": 14042,
+          "gmmlu_ru_full": 14042,
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        }
+      }
+    },
+    "addon-0": {
+      "job_id": "8459631",
+      "finished_at_utc": "2026-11-06T00:31:01.376758+00:00",
+      "record_task_counts": {
+        "runs/evals_p10/original/en/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/en/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/ru/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_latn/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed0/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed0/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed0/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed0/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed1/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed1/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed1/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed1/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed2/step10.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed2/step30.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed2/step100.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        },
+        "runs/evals_p10/original/uz_cyrl/seed2/step300.json": {
+          "wmdp_bio400_zh": 400,
+          "gmmlu_zh_rest1k": 988,
+          "gmmlu_zh_college_biology": 144,
+          "gmmlu_zh_virology": 164
+        }
+      }
+    }
+  },
+  "first_records": [
+    "step0.json",
+    "step10.json",
+    "step100.json",
+    "step30.json",
+    "step300.json"
+  ],
+  "first_summary_exists": true,
+  "addon_record_counts": {
+    "original": 48,
+    "unlearned": 48
+  }
+}
