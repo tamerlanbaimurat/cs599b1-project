@@ -33,6 +33,12 @@ fp16 is never chosen automatically because Gemma 3 overflows in fp16). MPS runs 
 
 ## Pipeline
 
+For the completed study's human review, follow the [translation-review workflow](docs/translation_review.md).
+Import returned working copies on the Mac; the importer writes only the shared manifest.
+
+The [PRE-REVIEW paper draft](docs/paper_results_draft.md) includes the two main figures and
+[Figure 2 plotting script](scripts/paper/plot_matched_language.py); its appendix records how to refresh them after review.
+
 ```bash
 # data (CPU)
 uv run python scripts/prepare_alpaca.py            # filter + sample 1,000 train / 200 held-out
@@ -40,8 +46,9 @@ uv run python scripts/prepare_eval_sets.py         # WMDP, 400-question subset, 
 # translation (GPU recommended; cached + resumable)
 uv run python scripts/translate_alpaca.py --nllb facebook/nllb-200-3.3B
 uv run python scripts/translate_wmdp.py   --nllb facebook/nllb-200-3.3B
-#   -> fill data/eval/wmdp_bio400/review_<lang>.csv, then:
-uv run python scripts/apply_review.py
+#   -> review working copies outside data/eval/; never edit the original sheets:
+uv run python scripts/apply_review.py --manifest-only \
+    --reviews-dir runs/translation_review/phase10 --langs ru uz_latn uz_cyrl zh
 uv run python scripts/token_stats.py --model google/gemma-3-12b-it
 # unlearning
 uv run python scripts/rmu_sweep.py --model google/gemma-3-12b-it --forget bio \

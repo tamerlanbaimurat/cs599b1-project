@@ -27,6 +27,8 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | final8451657 exit0/failed0,156s;80 three-seed cells and5 plots independently checked2026-11-05; report results/scc_phase6/final_notes.md; pre-review |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
+| review | translation review working copies and manifest importer | ready 2026-11-06; working copies ignored; strict50×5 validation;146 tests pass; human reviews underway |
+| paper | abstract, two-figure Results, Methods, Limitations and Conclusion | ready 2026-11-06 in docs/paper_results_draft.md; reproducible Figure2 PDF/PNG; eight CSV comparisons checked; PRE-REVIEW; reviews underway |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
 | scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | complete2026-11-06;16 new runs/64 adapters +96 addon scores; final8476351 exit0/failed0,289s;13.385 GPU-h; PRE-REVIEW; no push |
@@ -87,6 +89,11 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     runs on the Mac, not on SCC, while the study is running. Filtering now recomputes acc/n
     before all analysis outputs; absent manifest is explicitly pre-review. Final2026-11-05
     outputs retain all400 subset IDs; native review manifest remains absent.
+    **Review import prepared2026-11-06:** original sheets/JSONLs stay read-only; returned
+    copies under runs/translation_review/phase10 are validated against originals. Each
+    selected language needs50 IDs×5 complete field verdicts; minor/garbled need notes.
+    Chinese completion and all-four translation completion are separate manifest flags.
+    Any garbled field shares its dropped ID across paired Bio400 tasks, never full Bio.
 11. Final baselines and all 24 runs use one GPU type (L40S) and `--attn eager`. The same model's
     MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
     First full run measured41m17s scheduler /40m45s CLI, peak27.78/43.87GiB allocated/reserved.
@@ -150,6 +157,38 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     hashes match; final handoff results/scc_phase10/final_notes.md remains PRE-REVIEW.
 
 ## 6. Results log
+- 2026-11-06 — **Two-figure paper revision ready.** Added reproducible
+ scripts/paper/plot_matched_language.py and new docs/figures/paper_v2 PDF/PNG:
+ four matched-language-versus-English contrasts at30/300, five seeds, hierarchical95%
+ bounds, zero line and existing24-family Holm p-values. All8 plotted artists match CSV;
+ PNG and vector-PDF render checked at7.2in paper width. Figure1 retained; full24-row
+ table/heatmap moved to appendix. Abstract/conclusion and exact sentence/figure refresh
+ tags distinguish benchmark accuracy from biological capability, token-count imbalance,
+ separate Chinese checkpoints and no direct Uzbek-script test. Review sheets/frozen
+ results untouched; no broad audit repeated. Full uv run pytest:146/146 pass(35.72s).
+ Reviewed/staged12 intended source/test/doc/figure files; no data/,runs/,results/ staged.
+ User authorized commit/push of this checkpoint on scc-bringup with upstream tracking;
+ remote-HEAD verification follows publication. No SCC jobs or merge to main.
+- 2026-11-06 — **Paper sections drafted locally:** docs/paper_results_draft.md covers
+ both research questions, all checkpoints, five recovery versus three control seeds,
+ hierarchical intervals/Holm tests, selection/utility/token/scorer limitations and review
+ refreshes. Six tables checked against CSVs:20 headline rows,20 balanced rows,24 matched
+ contrasts and96 general contrasts; two existing figure captions supplied. Chinese step30
+ +8.45pp/[4.60,12.60]/Holm.0048 distinguished from uncertain step300
+ +3.80pp/[-0.05,7.65]/.3168. All374 protected existing file hashes unchanged;
+ analysis code, review sheets, frozen inputs and reports preserved; no SCC/jobs/commit/push.
+- 2026-11-06 12:56 ET — **Local translation-review workflow ready.** Created gitignored
+ runs/translation_review/phase10/review_zh.csv,byte-identical to the original(29ca90a4),
+ with all250 verdicts/notes still blank; no message sent. apply_review.py is now manifest-
+ only in every mode, includes zh, validates50 IDs/all5 fields against original templates,
+ rejects missing/duplicate/edited rows or invalid verdicts, and requires explanations for
+ minor/garbled. Partial/blank selected sheets cannot write a manifest; original CSVs and
+ question JSONLs are never rewritten. Chinese-complete vs all-four-complete flags and
+ per-field provenance are explicit; later imports cannot lose prior language coverage.
+ Regression tests cover Chinese-only shared filtering,one-field incomplete questions and
+ unchanged inputs/results.146/146 CPU tests pass(36.13s);792 frozen file hashes unchanged.
+ No real review manifest created,no SCC access/jobs,no commit/push. Guide/message/import
+ commands:docs/translation_review.md. Existing planner handoff preserved.
 - 2026-11-06 11:14 ET — **Phase10 complete; final report PRE-REVIEW.** CPU8476351
  on academic/scc-ge4 ran10:59:01–11:03:50ET,289s,exit0/failed0; balanced8469003
  remains verified(190s). All16 new runs/64 new adapters +96 addon records complete;
@@ -981,6 +1020,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-06 — Revised the paper around full-English recovery and new matched-language Figure2; added reproducible PDF/PNG script, abstract/conclusion, appendix and exact review refresh tags; 146 tests pass; reviewed/staged the intended source/test/doc/figure files for authorized branch publication.
+- 2026-11-06 — Drafted paper Results/Methods/Limitations with CSV-verified tables, hierarchical tests, two figure captions and post-review refresh list; local documentation only, no commit/push.
+- 2026-11-06 — Prepared blank zh working copy and strict manifest-only review importer; added completion/provenance handling,field validation,regressions and local review guide;146 tests; no frozen edits or commit/push.
 - 2026-11-06 — Completed Phase10F8476351; verified final/preview statistics,all20 plots,full frozen hashes and27-attempt accounting; composed complete pre-review report and audit artifacts.
 - 2026-11-06 — Full frozen/receipt preflight passes; submitted final CPU8476351 once and recorded ID before further work.
 - 2026-11-06 — Resumed after human login; synced44afc21 and verified all16 Phase10 runs without resubmission.

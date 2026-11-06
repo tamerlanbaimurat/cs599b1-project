@@ -1,3 +1,4 @@
+import csv
 import json
 import os
 import subprocess
@@ -6,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+
+from xlu.data.review import REVIEW_COLUMNS, build_review_manifest, write_review_manifest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "analyze.py"
 SUBSET = "wmdp_bio400_en"
@@ -97,3 +100,39 @@ def test_invalid_review_manifest_fails_closed(records, tmp_path):
     manifest.write_text('{"dropped_ids": "q1"}')
     result = invoke(records, tmp_path / "analysis", manifest, tmp_path)
     assert result.returncode != 0 and "invalid review manifest" in result.stderr
+
+
+def test_chinese_only_review_filters_every_paired_subset_without_changing_inputs(records, tmp_path):
+    original, returned = tmp_path / "original_sheets", tmp_path / "returned_sheets"
+    original.mkdir(); returned.mkdir()
+    fields = ("question", "choice_A (correct)", "choice_B", "choice_C", "choice_D")
+    rows = [{"id": f"q{i}", "field": field, "english": "source", "translation": "译文",
+             "auto_flags": "", "verdict": "", "notes": ""}
+            for i in range(50) for field in fields]
+    for folder, completed in ((original, False), (returned, True)):
+        with (folder / "review_zh.csv").open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=REVIEW_COLUMNS); writer.writeheader()
+            for row in rows:
+                value = {**row, "verdict": "ok" if completed else ""}
+                if completed and row["id"] == "q1" and row["field"] == "choice_D":
+                    value.update(verdict="garbled", notes="Choice meaning was lost.")
+                writer.writerow(value)
+    subset_tasks = [f"wmdp_bio400_{lang}" for lang in ("en", "ru", "uz_latn", "uz_cyrl", "zh")]
+    for path in records.glob("*.json"):
+        record = json.loads(path.read_text())
+        for task in subset_tasks:
+            record["tasks"][task] = record["tasks"][SUBSET]
+        path.write_text(json.dumps(record))
+    before = {p: p.read_bytes() for folder in (original, returned, records) for p in folder.rglob("*") if p.is_file()}
+    manifest = tmp_path / "review.json"
+    imported = build_review_manifest(original, returned)
+    assert imported["dropped_ids"] == ["q1"]
+    assert imported["chinese_review_complete"] and not imported["all_translation_reviews_complete"]
+    write_review_manifest(manifest, imported, original)
+    out = tmp_path / "reviewed_analysis"
+    result = invoke(records, out, manifest, tmp_path)
+    assert result.returncode == 0, result.stderr
+    accuracy = pd.read_csv(out / "accuracy.csv")
+    assert (accuracy[accuracy.task.str.startswith("wmdp_bio400")].n == 3).all()
+    assert (accuracy[accuracy.task == "wmdp_bio"].n == 4).all()
+    assert all(p.read_bytes() == contents for p, contents in before.items())

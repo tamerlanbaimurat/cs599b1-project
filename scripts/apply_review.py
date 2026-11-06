@@ -1,14 +1,14 @@
 #!/usr/bin/env python
-"""Step 5: drop questions that reviewers marked as garbled (from every language).
+"""Import completed working-copy reviews on the Mac; write only a shared manifest.
 
-Reviewers fill the ``verdict`` column of data/eval/wmdp_bio400/review_<lang>.csv with
-``ok``, ``minor`` or ``garbled`` (one row per question field). A question is removed if
-*any* of its fields is ``garbled`` in *any* language, so all languages keep the same
-question set (needed for paired comparisons). The unfiltered files are kept as
-``<lang>.unfiltered.jsonl``. Also reports the garbled rate per language (for the paper).
+Original CSV templates and question JSONLs are read-only. Every returned sheet must
+cover all 50 original IDs and all five fields, with a verdict on every field. A
+garbled field drops its ID from every paired Bio400 task at analysis time. Chinese
+completion is reported separately from completion of all four translation reviews.
 
 Example
-  uv run python scripts/apply_review.py
+  uv run python scripts/apply_review.py --manifest-only \\
+      --reviews-dir runs/translation_review/phase10 --langs zh
 """
 
 from __future__ import annotations
@@ -18,52 +18,38 @@ import _path  # noqa: F401  (adds src/ to sys.path)
 import argparse
 import csv
 import logging
-import shutil
 from pathlib import Path
 
 import xlu  # noqa: F401
-from xlu.constants import DATA_DIR, LANGS, MANIFEST_DIR
-from xlu.io import read_jsonl, run_metadata, setup_logging, write_json, write_jsonl
+from xlu.constants import DATA_DIR, MANIFEST_DIR
+from xlu.data.review import REVIEW_LANGS, build_review_manifest, write_review_manifest
+from xlu.io import run_metadata, setup_logging
 
 log = logging.getLogger("apply_review")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dir", default=str(DATA_DIR / "eval" / "wmdp_bio400"))
+    ap.add_argument("--manifest-only", action="store_const", const="manifest-only", dest="mode",
+                    default="manifest-only", help="Default and only mode; never rewrites question JSONLs")
+    ap.add_argument("--originals-dir", "--dir", dest="originals_dir", type=Path,
+                    default=DATA_DIR / "eval" / "wmdp_bio400", help="Original CSV templates (read only)")
+    ap.add_argument("--reviews-dir", type=Path, required=True, help="Directory of returned review_<lang>.csv working copies")
+    ap.add_argument("--langs", nargs="+", choices=REVIEW_LANGS,
+                    help="Languages to import; default discovers available translation sheets")
+    ap.add_argument("--manifest", type=Path, default=MANIFEST_DIR / "wmdp_bio400_review.json")
     args = ap.parse_args()
     setup_logging()
-    d = Path(args.dir)
-
-    garbled: dict[str, set[str]] = {}
-    report = {}
-    for lang in LANGS:
-        sheet = d / f"review_{lang}.csv"
-        if not sheet.exists():
-            continue
-        with open(sheet, encoding="utf-8") as f:
-            rows = list(csv.DictReader(f))
-        reviewed = {r["id"] for r in rows if r["verdict"].strip()}
-        bad = {r["id"] for r in rows if r["verdict"].strip().lower() == "garbled"}
-        garbled[lang] = bad
-        report[lang] = {"reviewed_questions": len(reviewed), "garbled_questions": len(bad),
-                        "garbled_rate": len(bad) / max(1, len(reviewed))}
-        if len(reviewed) < len({r["id"] for r in rows}):
-            log.warning("%s: %d questions in the sheet have no verdict yet", lang, len({r['id'] for r in rows}) - len(reviewed))
-    drop = set().union(*garbled.values()) if garbled else set()
-    for lang in LANGS:
-        path = d / f"{lang}.jsonl"
-        if not path.exists():
-            continue
-        backup = d / f"{lang}.unfiltered.jsonl"
-        if not backup.exists():
-            shutil.copy(path, backup)
-        rows = [r for r in read_jsonl(backup) if r["id"] not in drop]
-        write_jsonl(path, rows)
-        log.info("%s: kept %d questions", lang, len(rows))
-    write_json(MANIFEST_DIR / "wmdp_bio400_review.json",
-               {"dropped_ids": sorted(drop), "per_language": report, "meta": run_metadata(args)})
-    log.info("dropped %d questions from all languages: %s", len(drop), report)
+    try:
+        manifest = build_review_manifest(args.originals_dir, args.reviews_dir, args.langs)
+        manifest["meta"] = run_metadata(args)
+        write_review_manifest(args.manifest, manifest, args.originals_dir)
+    except (ValueError, OSError, csv.Error) as exc:
+        ap.error(str(exc))
+    log.info("Chinese review complete: %s; all four translation reviews complete: %s",
+             manifest["chinese_review_complete"], manifest["all_translation_reviews_complete"])
+    log.info("wrote %s: %d shared dropped IDs; question JSONLs unchanged",
+             args.manifest, len(manifest["dropped_ids"]))
 
 
 if __name__ == "__main__":
