@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | A1/A2 complete; first zh run8459598 and addon8459631.1–2 submitted18:14/18:15ET on pinned L40S/bf16/eager. Remaining tasks2–16 await first-run/artifact/adaptation/90min/disk gates; tie-robust CPU analysis sidecar being prepared |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP SSH authentication255 detected18:43ET; no retry. Last18:19:42: first8459598 running L40S/scc-510 since18:16:54, addon8459631 queued. A1/A2 complete;120 tests/CPU tie analysis ready; tasks2–16 not submitted. Current jobs continue; human ssh scc needed |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -135,6 +135,18 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     gate_c documenting A1 and link docs/scc_executor_prompt_phase10c_decision.md.
 
 ## 6. Results log
+- 2026-11-05 18:43 ET — **STOP: SSH authentication expired on scheduled check.**
+  BatchMode exited255, Permission denied(publickey,keyboard-interactive,hostbased);
+  no retry/reconnect or remote call afterward. Last18:19:42ET: first8459598 running
+  L40S/scc-510 since18:16:54, addon8459631.1–2 queued. Current scheduler/receipts/qacct
+  unknown; jobs continue independently. No job resubmitted, no tasks2–16 or analysis
+  job submitted. A1/A2 migration/post-hoc receipt/gate and CPU sensitivity sidecars already
+  committed/synced054f97b;120/120 Mac tests pass(39.88s) at this STOP. Latest STOP
+  ledger/report sync deferred. Human ssh scc needed.
+- 2026-11-05 18:19 ET — **First run8459598 running L40S/scc-510** since18:16:54;
+  model loading completed, no failure/receipt yet. Addon8459631.1–2 queued. All admitted
+  inputs still match after CPU-only extension sync; A1/A2 CPU qsub validation passes.
+  Next matrix check about15min; no duplicate/new remaining submissions.
 - 2026-11-05 — **A1 CPU sensitivity prepared;120/120 tests pass(24.82s).**
   New analysis sidecars outside admitted inference-source paths preserve the parser-only
   migration. Exact top-tie1/k accuracy/counts cover every MC task/model record; headline
@@ -818,6 +830,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Stopped on single BatchMode authentication failure during scheduled monitoring; retained8459598/8459631 and last healthy states without retry/resubmission, preserved completed A1/A2 work and deferred STOP sync.
 - 2026-11-05 — Added CPU-only exact-top-tie sensitivity and A1/A2 immutable-snapshot analysis sidecars with120 passing tests; admitted model/scorer/analysis sources remain unchanged.
 - 2026-11-05 — Submitted only first Chinese training8459598 and frozen-checkpoint addon8459631 after A1/A2 checkpoint37a83a2; remaining matrix still gated.
 - 2026-11-05 — Migrated only the parser admission hash under A2 after full frozen/data/patch verification; preserved original admission/claims and task3 accounting, validated outputs post hoc, wrote explicit A1 exception gate; no inference repeated.

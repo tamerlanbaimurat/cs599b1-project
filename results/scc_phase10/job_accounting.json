@@ -103,5 +103,26 @@
     }
   ],
   "total_gpu_hours": 0.4836111111111111,
-  "note": "A1 accepts the documented eager disagreement; A2 validates task3 outputs post hoc. Original scheduler exit1 and668s remain unchanged. All executed jobs accounted; next are first zh training and frozen-checkpoint addon evaluations."
+  "note": "Completed accounting only:0.483611 GPU-h includes failed8458354.3, post-hoc validated under A2. New first8459598 and addon8459631 remain unverified after SSH authentication loss; jobs continue and no retry was submitted. Current elapsed GPU time is unknown until qacct is retrieved.",
+  "active_or_unverified_jobs": [
+    {
+      "id": 8459598,
+      "tasks": [
+        1
+      ],
+      "last_confirmed_state": "running",
+      "host": "scc-510.scc.bu.edu",
+      "start_at_et": "2026-11-05 18:16:54",
+      "last_observed_at_utc": "2026-11-05T23:19:42.037203+00:00"
+    },
+    {
+      "id": 8459631,
+      "tasks": [
+        1,
+        2
+      ],
+      "last_confirmed_state": "queued",
+      "last_observed_at_utc": "2026-11-05T23:19:42.037203+00:00"
+    }
+  ]
 }

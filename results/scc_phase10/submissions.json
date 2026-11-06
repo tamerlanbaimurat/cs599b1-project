@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10D/10E first",
-  "status": "First Chinese run8459598 and96-checkpoint addon8459631 submitted; remaining matrix gated",
+  "status": "STOP: SSH authentication expired; first/addon current states unknown, jobs continue independently",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -150,7 +150,7 @@
         1
       ],
       "submitted_at_utc": "2026-11-05T23:14:29.900139+00:00",
-      "state": "submitted",
+      "state": "unknown_after_ssh_loss",
       "gpu_type": "L40S",
       "source_commit": "37a83a2",
       "script_sha256": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
@@ -159,7 +159,12 @@
         "lang": "zh",
         "seed": 0
       },
-      "qsub_stdout": "8459598"
+      "qsub_stdout": "8459598",
+      "last_observed_at_utc": "2026-11-05T23:19:42.037203+00:00",
+      "host": "scc-510.scc.bu.edu",
+      "start_at_et": "2026-11-05 18:16:54",
+      "last_confirmed_state": "running",
+      "remote_state_unknown_since_utc": "2026-11-05T23:43:15.592029+00:00"
     },
     {
       "kind": "addon",
@@ -171,11 +176,14 @@
         2
       ],
       "submitted_at_utc": "2026-11-05T23:15:23.454745+00:00",
-      "state": "submitted",
+      "state": "unknown_after_ssh_loss",
       "gpu_type": "L40S",
       "source_commit": "37a83a2",
       "script_sha256": "f61e6bae2213ba4d309e79d4d8c9ebe41d4b955a9f2c81197590cb3cd112033b",
-      "qsub_stdout": "8459631.1-2:1"
+      "qsub_stdout": "8459631.1-2:1",
+      "last_observed_at_utc": "2026-11-05T23:19:42.037203+00:00",
+      "last_confirmed_state": "queued",
+      "remote_state_unknown_since_utc": "2026-11-05T23:43:15.592029+00:00"
     }
   ],
   "last_socket_check": "Master4653 up on single BatchMode check for A1/A2 resume",
@@ -187,7 +195,7 @@
   },
   "local_tests": {
     "passed": 120,
-    "seconds": 24.82
+    "seconds": 39.88
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
@@ -195,9 +203,9 @@
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
   },
   "source_commit": "37a83a2",
-  "stopped_at_utc": "2026-11-05T22:50:40.657478+00:00",
-  "stop_reason": null,
-  "next_action": "Monitor first run and addon at approximately15-minute intervals; verify first timing/artifacts/adaptation and disk before remaining tasks",
+  "stopped_at_utc": "2026-11-05T23:43:15.592029+00:00",
+  "stop_reason": "Single scheduled BatchMode SSH call exited255: Permission denied(publickey,keyboard-interactive,hostbased); no remote retry",
+  "next_action": "Human ssh scc and login confirmation; then one socket check, inspect existing8459598/8459631 scheduler/accounting/receipts, never resubmit for SSH loss",
   "resumed_at_utc": "2026-11-05T23:09:28.846314+00:00",
   "frozen_end_check": {
     "eval_records": 122,
@@ -209,9 +217,9 @@
     "checked_at_utc": "2026-11-05T23:12:07.078494+00:00",
     "admission_inputs_unchanged_except_approved_parser": true
   },
-  "execution_stopped": false,
-  "stop_report": "results/scc_phase10/phase10c_stop.md",
-  "sync_status": "A1/A2 migration receipts and gate checkpoint synced; ready for first/addon submission",
+  "execution_stopped": true,
+  "stop_report": "results/scc_phase10/ssh_stop_A1_A2.md",
+  "sync_status": "Code/sidecars054f97b and jobs8459598/8459631 already synced; latest SSH STOP checkpoint local only until human login",
   "last_socket_check_utc": "2026-11-05T20:00:44.151741+00:00",
   "repair_decision": "R1+R1b+R1c",
   "repair_manifest": "data/manifests/gmmlu_zh_excluded_ids.json",
@@ -236,5 +244,7 @@
     "results/scc_phase10/a1_tie_robust.py": "1039ef15703e4bba4d07f0d267e88d5e2b9803c6b05087593bd3c3569609a4ce",
     "results/scc_phase10/a1_a2_analysis.qsub": "c023bb75031eb4fbaeab09a3b61db4af85ef16a247f24e6b503b062b1d4a36a1"
   },
-  "analysis_entrypoint": "results/scc_phase10/a1_a2_analysis.qsub"
+  "analysis_entrypoint": "results/scc_phase10/a1_a2_analysis.qsub",
+  "last_observed_at_utc": "2026-11-05T23:19:42.037203+00:00",
+  "next_poll_at_utc": "2026-11-05T23:34:42Z"
 }
