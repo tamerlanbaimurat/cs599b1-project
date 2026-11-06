@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | A3/A4 approved; first8459598 accepted, adaptation report-only. One socket check passed(master12374); no active Phase10 work. Disk preflight and A3 first approval precede tasks2–16; preserve admitted inputs and retry failures once |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | A3 first approval/disk pass; remaining8465128 tasks2–16 submitted22:02:33ET,tc2,L40S/bf16/eager. A4 seven hard STOPs only; adaptation report-only; one isolated retry if needed. Balanced preview after first6 plus addon;122 CPU tests pass |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -146,6 +146,13 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     docs/scc_executor_prompt_phase10e_decision.md. Balanced preview then final/tie analysis.
 
 ## 6. Results log
+- 2026-11-05 22:02 ET — **Remaining matrix8465128 tasks2–16 submitted**, tc2,
+  L40S/bf16/eager,omp4,2h,exclude501; audited range snapshot unchanged. A3 first approval
+  binds8459598 immutable completion receipt, disk33.535GB-required/3677.4GB-free,
+ 2617s scheduler/2584.09s CLI and unchanged admission d87fecfd. Frozen122/360/43
+  reverified; projected Phase10 GPU14.601h (10% allowance on remaining44min runs).
+  Job ID/phase recorded immediately on SCC and Mac; no first/addon work repeated.
+  A4 monitoring next; adaptation CPU reporting added outside admitted sources,122 tests pass.
 - 2026-11-05 21:58 ET — **16-run disk preflight passes.** Largest measured complete
   checkpoint261,988,810 bytes;64 checkpoints estimate16.767GB, required free33.535GB.
   Effective free3677.4GB (minimum pquota3677.4GB and filesystem4055.951GB).
@@ -878,6 +885,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Recorded A3 first approval with unchanged admission and disk/time/frozen evidence; submitted only remaining8465128.2–16 under A4, with immediate authoritative job-ID logging.
 - 2026-11-05 — Applied approved A3 report-only adaptation policy and exclusive A4 hard-STOP/retry rules in project memory; preserving immutable artifact receipts and all admitted inputs.
 - 2026-11-05 — Planner: resolved the Phase10E adaptation-gate STOP (A3) and reduced remaining hard STOPs (A4).
 - 2026-11-05 — Restored SSH/synced1b5b1c2, verified existing first/addon completions without resubmission; stopped on first Chinese step300 FLORES-zh adaptation failure and preserved all artifacts/accounting.

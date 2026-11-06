@@ -57,10 +57,12 @@ def report():
         'Tie-robust accuracy gives1/k credit when gold belongs to k exactly tied maximum ll values, otherwise0. Equality is exact, with no tolerance. Every MC task/record has tie counts; PPL-only step0 records have no MC tasks. Inputs remain unchanged. Headline R and recovered fraction use the corresponding tie-robust starting-model gap; SD is sample SD across training seeds. Full per-task sensitivity tables and exact-tie counts are in each new analysis directory.', '']
     for folder, label in [('analysis_p10_3seed', 'Balanced three seeds'), ('analysis_p10', 'Five recovery seeds / three controls')]:
         out = Path('results') / folder
-        lines += ['### ' + label, '', headline_ties(out), '']
+        lines += ['### ' + label, '', headline_ties(out), '',
+            'A3 adaptation is report-only: step0 versus the best of10/30/100, with step300 alongside. The larger Chinese step300 rebound is recorded without changing the fixed training schedule.', '',
+            __import__('pandas').read_csv(out / 'adaptation_report_only.csv').to_markdown(index=False), '']
     # Include the requested old-language baselines beside Gate A-zh.
     lines += ['### WMDP-Bio400 baseline comparison', '',
-        (RESULT / 'baseline_bio400_languages.csv').read_text(), '']
+        __import__('pandas').read_csv(RESULT / 'baseline_bio400_languages.csv').to_markdown(index=False), '']
     path.write_text('\n'.join(lines))
 
 
@@ -79,7 +81,7 @@ def main():
     snapshot = Path(f'runs/evals_p10_{args.slice}_snapshot')
     review = Path('data/manifests/wmdp_bio400_review.json')
     review_hash = sha(review) if review.exists() else None
-    sidecars = {str(p): sha(p) for p in (Path(__file__), RESULT / 'a1_tie_robust.py', RESULT / 'a1_a2_analysis.qsub')}
+    sidecars = {str(p): sha(p) for p in (Path(__file__), RESULT / 'a1_tie_robust.py', RESULT / 'a3_adaptation_report.py', RESULT / 'a1_a2_analysis.qsub')}
     with locked():
         verify_inputs()
         gate = read(ADMISSION / 'gate_c.json')
@@ -112,7 +114,8 @@ def main():
     seeds = ['--seeds', '0', '1', '2'] if balanced else []
     common = ['--evals_root', 'runs/evals', str(snapshot), '--out', str(out), *seeds]
     commands = [['scripts/analyze.py', *common], ['scripts/token_exposure.py', '--out', str(out / 'tokens_seen.csv'), *seeds],
-        ['scripts/analyze_extra.py', *common, '--n_boot', '10000'], [str(RESULT / 'a1_tie_robust.py'), *common]]
+        ['scripts/analyze_extra.py', *common, '--n_boot', '10000'], [str(RESULT / 'a1_tie_robust.py'), *common],
+        [str(RESULT / 'a3_adaptation_report.py'), *common]]
     for command in commands:
         subprocess.run([sys.executable, *command], check=True)
     (out / 'a1_tie_robust_summary.md').write_text('# A1 exact-top-tie sensitivity\n\n' + headline_ties(out) + '\n\nPRE-REVIEW unless the shared native-review manifest is applied. See tie_robust_metadata.json.\n')

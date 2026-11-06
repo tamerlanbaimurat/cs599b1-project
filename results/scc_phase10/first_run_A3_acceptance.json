@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "approved_under": "A3",
+  "decision_file": "docs/scc_executor_prompt_phase10e_decision.md",
+  "decision_sha256": "55f0d292b5be5a805b64fac860a37e1aa069c713bb24b1a3e7d90f7ac77f01d1",
+  "source_completion_receipt_sha256": "a913002b9b1cb608488f193e0138f852de6883300b3e4852765224cc9ef8bd20",
+  "job_id": "8459598",
+  "qacct_wall_seconds": 2617.0,
+  "full_wall_seconds": 2584.0897989220102,
+  "disk_sha256": "33f6b7f159b17780b498a4bc3aa262f33880cb25feb8079c4faf1204e606aee4",
+  "adaptation_policy": "Report-only; compare step0 to best of10/30/100 and report300 alongside; does not gate continuation",
+  "adaptation": {
+    "heldout_zh": {
+      "metric": "loss",
+      "step0": 3.3965419353985493,
+      "best_early_step": 100,
+      "best_early_value": 1.989546774501061,
+      "step300": 2.396177745055342,
+      "report_only_under": "A3"
+    },
+    "flores_zh": {
+      "metric": "ppl",
+      "step0": 65.75845963180346,
+      "best_early_step": 100,
+      "best_early_value": 55.43338590204931,
+      "step300": 132.4505537677774,
+      "report_only_under": "A3"
+    }
+  },
+  "projected_gpu_hours": 14.601111111111113,
+  "admission_sha256": "d87fecfd77e8637eaeb7ff152c2f1868a8a0af8c72524f86a73a5060bb46f50d",
+  "frozen_verified": {
+    "eval_records": 122,
+    "ft_folder_files": 360,
+    "result_files": 43
+  },
+  "approved_at_utc": "2026-11-06T03:02:32.969125+00:00"
+}

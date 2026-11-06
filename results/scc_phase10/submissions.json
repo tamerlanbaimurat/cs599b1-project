@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "phase": "10E first",
-  "status": "A3/A4 approved; first accepted; disk preflight and approval/submission pending",
+  "phase": "10E remaining",
+  "status": "A3 first approved; remaining8465128 tasks2\u201316 submitted; A4 monitor/retry policy active",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -236,6 +236,38 @@
           "completion_receipt": true
         }
       }
+    },
+    {
+      "kind": "matrix_remaining",
+      "phase": "10E remaining",
+      "id": 8465128,
+      "script": "runs/scc_submissions/p10_remaining.qsub",
+      "tasks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "submitted_at_utc": "2026-11-06T03:02:33.951846+00:00",
+      "state": "submitted",
+      "gpu_type": "L40S",
+      "source_commit": "c3b746e",
+      "script_sha256": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed",
+      "tc": 2,
+      "qsub_stdout": "8465128.2-16:1",
+      "decision_file": "docs/scc_executor_prompt_phase10e_decision.md",
+      "first_A3_approval_sha256": "22654dbc4d4f61fde1ca97c98d9e5f2b5809792d76fb85ec68d2c12c9127a232"
     }
   ],
   "last_socket_check": "Master12374 up; one BatchMode control check for A3/A4 resume",
@@ -246,8 +278,8 @@
     "result_files": 43
   },
   "local_tests": {
-    "passed": 120,
-    "seconds": 27.37
+    "passed": 122,
+    "seconds": 28.48
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
@@ -306,7 +338,7 @@
     "heldout_loss_falls": true,
     "flores_ppl_falls": false,
     "disk_preflight": "not reached after adaptation STOP",
-    "remaining_submitted": false,
+    "remaining_submitted": true,
     "accepted_under": "A3",
     "adaptation": "report-only: step0 vs best of10/30/100; step300 alongside"
   },
@@ -322,5 +354,12 @@
     "disk_preflight_fails",
     "task_wall_over_90_minutes"
   ],
-  "disk_preflight": "results/scc_phase10/disk_preflight.json"
+  "disk_preflight": "results/scc_phase10/disk_preflight.json",
+  "first_A3_approval": "results/scc_phase10/first_run_A3_acceptance.json",
+  "resource_progress_at_utc": "2026-11-06T03:02:33.951846+00:00",
+  "verified_targets": [
+    "matrix-0",
+    "addon-0",
+    "addon-1"
+  ]
 }
