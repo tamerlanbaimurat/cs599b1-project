@@ -172,3 +172,39 @@ def test_output_cannot_target_question_jsonl_or_original_tree(sheets):
         with pytest.raises(ValueError, match="outside the original input tree"):
             write_review_manifest(output, manifest, original)
         assert not output.exists()
+
+
+@pytest.mark.parametrize("contents", [
+    b'{"project": "unrelated", "keep": [1, 2]}\n',
+    b'[1, 2, 3]\n',
+    b'{"dropped_ids": []}\n',
+    b'{"schema_version": 99, "dropped_ids": [], "per_language": {}}\n',
+])
+def test_unrelated_output_target_survives_import_byte_for_byte(sheets, tmp_path, contents):
+    original, returned, _ = sheets
+    output = tmp_path / "unrelated.json"
+    output.write_bytes(contents)
+    result = invoke(original, returned, output)
+    assert result.returncode != 0 and "invalid review manifest" in result.stderr
+    assert output.read_bytes() == contents
+
+
+def test_supported_existing_manifest_can_be_replaced_without_losing_coverage(sheets, tmp_path):
+    original, returned, _ = sheets
+    output = tmp_path / "review.json"
+    manifest = build_review_manifest(original, returned)
+    write_review_manifest(output, manifest, original)
+    result = invoke(original, returned, output)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(output.read_text())["reviewed_languages"] == ["zh"]
+
+
+def test_legacy_manifest_coverage_is_preserved(sheets, tmp_path):
+    original, returned, _ = sheets
+    output = tmp_path / "review.json"
+    output.write_text(json.dumps({"dropped_ids": [], "per_language": {
+        "ru": {"reviewed_questions": 50, "garbled_questions": 0, "garbled_rate": 0}}, "meta": {}}))
+    previous = output.read_bytes()
+    result = invoke(original, returned, output)
+    assert result.returncode != 0 and "include previously imported languages" in result.stderr
+    assert output.read_bytes() == previous

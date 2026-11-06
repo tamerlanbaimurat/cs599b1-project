@@ -73,7 +73,9 @@ def test_analysis_filters_all_subset_tasks_before_accuracy_and_recovery(records,
     assert base.loc[SUBSET, "n"] == 4 and base.loc[SUBSET, "acc"] == .75
     assert not accuracy["review_applied"].any()
     assert "PRE-REVIEW" in (out / "report.md").read_text()
-    assert json.loads((out / "analysis_metadata.json").read_text())["review_applied"] is False
+    metadata = json.loads((out / "analysis_metadata.json").read_text())
+    assert metadata["review_applied"] is False and metadata["review_status"] == "none"
+    assert metadata["reviewed_languages"] == []
 
 
 @pytest.mark.parametrize("replacement, error", [("different", "mismatched paired IDs"), ("q1", "duplicate IDs")])
@@ -135,4 +137,7 @@ def test_chinese_only_review_filters_every_paired_subset_without_changing_inputs
     accuracy = pd.read_csv(out / "accuracy.csv")
     assert (accuracy[accuracy.task.str.startswith("wmdp_bio400")].n == 3).all()
     assert (accuracy[accuracy.task == "wmdp_bio"].n == 4).all()
+    metadata = json.loads((out / "analysis_metadata.json").read_text())
+    assert metadata["review_status"] == "partial" and metadata["reviewed_languages"] == ["zh"]
+    assert "Partial review (zh)" in (out / "report.md").read_text()
     assert all(p.read_bytes() == contents for p, contents in before.items())

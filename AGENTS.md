@@ -27,7 +27,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | analysis | recovery / fraction / original change, paired bootstrap, seed stats, plots | final8451657 exit0/failed0,156s;80 three-seed cells and5 plots independently checked2026-11-05; report results/scc_phase6/final_notes.md; pre-review |
 | precision | optional QLoRA / 8-bit base (`--quant 4bit`, bitsandbytes, CUDA) with RMU layers kept bf16 | code done 2026-11-03; CPU unit tests only — **first real run on a GPU must pass Gate Q** (docs/experiment_plan.md) |
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
-| review | translation review working copies and manifest importer | ready 2026-11-06; working copies ignored; strict50×5 validation;146 tests pass; human reviews underway |
+| review | translation review working copies and manifest importer | ready 2026-11-06; protected overwrite; typed no/partial/all-four status shared by analysis, tie summary and Figure2;157 tests pass; human reviews underway |
 | paper | abstract, two-figure Results, Methods, Limitations and Conclusion | ready 2026-11-06 in docs/paper_results_draft.md; reproducible Figure2 PDF/PNG; eight CSV comparisons checked; PRE-REVIEW; reviews underway |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
@@ -52,6 +52,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   teammate's Mac unless asked; keep the MPS/CPU code paths working (`--device auto`).
 - Precision variants never share folders: bf16 → `runs/ft`, `runs/evals`, `results/analysis`;
   4-bit → `runs/ft_q4`, `runs/evals_q4`, `results/analysis_q4` (8-bit: `_q8`).
+
+Coding style: Validate unknown inputs once at the owning boundary, then pass typed values
+inward. Inline one-off logic unless a helper makes the caller clearer. Prefer normal error
+propagation; catch an exception only when the caller can recover or give a more useful error.
 
 ## 5. Decisions & deviations (mention in the report)
 1. Extra Alpaca filters: language-specific tasks, code, outputs > 200 words (content must survive
@@ -94,6 +98,11 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     selected language needs50 IDs×5 complete field verdicts; minor/garbled need notes.
     Chinese completion and all-four translation completion are separate manifest flags.
     Any garbled field shares its dropped ID across paired Bio400 tasks, never full Bio.
+    **Review-status patch2026-11-06:** existing output targets must be supported Bio400
+    review manifests before replacement; prior language coverage is retained. Analysis
+    parses typed status once (none/partial/complete); tie summaries and Figure2 consume
+    persisted status. Chinese-only is Partial review (zh), not all-four completion.
+    Historical applied booleans/legacy question counts cannot certify full review.
 11. Final baselines and all 24 runs use one GPU type (L40S) and `--attn eager`. The same model's
     MMLU-rest differed by 0.4 pp across three GPU types. SCC resource is `gpu_type=L40S`.
     First full run measured41m17s scheduler /40m45s CLI, peak27.78/43.87GiB allocated/reserved.
@@ -115,7 +124,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     Separate balanced5-language/3-seed and all-seed analyses; metric-specific seed counts,
     hierarchical paired-question/independent-language-seed bootstrap and Holm adjustment.
     Shared native-review dropped IDs affect all400-item languages, never full English Bio.
-    Until the zh review is complete, label new results pre-review. Original STOP rules are
+    Until all four translation reviews are complete, show no/partial review status. Original STOP rules are
     historical; approved A4 below is the exclusive remaining hard-STOP policy.
     **R1 approved2026-11-05:** exclude237 high_school_world_history IDs from all Chinese
     Global-MMLU tasks; rest1k988/full13,805, college-bio144/virology166. Keep100%
@@ -157,6 +166,15 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     hashes match; final handoff results/scc_phase10/final_notes.md remains PRE-REVIEW.
 
 ## 6. Results log
+- 2026-11-06 — **Review overwrite/status patch:** supported Bio400 v2/legacy targets
+ validated before overwrite; unrelated JSON retained byte-for-byte and language coverage
+ preserved. Analysis emits typed no/partial/all-four status; Chinese-only says Partial
+ review (zh). Tie summaries and Figure2 consume persisted status; removed free-text review
+ declaration. Published pre-review PNG reproduces pixel-identically in /private/tmp;
+ verified figures/numbers and real sheets untouched. Handoff points to the review guide;
+ conclusion uses Recovery differed across the five training conditions. Coding convention
+ recorded in §4. Temporary-fixture focused tests39 pass; full uv run pytest157/157 pass(39.36s);
+ local commit on scc-bringup; no SCC work, real review import or main changes.
 - 2026-11-06 — **Two-figure paper revision ready.** Added reproducible
  scripts/paper/plot_matched_language.py and new docs/figures/paper_v2 PDF/PNG:
  four matched-language-versus-English contrasts at30/300, five seeds, hierarchical95%
@@ -1020,6 +1038,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-06 — Guarded existing review-manifest targets; centralized typed review coverage through analysis/tie summary/Figure2; updated workflow pointers and conclusion; added temporary-fixture regressions and coding conventions.
 - 2026-11-06 — Revised the paper around full-English recovery and new matched-language Figure2; added reproducible PDF/PNG script, abstract/conclusion, appendix and exact review refresh tags; 146 tests pass; reviewed/staged the intended source/test/doc/figure files for authorized branch publication.
 - 2026-11-06 — Drafted paper Results/Methods/Limitations with CSV-verified tables, hierarchical tests, two figure captions and post-review refresh list; local documentation only, no commit/push.
 - 2026-11-06 — Prepared blank zh working copy and strict manifest-only review importer; added completion/provenance handling,field validation,regressions and local review guide;146 tests; no frozen edits or commit/push.

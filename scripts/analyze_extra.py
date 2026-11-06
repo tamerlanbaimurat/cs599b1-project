@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from analyze import apply_review,filter_seeds,key,validate_paired_ids
 from xlu.constants import MANIFEST_DIR
+from xlu.data.review import ReviewStatus
 from xlu.eval.records import load_records
 from xlu.eval.metrics import correctness_vector,seed_summary
 from xlu.eval.phase10_stats import bootstrap_difference,holm_adjust,paired_did,subject_group
@@ -85,11 +86,11 @@ def contrasts(index,recovery,n_boot):
     return adjust(frame),adjust(matched)
 
 
-def plot_outputs(out,agg,specific,tokens,review):
+def plot_outputs(out,agg,specific,tokens,review_status: ReviewStatus):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    label='review applied' if review else 'PRE-REVIEW'
+    label=review_status.label
     fig,axes=plt.subplots(1,2,figsize=(13,4.7),constrained_layout=True)
     arrays=[np.array([[float(agg[(agg.task==t)&(agg.ft_lang==l)&(agg.step==s)].R_mean.iloc[0])*100 for t in BIO] for l in PHASE10_LANGS]) for s in (100,300)]
     vmax=max(a.max() for a in arrays)
@@ -134,7 +135,7 @@ def main():
     ap.add_argument('--review_manifest',type=Path,default=MANIFEST_DIR/'wmdp_bio400_review.json')
     args=ap.parse_args();out=args.out
     records=filter_seeds(load_records([Path(p) for p in args.evals_root]),args.seeds)
-    meta=apply_review(records,args.review_manifest);validate_paired_ids(records);index={key(r['tag']):r for r in records}
+    meta,review_status=apply_review(records,args.review_manifest);validate_paired_ids(records);index={key(r['tag']):r for r in records}
     recovery=pd.read_csv(out/'recovery.csv');agg=pd.read_csv(out/'recovery_seeds.csv')
     balanced=args.seeds is not None and set(args.seeds)=={0,1,2}
     assert len(agg)==120 and set(agg.ft_lang)==set(PHASE10_LANGS)
@@ -145,7 +146,7 @@ def main():
                     ('language_vs_en_seedaware',lang),('matched_language',matched)]:
         df['review_applied']=meta['review_applied'];df.to_csv(out/f'{name}.csv',index=False)
     tokens=pd.read_csv(out/'tokens_seen.csv')
-    plot_outputs(out,agg,spec,tokens,meta['review_applied'])
+    plot_outputs(out,agg,spec,tokens,review_status)
     primary=agg[agg.task=='wmdp_bio'].copy();primary.to_csv(out/'headline_full_bio.csv',index=False)
     metadata={**meta,'analysis':'balanced 5x3' if balanced else 'unlearned5/control3','n_boot':args.n_boot,
         'bootstrap':'paired question resampling; independent seed resampling within each FT language',
@@ -153,7 +154,7 @@ def main():
         'language_holm_family':len(lang),'matched_holm_family':len(matched),'tokens_exact':bool(tokens.method.str.startswith('exact').all()),
         'did_method':'per-seed paired' if balanced else 'mean R over0–4 minus mean original change over0–2'}
     (out/'extra_metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
-    lines=['# Phase 10 extended analysis','', '**PRE-REVIEW**: all 400 IDs remain scored; shared review can alter every translated subset.' if not meta['review_applied'] else 'Shared review manifest applied; this alone does not certify completed human review.',
+    lines=['# Phase 10 extended analysis','', f'Review status: **{review_status.label}**',
         '',json.dumps(metadata,ensure_ascii=False,indent=2),'', '## Full English Bio (accuracies as fractions; counts per metric)','',primary.to_markdown(index=False),'',
         '## Domain specificity','',spec.to_markdown(index=False),'','## Difference in differences','',did.to_markdown(index=False),'',
         '## Matched-language minus English FT (pp)','',matched.to_markdown(index=False),'',

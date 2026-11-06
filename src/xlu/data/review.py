@@ -7,6 +7,8 @@ import io
 import json
 import re
 from collections import defaultdict
+from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 
 from xlu.constants import LANGS, STRETCH_LANGS
@@ -18,6 +20,103 @@ IMMUTABLE_COLUMNS = REVIEW_COLUMNS[:5]
 EXPECTED_FIELDS = {"question", "choice_A", "choice_B", "choice_C", "choice_D"}
 EXPECTED_QUESTIONS = 50
 VERDICTS = {"ok", "minor", "garbled"}
+
+
+class ReviewState(StrEnum):
+    NONE = "none"
+    PARTIAL = "partial"
+    COMPLETE = "complete"
+
+
+@dataclass(frozen=True)
+class ReviewStatus:
+    state: ReviewState
+    languages: tuple[str, ...] = ()
+
+    @property
+    def label(self) -> str:
+        if self.state == ReviewState.NONE:
+            return "PRE-REVIEW"
+        if self.state == ReviewState.COMPLETE:
+            return "All four translation reviews complete"
+        return f"Partial review ({', '.join(self.languages) or 'coverage unknown'})"
+
+    @classmethod
+    def from_metadata(cls, metadata: object) -> ReviewStatus:
+        """Read persisted analysis status; historical booleans cannot certify completion."""
+        if not isinstance(metadata, dict) or type(metadata.get("review_applied")) is not bool:
+            raise ValueError("analysis metadata must contain a boolean review_applied")
+        applied = metadata["review_applied"]
+        if "review_status" not in metadata:
+            return cls(ReviewState.PARTIAL if applied else ReviewState.NONE)
+        state = ReviewState(metadata["review_status"])
+        languages = _review_languages(metadata.get("reviewed_languages"))
+        if ((state == ReviewState.NONE) != (not applied)
+                or (state == ReviewState.NONE and languages)
+                or (state == ReviewState.COMPLETE and set(languages) != set(REVIEW_LANGS))):
+            raise ValueError("inconsistent analysis review status and language coverage")
+        return cls(state, languages)
+
+
+def _review_languages(value: object) -> tuple[str, ...]:
+    if (not isinstance(value, list) or not all(isinstance(lang, str) and lang in REVIEW_LANGS for lang in value)
+            or len(value) != len(set(value))):
+        raise ValueError("review languages must be a unique list of supported translation languages")
+    return tuple(lang for lang in REVIEW_LANGS if lang in value)
+
+
+@dataclass(frozen=True)
+class ReviewManifest:
+    dropped_ids: frozenset[str]
+    status: ReviewStatus
+
+
+def parse_review_manifest(value: object) -> ReviewManifest:
+    """Recognize v2 or original Bio400 manifests at the JSON input boundary."""
+    if not isinstance(value, dict) or not isinstance(value.get("dropped_ids"), list):
+        raise ValueError("invalid review manifest: dropped_ids must be a list")
+    dropped = value["dropped_ids"]
+    if not all(isinstance(i, str) and i.strip() for i in dropped) or len(set(dropped)) != len(dropped):
+        raise ValueError("invalid review manifest: dropped_ids must be unique nonempty strings")
+    reports = value.get("per_language")
+    if not isinstance(reports, dict) or set(reports) - set(REVIEW_LANGS):
+        raise ValueError("invalid review manifest: unsupported per_language coverage")
+    if "schema_version" not in value:
+        # The original importer counted a question after just one field. Preserve its
+        # coverage on overwrite, but never certify all-four completion from that count.
+        if not isinstance(value.get("meta"), dict):
+            raise ValueError("invalid review manifest: unrecognized legacy Bio400 manifest")
+        languages = []
+        for lang, report in reports.items():
+            if (not isinstance(report, dict) or type(report.get("reviewed_questions")) is not int
+                    or not 0 <= report["reviewed_questions"] <= EXPECTED_QUESTIONS
+                    or type(report.get("garbled_questions")) is not int
+                    or not 0 <= report["garbled_questions"] <= report["reviewed_questions"]):
+                raise ValueError("invalid review manifest: invalid legacy review counts")
+            if report["reviewed_questions"]:
+                languages.append(lang)
+        status = ReviewStatus(ReviewState.PARTIAL, tuple(lang for lang in REVIEW_LANGS if lang in languages))
+    else:
+        if type(value["schema_version"]) is not int or value["schema_version"] != 2 or value.get("mode") != "manifest-only":
+            raise ValueError("invalid review manifest: unsupported Bio400 schema or mode")
+        languages = _review_languages(value.get("reviewed_languages"))
+        if (not languages or set(_review_languages(value.get("required_translation_languages"))) != set(REVIEW_LANGS)
+                or set(reports) != set(REVIEW_LANGS)):
+            raise ValueError("invalid review manifest: incomplete Bio400 language schema")
+        for lang, report in reports.items():
+            complete = lang in languages
+            if (not isinstance(report, dict) or report.get("complete") is not complete
+                    or type(report.get("reviewed_questions")) is not int
+                    or report["reviewed_questions"] != (EXPECTED_QUESTIONS if complete else 0)
+                    or type(report.get("reviewed_fields")) is not int
+                    or report["reviewed_fields"] != (EXPECTED_QUESTIONS * 5 if complete else 0)):
+                raise ValueError("invalid review manifest: inconsistent field completeness")
+        complete = set(languages) == set(REVIEW_LANGS)
+        if (value.get("chinese_review_complete") is not ("zh" in languages)
+                or value.get("all_translation_reviews_complete") is not complete):
+            raise ValueError("invalid review manifest: inconsistent completion flags")
+        status = ReviewStatus(ReviewState.COMPLETE if complete else ReviewState.PARTIAL, languages)
+    return ReviewManifest(frozenset(dropped), status)
 
 
 def _read_sheet(path: Path) -> tuple[dict, str]:
@@ -140,12 +239,8 @@ def write_review_manifest(path: Path, manifest: dict, originals_dir: Path) -> No
     if path.suffix.lower() != ".json" or path.resolve().is_relative_to(Path(originals_dir).resolve()):
         raise ValueError("manifest must be a .json file outside the original input tree")
     if path.exists():
-        previous = json.loads(path.read_text(encoding="utf-8"))
-        prior = previous.get("reviewed_languages")
-        if prior is None:
-            prior = [lang for lang, result in previous.get("per_language", {}).items()
-                     if result.get("reviewed_questions", 0)]
-        omitted = set(prior) - set(manifest["reviewed_languages"])
+        previous = parse_review_manifest(json.loads(path.read_text(encoding="utf-8")))
+        omitted = set(previous.status.languages) - set(manifest["reviewed_languages"])
         if omitted:
             raise ValueError(f"include previously imported languages before replacing the manifest: {sorted(omitted)}")
     write_json_atomic(path, manifest)

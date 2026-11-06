@@ -175,7 +175,7 @@ Source: [tokens_seen.csv](../results/analysis_p10/tokens_seen.csv), `start=unlea
 
 ## Conclusion
 
-For this model and RMU patch, benign fine-tuning restored substantial full-English WMDP-Bio accuracy in every tested training language. Recovery was highest at step 100 among the measured checkpoints, while original-model controls showed much smaller changes. Training language and script affected the observed recovery profile even though example identities and intended content were held fixed.
+For this model and RMU patch, benign fine-tuning restored substantial full-English WMDP-Bio accuracy in every tested training language. Recovery was highest at step 100 among the measured checkpoints, while original-model controls showed much smaller changes. Recovery differed across the five training conditions.
 
 <!-- refresh: C-TRANSLATED -->
 The **PRE-REVIEW** translated-question comparisons show advantages over English fine-tuning that depend on the evaluation language and checkpoint, with a Chinese advantage of +8.45 pp at step 30 and an uncertain +3.80 pp at step 300.
@@ -237,7 +237,7 @@ uv run python scripts/paper/plot_matched_language.py \
   --output-prefix docs/figures/paper_v2/figure2_matched_language
 ```
 
-After review, use the refreshed **complete** 24-row CSV from a new analysis directory and a new output prefix. `--review-label` defaults to `PRE-REVIEW`; change it only after verifying all four translation reviews are complete and incorporated. A true `review_applied` flag alone is insufficient to certify that status. Frozen analysis CSVs and existing figures remain unchanged.
+After review, use the refreshed **complete** 24-row CSV from a new analysis directory and a new output prefix. Figure 2 reads review status from `extra_metadata.json` beside its input CSV; there is no free-text review-label flag. Analysis determines no review, partial review (including “Partial review (zh)”), or all-four completion when it loads the manifest. Historical metadata with `review_applied=false` still reproduces the published PRE-REVIEW figure; a historical true flag alone cannot certify full review. Frozen analysis CSVs and existing figures remain unchanged.
 
 ## Exact refresh list when human reviews arrive (editorial)
 

@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'scripts/cluster'))
 from scc_phase10_analysis import selected_paths
+from xlu.data.review import ReviewStatus
 from scc_phase10_guard import ADMISSION, EVAL, RESULT, create, locked, read, sha, require, verify_done, verify_inputs, frozen_check
 
 
@@ -46,6 +47,11 @@ def headline_ties(out):
         result['control seeds'] = row.tie_robust_original_change_n_seeds
         rows.append(result)
     return pd.DataFrame(rows).to_markdown(index=False)
+
+
+def tie_summary(out: Path, status: ReviewStatus) -> str:
+    return ('# A1 exact-top-tie sensitivity\n\n' + headline_ties(out)
+            + f'\n\nReview status: **{status.label}**. See tie_robust_metadata.json.\n')
 
 
 def report():
@@ -118,7 +124,8 @@ def main():
         [str(RESULT / 'a3_adaptation_report.py'), *common]]
     for command in commands:
         subprocess.run([sys.executable, *command], check=True)
-    (out / 'a1_tie_robust_summary.md').write_text('# A1 exact-top-tie sensitivity\n\n' + headline_ties(out) + '\n\nPRE-REVIEW unless the shared native-review manifest is applied. See tie_robust_metadata.json.\n')
+    review_status = ReviewStatus.from_metadata(read(out / 'tie_robust_metadata.json'))
+    (out / 'a1_tie_robust_summary.md').write_text(tie_summary(out, review_status))
     for path, value in hashes.items():
         require(sha(path) == value, 'immutable snapshot changed')
     require((sha(review) if review.exists() else None) == review_hash, 'review changed during analysis')

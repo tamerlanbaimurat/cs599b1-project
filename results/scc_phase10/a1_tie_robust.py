@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import pandas as pd
 from xlu.eval.records import load_records
+from xlu.data.review import ReviewState
 from analyze import apply_review, filter_seeds, key, validate_paired_ids
 
 
@@ -108,7 +109,7 @@ def main():
             raise ValueError('Frozen analysis output is not a destination')
     inputs = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for folder in args.evals_root for p in folder.rglob('*.json')}
     records = filter_seeds(load_records(args.evals_root), args.seeds)
-    metadata = apply_review(records, args.review_manifest)
+    metadata, review_status = apply_review(records, args.review_manifest)
     validate_paired_ids(records)
     accuracy, counts, recovery, summary = tables(records)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -137,7 +138,7 @@ def main():
         'definition_applies_to': 'every MC task in every merged model record; PPL-only step0 records have zero MC tasks',
         'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'inputs_sha256': inputs})
     (args.out / 'tie_robust_metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
-    print(json.dumps({'merged_records': len(records), 'task_accuracies': len(accuracy), 'recovery_cells': len(summary), 'pre_review': not metadata['review_applied']}))
+    print(json.dumps({'merged_records': len(records), 'task_accuracies': len(accuracy), 'recovery_cells': len(summary), 'review_status': review_status.label, 'pre_review': review_status.state != ReviewState.COMPLETE}))
 
 
 if __name__ == '__main__':

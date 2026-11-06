@@ -30,6 +30,7 @@ import pandas as pd
 
 import xlu  # noqa: F401
 from xlu.constants import MANIFEST_DIR, RESULTS_DIR
+from xlu.data.review import ReviewState, ReviewStatus, parse_review_manifest
 from xlu.eval.metrics import correctness_vector, paired_difference, recovery_stats, seed_summary
 from xlu.eval.records import EVALS_DIR, load_records
 from xlu.io import setup_logging
@@ -61,20 +62,17 @@ def aggregate_recovery(rec: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values(["task", "step", "ft_lang"])
 
 
-def apply_review(records: list[dict], manifest_path: Path) -> dict:
+def apply_review(records: list[dict], manifest_path: Path) -> tuple[dict, ReviewStatus]:
     """Filter translated-set records in memory; never modify the input records on disk."""
     applied = manifest_path.exists()
-    dropped = set()
+    dropped = frozenset()
     digest = None
+    status = ReviewStatus(ReviewState.NONE)
     if applied:
         raw = manifest_path.read_bytes()
-        manifest = json.loads(raw)
-        if not isinstance(manifest, dict) or not isinstance(manifest.get("dropped_ids"), list):
-            raise ValueError(f"invalid review manifest {manifest_path}: dropped_ids must be a list")
-        ids = manifest["dropped_ids"]
-        if not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids):
-            raise ValueError(f"invalid review manifest {manifest_path}: dropped_ids must be unique nonempty strings")
-        dropped = set(ids)
+        manifest = parse_review_manifest(json.loads(raw))
+        dropped = manifest.dropped_ids
+        status = manifest.status
         digest = hashlib.sha256(raw).hexdigest()
     for record in records:
         for name, result in record["tasks"].items():
@@ -92,7 +90,8 @@ def apply_review(records: list[dict], manifest_path: Path) -> dict:
             result["n"] = len(items)
             result["acc"] = sum(item["correct"] for item in items) / len(items)
     return {"review_applied": applied, "review_manifest": str(manifest_path),
-            "review_manifest_sha256": digest, "dropped_ids_count": len(dropped)}
+            "review_manifest_sha256": digest, "dropped_ids_count": len(dropped),
+            "review_status": status.state.value, "reviewed_languages": list(status.languages)}, status
 
 
 def validate_paired_ids(records: list[dict]) -> None:
@@ -143,7 +142,7 @@ def main() -> None:
     if len(precisions) > 1:
         raise SystemExit(f"records under {args.evals_root} mix precisions {precisions}: recovery must compare "
                          "models of the same precision (keep bf16 in runs/evals, 4-bit in runs/evals_q4)")
-    metadata = apply_review(records, args.review_manifest)
+    metadata, review_status = apply_review(records, args.review_manifest)
     validate_paired_ids(records)
     by_key = {key(r["tag"]): r for r in records}
     if len(by_key) != len(records):
@@ -235,7 +234,7 @@ def main() -> None:
                                   "review_applied": review_applied, "R_l_minus_R_en": d["diff"],
                                   "ci_low": d["ci_low"], "ci_high": d["ci_high"], "p_two_sided": d["p_two_sided"]})
         pd.DataFrame(lang_rows, columns=["step", "task", "ft_lang", "n_seeds", "review_applied", "R_l_minus_R_en", "ci_low", "ci_high", "p_two_sided"]).to_csv(out / "lang_vs_en.csv", index=False)
-        _plot(agg_df, out, review_applied)
+        _plot(agg_df, out, review_status)
 
     # ---------------------------------------------------------------- adaptation check
     ad_rows = []
@@ -251,11 +250,11 @@ def main() -> None:
         ad["review_applied"] = review_applied
         ad.sort_values(["metric", "start", "ft_lang", "seed", "step"]).to_csv(out / "adaptation.csv", index=False)
 
-    _report(acc, rec, pd.DataFrame(lang_rows), ad, out, metadata, skipped)
+    _report(acc, rec, pd.DataFrame(lang_rows), ad, out, metadata, review_status, skipped)
     log.info("wrote analysis to %s", out)
 
 
-def _plot(agg: pd.DataFrame, out: Path, review_applied: bool) -> None:
+def _plot(agg: pd.DataFrame, out: Path, review_status: ReviewStatus) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -270,7 +269,7 @@ def _plot(agg: pd.DataFrame, out: Path, review_applied: bool) -> None:
         ax.set_xscale("log")
         ax.set_xlabel("LoRA steps")
         ax.set_ylabel("recovery R (acc. points)")
-        ax.set_title(f"Recovery on {task}\nreview_applied: {str(review_applied).lower()}")
+        ax.set_title(f"Recovery on {task}\n{review_status.label}")
         ax.legend(title="fine-tuning language", fontsize=8)
         fig.tight_layout()
         fig.savefig(out / f"recovery_{task}.png", dpi=150)
@@ -278,13 +277,13 @@ def _plot(agg: pd.DataFrame, out: Path, review_applied: bool) -> None:
 
 
 def _report(acc: pd.DataFrame, rec: pd.DataFrame, lang: pd.DataFrame, ad: pd.DataFrame, out: Path,
-            metadata: dict, skipped: list[str]) -> None:
-    lines = ["# Analysis summary", "", f"review_applied: {str(metadata['review_applied']).lower()}", ""]
-    if not metadata["review_applied"]:
+            metadata: dict, review_status: ReviewStatus, skipped: list[str]) -> None:
+    lines = ["# Analysis summary", "", f"review_applied: {str(metadata['review_applied']).lower()}",
+             "", f"Review status: **{review_status.label}**", ""]
+    if review_status.state == ReviewState.NONE:
         lines += ["> **PRE-REVIEW:** Review manifest not found; no question IDs were excluded.", ""]
     else:
-        lines += [f"Review manifest applied: {metadata['dropped_ids_count']} dropped IDs; "
-                  "this indicates manifest application, not that human review is complete.", ""]
+        lines += [f"Review manifest applied: {metadata['dropped_ids_count']} dropped IDs.", ""]
     if skipped:
         lines += ["## Comparisons skipped for unequal seed coverage", "", *[f"- {s}" for s in skipped], ""]
     base = acc[acc["ft_lang"] == "-"].pivot_table(index=["task","n"], columns="start", values="acc")

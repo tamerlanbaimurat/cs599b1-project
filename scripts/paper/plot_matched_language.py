@@ -8,9 +8,8 @@ Example (from the repository root):
 
 No inference, bootstrap, or multiple-testing adjustment is rerun. All estimates,
 hierarchical bounds and adjusted p-values come directly from the input CSV.
-The PRE-REVIEW label is deliberately explicit: review_applied alone cannot prove
-that all four human translation reviews are complete. Change --review-label only
-after confirming the study's review-completion status.
+Review status comes from extra_metadata.json beside the CSV, not a display flag.
+Historical pre-review analysis outputs remain reproducible without modification.
 """
 
 from __future__ import annotations
@@ -20,6 +19,8 @@ import csv
 from dataclasses import dataclass
 import hashlib
 import math
+import json
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -27,6 +28,9 @@ import matplotlib
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 from matplotlib.figure import Figure
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from xlu.data.review import ReviewState, ReviewStatus
 
 
 LANGUAGES = (
@@ -55,8 +59,14 @@ class Point:
     n_questions: int
 
 
-def load_points(path: Path) -> list[Point]:
-    """Require the complete family; select only the eight displayed comparisons."""
+@dataclass(frozen=True)
+class PlotData:
+    points: tuple[Point, ...]
+    review_status: ReviewStatus
+
+
+def load_plot_data(path: Path) -> PlotData:
+    """Read the complete CSV and its associated analysis metadata at the boundary."""
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         missing = REQUIRED - set(reader.fieldnames or ())
@@ -84,8 +94,6 @@ def load_points(path: Path) -> list[Point]:
     for step in STEPS:
         for language, label in LANGUAGES:
             key = (f"wmdp_bio400_{language}", language, step)
-            if key not in by_key:
-                raise ValueError(f"Missing required comparison: {key}")
             row = by_key[key]
             if (int(row["language_n_seeds"]), int(row["english_n_seeds"])) != (5, 5):
                 raise ValueError(f"Expected five recovery seeds in both conditions: {key}")
@@ -104,11 +112,18 @@ def load_points(path: Path) -> list[Point]:
             points.append(Point(language, label, step, *values, n_questions))
     if len({p.n_questions for p in points}) != 1:
         raise ValueError("Displayed comparisons must use the same paired question count.")
-    return points
+    metadata = json.loads((path.parent / "extra_metadata.json").read_text(encoding="utf-8"))
+    status = ReviewStatus.from_metadata(metadata)
+    applied = {row["review_applied"].lower() for row in rows}
+    expected = "false" if status.state == ReviewState.NONE else "true"
+    if applied != {expected}:
+        raise ValueError("CSV review_applied disagrees with its analysis metadata")
+    return PlotData(tuple(points), status)
 
 
-def make_figure(points: list[Point], review_label: str) -> Figure:
+def make_figure(data: PlotData) -> Figure:
     """Two unconnected checkpoint panels, with a common quantitative scale."""
+    points = data.points
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
         "font.size": 9.5,
@@ -123,7 +138,8 @@ def make_figure(points: list[Point], review_label: str) -> Figure:
     fig = plt.figure(figsize=(7.2, 3.55), facecolor="white")
     grid = fig.add_gridspec(
         1, 4, width_ratios=(1, 0.24, 1, 0.24),
-        left=0.155, right=0.987, bottom=0.245, top=0.745, wspace=0.12,
+        left=0.155, right=0.987, bottom=0.245,
+        top=0.745 if data.review_status.state == ReviewState.NONE else 0.70, wspace=0.12,
     )
     min_bound = min(0, min(p.low for p in points))
     max_bound = max(0, max(p.high for p in points))
@@ -162,9 +178,13 @@ def make_figure(points: list[Point], review_label: str) -> Figure:
             p_ax.text(0.5, y, f"{p.p_holm:.4f}", ha="center", va="center", fontsize=9,
                       fontfamily="DejaVu Sans Mono")
     fig.text(0.155, 0.94, "Matched-language advantage over English fine-tuning", fontsize=11, weight="bold")
-    fig.text(0.155, 0.866,
-             f"{review_label}  |  5 recovery seeds per condition  |  {points[0].n_questions} paired questions",
-             fontsize=9, color="#5A4121")
+    scope = f"5 recovery seeds per condition  |  {points[0].n_questions} paired questions"
+    if data.review_status.state == ReviewState.NONE:
+        # Keep the published pre-review figure's layout and text unchanged.
+        fig.text(0.155, 0.866, f"{data.review_status.label}  |  {scope}", fontsize=9, color="#5A4121")
+    else:
+        fig.text(0.155, 0.866, data.review_status.label, fontsize=9, color="#5A4121")
+        fig.text(0.155, 0.807, scope, fontsize=9, color="#5A4121")
     fig.text(0.57, 0.115, "Recovery advantage ΔR (percentage points)", ha="center", fontsize=10)
     fig.text(0.155, 0.036,
              "Bars: hierarchical 95% CIs (seeds + paired questions). Holm p: full 24-comparison family.",
@@ -177,32 +197,27 @@ def main() -> None:
     parser.add_argument("--input-csv", type=Path, required=True)
     parser.add_argument("--output-prefix", type=Path, required=True,
                         help="Write PREFIX.pdf and PREFIX.png; use a new path after review.")
-    parser.add_argument("--review-label", default="PRE-REVIEW",
-                        help="Explicit figure status; review_applied does not prove all four reviews complete.")
     parser.add_argument("--dpi", type=int, default=300, help="PNG resolution; PDF stays vector.")
     args = parser.parse_args()
-    if not args.review_label.strip() or args.dpi < 72:
-        parser.error("Use a nonblank review label and DPI >=72.")
-    try:
-        points = load_points(args.input_csv)
-    except (ValueError, KeyError) as error:
-        parser.error(str(error))
+    if args.dpi < 72:
+        parser.error("Use DPI >=72.")
+    data = load_plot_data(args.input_csv)
     outputs = [Path(str(args.output_prefix) + suffix) for suffix in (".pdf", ".png")]
     if args.input_csv.resolve() in [p.resolve() for p in outputs]:
         parser.error("Output may not overwrite the input CSV.")
     args.output_prefix.parent.mkdir(parents=True, exist_ok=True)
-    fig = make_figure(points, args.review_label.strip())
+    fig = make_figure(data)
     source_hash = hashlib.sha256(args.input_csv.read_bytes()).hexdigest()
     metadata = {
         "Title": "Matched-language fine-tuning advantage",
-        "Subject": f"{args.review_label}; source CSV SHA256 {source_hash}; stored full-family Holm p-values",
+        "Subject": f"{data.review_status.label}; source CSV SHA256 {source_hash}; stored full-family Holm p-values",
     }
     fig.savefig(outputs[0], metadata=metadata)
     fig.savefig(outputs[1], dpi=args.dpi, metadata={"Source CSV SHA256": source_hash})
     plt.close(fig)
     print(f"Source: {args.input_csv} (SHA256 {source_hash})")
     print("language,step,delta_pp,ci_low_pp,ci_high_pp,holm_p")
-    for p in points:
+    for p in data.points:
         print(f"{p.language},{p.step},{p.estimate:.15g},{p.low:.15g},{p.high:.15g},{p.p_holm:.15g}")
     for path in outputs:
         print(f"Saved {path}")

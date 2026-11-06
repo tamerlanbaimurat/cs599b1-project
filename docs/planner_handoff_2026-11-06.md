@@ -141,15 +141,13 @@ identical content.
 
 **Human work, blocking the "pre-review" label:**
 
-- Native-speaker review of 50 questions per language. The sheets are
-  `data/eval/wmdp_bio400/review_{ru,uz_latn,uz_cyrl,zh}.csv` — 250 rows each (50 questions ×
-  question + 4 choices), all still empty. A reviewer marks whether each translation is usable.
-- Then `uv run python scripts/apply_review.py` **on the Mac, never on SCC**, which writes
-  `data/manifests/wmdp_bio400_review.json`. `analyze.py` drops those IDs in memory and
-  recomputes acc/n, so no evaluation is rerun. **`apply_review.py` will skip the Chinese sheet
-  as written**: it iterates `xlu.constants.LANGS`, which is `("en", "ru", "uz_latn",
-  "uz_cyrl")`, while `zh` sits in `STRETCH_LANGS`. Have the executor extend it (and its tests)
-  before the review is applied.
+- Human reviews are underway. Follow the current [translation-review workflow](translation_review.md)
+  for reviewer working copies, the exact import commands, and completion semantics.
+  Keep original sheets and question JSONLs unchanged. The manifest-only importer now
+  includes Chinese and requires all five field verdicts for every sampled question.
+  Chinese-only completion is partial review; all four completed languages are needed
+  for full review status. Filtering applies to all paired Bio400 subsets at analysis time,
+  so no GPU evaluation is repeated.
 - Commit the manifest (manifests are the one thing under `data/` that may be committed), then
   have the executor re-run the CPU analyses so the numbers lose the PRE-REVIEW label.
 - Decide whether to push `scc-bringup` / open a PR.

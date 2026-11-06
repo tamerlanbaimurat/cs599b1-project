@@ -65,12 +65,23 @@ Omitting `--langs` discovers the available canonical translation-sheet filenames
 explicit list is useful when other working copies are still incomplete. Replacing an
 existing manifest requires including every previously imported language again, so a
 later import cannot silently discard an earlier Chinese review or its shared exclusions.
+The target must be new or a recognized Bio400 review manifest (current v2 or the original
+legacy format). An unrelated existing JSON file is rejected without changing its bytes.
 
 The manifest and CLI distinguish `chinese_review_complete` from
 `all_translation_reviews_complete`. The latter becomes true only when valid completed
 reviews for **ru, uz_latn, uz_cyrl and zh** are included. Chinese-only completion does not
 clear the other languages' pre-review status. Analysis metadata `review_applied` means
 filtering was applied; it is not evidence that all four human reviews are complete.
+
+Analysis determines review status when reading the manifest and persists `review_status`
+and `reviewed_languages` in its metadata. No manifest means `PRE-REVIEW`; a completed
+Chinese-only import is `Partial review (zh)`; all four validated complete sheets yield
+`All four translation reviews complete`. Legacy manifests cannot certify all-five-field
+completion and remain partial. Tie summaries reuse that status. Figure 2 reads it from
+`extra_metadata.json` beside `matched_language.csv`, checks agreement with the CSV, and
+has no free-text flag that can declare full review. Historical pre-review metadata remains
+supported without modifying the published figure or its source outputs.
 
 No real review manifest has been created during workflow preparation. After completed
 reviews are imported, any analysis refresh must use new output directories and preserve
