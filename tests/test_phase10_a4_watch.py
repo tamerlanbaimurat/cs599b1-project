@@ -53,3 +53,12 @@ def test_transport_and_hash_failures_are_scoped():
     assert module.transport_condition(255, 'Permission denied') == 5
     assert module.transport_condition(1, 'Phase10 input/code fingerprints changed') == 1
     assert module.transport_condition(23, 'missing optional local file') is None
+
+
+def test_gpu_projection_uses_observed_successful_training_duration():
+    ledger, accounting, obs = state()
+    accounting['jobs'] = [{**failure(99), 'gpu_hours': 2.5, 'failed': 0, 'exit_status': 0}]
+    obs['accounting'] = [{**failure(10), 'wall_seconds': 4200, 'gpu_hours': 4200/3600, 'exit_status': 0}]
+    obs['verified_new'] = {'matrix-1': {'full_wall_seconds': 4200}}
+    result = module.assess(ledger, accounting, obs, NOW)
+    assert result['condition'] == 3 and result['projected_gpu_hours'] > 20

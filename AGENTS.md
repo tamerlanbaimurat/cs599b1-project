@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | A3 first approval/disk pass; remaining8465128 tasks2–16 submitted22:02:33ET,tc2,L40S/bf16/eager. A4 seven hard STOPs only; adaptation report-only; one isolated retry if needed. Balanced preview after first6 plus addon;122 CPU tests pass |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | 1/16 matrix runs verified; A4 monitoring; adaptation report-only; completed GPU2.501h |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -146,6 +146,19 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     docs/scc_executor_prompt_phase10e_decision.md. Balanced preview then final/tie analysis.
 
 ## 6. Results log
+- 2026-11-05 22:11 ET — **Remaining array healthy:**8465128.2 running L40S/scc-506
+  since22:04:01;8465128.3 running L40S/scc-513 since22:07:16;4–16 queued behindtc2.
+  No new completed/failed task yet. All admitted fingerprints match. A4 forecast14.601
+  GPU-h includes completed2.501h and10% remaining-run allowance; monitor now updates
+  the estimate from observed successful run durations and current running elapsed time.
+ 127/127 CPU tests pass(27.71s); no additional jobs submitted.
+- 2026-11-05 — **A3/A4 helpers ready;126/126 tests pass(26.88s).** Adaptation
+  reporter independently selects the best early step for each metric and retains300.
+  Local snapshot confirms24/24 frozen FLORES curves rise at300 versus best early;
+ 50 metric rows cover25 runs. Current-chat A4 monitor observes every15min, records
+  actual GPU accounting and returns for isolated retries/analysis readiness; no qsub
+  inside the monitor. Helpers stay outside admitted sources. A local bookkeeping
+  command used system Python without pandas; corrected with stdlib CSV, no GPU effect.
 - 2026-11-05 22:02 ET — **Remaining matrix8465128 tasks2–16 submitted**, tc2,
   L40S/bf16/eager,omp4,2h,exclude501; audited range snapshot unchanged. A3 first approval
   binds8459598 immutable completion receipt, disk33.535GB-required/3677.4GB-free,
@@ -885,6 +898,7 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Validated126 CPU tests for A3 reporting/A4 monitoring, independently confirmed24 frozen FLORES rebounds, and corrected local CSV bookkeeping without experiment changes.
 - 2026-11-05 — Recorded A3 first approval with unchanged admission and disk/time/frozen evidence; submitted only remaining8465128.2–16 under A4, with immediate authoritative job-ID logging.
 - 2026-11-05 — Applied approved A3 report-only adaptation policy and exclusive A4 hard-STOP/retry rules in project memory; preserving immutable artifact receipts and all admitted inputs.
 - 2026-11-05 — Planner: resolved the Phase10E adaptation-gate STOP (A3) and reduced remaining hard STOPs (A4).

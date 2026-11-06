@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10E remaining",
-  "status": "A3 first approved; remaining8465128 tasks2\u201316 submitted; A4 monitor/retry policy active",
+  "status": "1/16 matrix runs verified; A4 monitoring; adaptation report-only",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -31,7 +31,23 @@
       "exit_status": 0,
       "wall_seconds": 313,
       "start_time": "Thu Nov  5 13:57:44 2026",
-      "end_time": "Thu Nov  5 14:02:57 2026"
+      "end_time": "Thu Nov  5 14:02:57 2026",
+      "tasks_state": {
+        "1": {
+          "id": 8454853,
+          "task_id": 1,
+          "phase": "10B translation",
+          "gpu": "NVIDIA L40S",
+          "host": "scc-505.scc.bu.edu",
+          "wall_seconds": 313,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 13:57:44 2026",
+          "end_time": "Thu Nov  5 14:02:57 2026",
+          "gpu_hours": 0.08694444444444445,
+          "completion_receipt": false
+        }
+      }
     },
     {
       "kind": "data",
@@ -50,7 +66,24 @@
       "wall_seconds": 41,
       "host": "scc-ge4.scc.bu.edu",
       "start_time": "Thu Nov  5 14:36:59 2026",
-      "end_time": "Thu Nov  5 14:37:40 2026"
+      "end_time": "Thu Nov  5 14:37:40 2026",
+      "tasks_state": {
+        "1": {
+          "id": 8455635,
+          "task_id": 1,
+          "phase": "10B CPU data validation",
+          "gpu": null,
+          "host": "scc-ge4.scc.bu.edu",
+          "wall_seconds": 41,
+          "failed": 0,
+          "exit_status": 1,
+          "start_time": "Thu Nov  5 14:36:59 2026",
+          "end_time": "Thu Nov  5 14:37:40 2026",
+          "gpu_hours": 0,
+          "reason": "Intentional data-alignment assertion STOP; no labels or inputs corrected",
+          "completion_receipt": false
+        }
+      }
     },
     {
       "kind": "data_retry_R1",
@@ -69,7 +102,24 @@
       "wall_seconds": 39,
       "host": "scc-gf1.scc.bu.edu",
       "start_time": "Thu Nov  5 16:18:57 2026",
-      "end_time": "Thu Nov  5 16:19:36 2026"
+      "end_time": "Thu Nov  5 16:19:36 2026",
+      "tasks_state": {
+        "1": {
+          "id": 8457337,
+          "task_id": 1,
+          "phase": "10B R1 CPU data retry",
+          "gpu": null,
+          "host": "scc-gf1.scc.bu.edu",
+          "wall_seconds": 39,
+          "failed": 0,
+          "exit_status": 1,
+          "start_time": "Thu Nov  5 16:18:57 2026",
+          "end_time": "Thu Nov  5 16:19:36 2026",
+          "gpu_hours": 0,
+          "reason": "R1 remaining answer labels align; stopped on two whitespace-only Chinese D choices",
+          "completion_receipt": false
+        }
+      }
     },
     {
       "kind": "data_retry_R1c",
@@ -88,7 +138,23 @@
       "wall_seconds": 60,
       "host": "scc-gf1.scc.bu.edu",
       "start_time": "Thu Nov  5 17:12:00 2026",
-      "end_time": "Thu Nov  5 17:13:00 2026"
+      "end_time": "Thu Nov  5 17:13:00 2026",
+      "tasks_state": {
+        "1": {
+          "id": 8458189,
+          "task_id": 1,
+          "phase": "10B R1c CPU data preparation",
+          "gpu": null,
+          "host": "scc-gf1.scc.bu.edu",
+          "wall_seconds": 60,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 17:12:00 2026",
+          "end_time": "Thu Nov  5 17:13:00 2026",
+          "gpu_hours": 0,
+          "completion_receipt": false
+        }
+      }
     },
     {
       "kind": "checks",
@@ -114,7 +180,12 @@
           "exit_status": 0,
           "start_time": "Thu Nov  5 17:20:04 2026",
           "end_time": "Thu Nov  5 17:27:45 2026",
-          "completion_receipt": true
+          "completion_receipt": false,
+          "id": 8458354,
+          "task_id": 1,
+          "phase": "10C original Chinese baseline",
+          "gpu": "NVIDIA L40S",
+          "gpu_hours": 0.12805555555555556
         },
         "2": {
           "state": "complete",
@@ -124,7 +195,12 @@
           "exit_status": 0,
           "start_time": "Thu Nov  5 17:29:04 2026",
           "end_time": "Thu Nov  5 17:34:03 2026",
-          "completion_receipt": true
+          "completion_receipt": false,
+          "id": 8458354,
+          "task_id": 2,
+          "phase": "10C unlearned Chinese baseline",
+          "gpu": "NVIDIA L40S",
+          "gpu_hours": 0.08305555555555555
         },
         "3": {
           "state": "post_hoc_validated_A2",
@@ -135,9 +211,20 @@
           "exit_status": 1,
           "start_time": "Thu Nov  5 17:31:59 2026",
           "end_time": "Thu Nov  5 17:43:07 2026",
-          "completion_receipt": true,
+          "completion_receipt": false,
           "post_hoc": true,
-          "rerun": false
+          "rerun": false,
+          "id": 8458354,
+          "task_id": 3,
+          "phase": "10C reload/eager checks",
+          "gpu": "NVIDIA L40S",
+          "gpu_hours": 0.18555555555555556,
+          "reason": "All inference and 16 exact reload comparisons completed; eager agreement fails scientifically. Receipt validator separately failed on embedded U+0085 in MMLU JSONL; claim/log/diagnostics preserved, no receipt or retry.",
+          "post_hoc_validation": {
+            "decision": "A2",
+            "receipt": "results/scc_phase10/a2_posthoc_task3_receipt.json",
+            "rerun": false
+          }
         }
       }
     },
@@ -260,14 +347,30 @@
         16
       ],
       "submitted_at_utc": "2026-11-06T03:02:33.951846+00:00",
-      "state": "submitted",
+      "state": "active",
       "gpu_type": "L40S",
       "source_commit": "c3b746e",
       "script_sha256": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed",
       "tc": 2,
       "qsub_stdout": "8465128.2-16:1",
       "decision_file": "docs/scc_executor_prompt_phase10e_decision.md",
-      "first_A3_approval_sha256": "22654dbc4d4f61fde1ca97c98d9e5f2b5809792d76fb85ec68d2c12c9127a232"
+      "first_A3_approval_sha256": "22654dbc4d4f61fde1ca97c98d9e5f2b5809792d76fb85ec68d2c12c9127a232",
+      "last_observed_at_utc": "2026-11-06T03:11:45.259154+00:00",
+      "tasks_state": {
+        "2": {
+          "state": "running",
+          "host": "scc-506.scc.bu.edu",
+          "start_at_et": "2026-11-05 22:04:01"
+        },
+        "3": {
+          "state": "running",
+          "host": "scc-513.scc.bu.edu",
+          "start_at_et": "2026-11-05 22:07:16"
+        },
+        "4-16": {
+          "state": "queued"
+        }
+      }
     }
   ],
   "last_socket_check": "Master12374 up; one BatchMode control check for A3/A4 resume",
@@ -278,15 +381,15 @@
     "result_files": 43
   },
   "local_tests": {
-    "passed": 122,
-    "seconds": 28.48
+    "passed": 127,
+    "seconds": 27.71
   },
   "submission_script_sha256": {
     "scripts/cluster/scc_matrix_p10.qsub": "36b955a0019e19cdc8f2216987358ab30499c23eb39c7b70aa1d7e594e1885f4",
     "runs/scc_submissions/p10_first.qsub": "0c23e4dd8894fa0d1404033f2e119e2b6f9cf7377a12c9cbe8cabd8977eeb790",
     "runs/scc_submissions/p10_remaining.qsub": "964186530ef84969ee513bc8a2494a22faf996bb4c77cbf96ffcfa5906919aed"
   },
-  "source_commit": "37a83a2",
+  "source_commit": "8b9d7b4",
   "stopped_at_utc": "2026-11-06T02:33:45.178267+00:00",
   "stop_reason": null,
   "next_action": "Create A3 first approval bound to disk/hash receipts, submit audited remaining tasks2\u201316 without CLI-t override, then monitor under seven A4 conditions",
@@ -324,12 +427,13 @@
   "gate_c": "results/scc_phase10/gate_c_A1_A2.json",
   "migration_receipt": "results/scc_phase10/a2_migration_receipt.json",
   "analysis_script_sha256": {
-    "results/scc_phase10/a1_a2_analysis.py": "846d1fd68f4842c982ea2258810d07a043c2d93f1f97f6fa2475d43d653be8fb",
+    "results/scc_phase10/a1_a2_analysis.py": "9fa022d30c035c525b5b37df334c171532b7432a727a36f7b9f384078547ca8f",
     "results/scc_phase10/a1_tie_robust.py": "1039ef15703e4bba4d07f0d267e88d5e2b9803c6b05087593bd3c3569609a4ce",
+    "results/scc_phase10/a3_adaptation_report.py": "30f6d7382699c5b8fa9eb763e5ff3028fa899a1cc11d79167865e4588477312f",
     "results/scc_phase10/a1_a2_analysis.qsub": "c023bb75031eb4fbaeab09a3b61db4af85ef16a247f24e6b503b062b1d4a36a1"
   },
   "analysis_entrypoint": "results/scc_phase10/a1_a2_analysis.qsub",
-  "last_observed_at_utc": "2026-11-06T02:29:37.228513+00:00",
+  "last_observed_at_utc": "2026-11-06T03:11:45.259154+00:00",
   "next_poll_at_utc": "2026-11-05T23:34:42Z",
   "first_run_gates": {
     "artifacts": true,
@@ -356,10 +460,22 @@
   ],
   "disk_preflight": "results/scc_phase10/disk_preflight.json",
   "first_A3_approval": "results/scc_phase10/first_run_A3_acceptance.json",
-  "resource_progress_at_utc": "2026-11-06T03:02:33.951846+00:00",
+  "resource_progress_at_utc": "2026-11-06T03:07:16+00:00",
   "verified_targets": [
-    "matrix-0",
     "addon-0",
-    "addon-1"
-  ]
+    "addon-1",
+    "matrix-0"
+  ],
+  "monitor_script_sha256": {
+    "results/scc_phase10/a4_probe.py": "bb53886edb5369cea38b00373865930f6665e3e5e5b4accb5f0e8e7f6767246c",
+    "results/scc_phase10/a4_watch.py": "f174c57d020da62cd2d85be081621699eb85c1cc831bce993cf2bb516df630f2"
+  },
+  "verified_matrix": {},
+  "last_A4_event": {
+    "event": "watching",
+    "verified_matrix_runs": 1,
+    "completed_gpu_hours": 2.5011111111111113,
+    "projected_gpu_hours": 14.601111111111113,
+    "resource_progress_at_utc": "2026-11-06T03:07:16+00:00"
+  }
 }

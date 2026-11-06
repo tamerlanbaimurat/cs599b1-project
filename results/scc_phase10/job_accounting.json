@@ -145,8 +145,31 @@
     }
   ],
   "total_gpu_hours": 2.5011111111111113,
-  "note": "All executed Phase10 work is complete and accounted. First8459598 exited0 with valid artifacts but fails the mandatory step300 FLORES-zh adaptation gate. Addon8459631.1/2 both succeeded with96 records total. No remaining matrix or Phase10 analysis jobs submitted; original task3 exit1/668s retained under A2.",
-  "active_or_unverified_jobs": [],
-  "executed_jobs_accounting_complete": true,
+  "note": "A3/A4 execution; adaptation is report-only; all completed actual GPU time includes failures and retries. Future work remains.",
+  "active_or_unverified_jobs": [
+    {
+      "id": 8465128,
+      "kind": "matrix_remaining",
+      "tasks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "state": "submitted"
+    }
+  ],
+  "executed_jobs_accounting_complete": false,
   "phase10_objective_complete": false
 }

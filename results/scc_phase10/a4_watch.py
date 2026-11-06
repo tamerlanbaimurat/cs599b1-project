@@ -50,16 +50,15 @@ def assess(ledger, accounting, observation, now):
     for row in observation['accounting']:
         rows[row['id'], row['task_id']] = row
     total = sum(row['gpu_hours'] for row in rows.values())
-    forecast = total + (16 - len(matrix)) * (44 / 60) * 1.1
-    if forecast > 20:
-        return {'event': 'hard_stop', 'condition': 3, 'reason': 'Projected Phase10 GPU time over20h', 'projected_gpu_hours': forecast}
+    by_job = {job['id']: job for job in ledger['jobs']}
+    finished = [row['wall_seconds'] for row in rows.values() if by_job.get(row['id'], {}).get('kind', '').startswith('matrix') and row['failed'] == row['exit_status'] == 0]
+    seconds_per_run = max(2640, sum(finished) / len(finished) if finished else 0)
     if any(row['wall_seconds'] > 5400 for row in rows.values()):
         return {'event': 'hard_stop', 'condition': 7, 'reason': 'A completed task wall exceeds90min'}
     if any(item.get('full_wall_seconds', 0) > 5400 for item in observation['verified_new'].values()):
         return {'event': 'hard_stop', 'condition': 7, 'reason': 'A completed CLI wall exceeds90min'}
     progress = timestamp(ledger.get('resource_progress_at_utc', ledger['resumed_at_utc']))
     running_gpu = False
-    by_job = {job['id']: job for job in ledger['jobs']}
     for row in observation['scheduler']:
         start = row.get('JAT_start_time')
         if row.get('state') in ('r', 't') and start:
@@ -68,10 +67,14 @@ def assess(ledger, accounting, observation, now):
                 return {'event': 'hard_stop', 'condition': 7, 'reason': 'A running task wall exceeds90min', 'scheduler': row}
             if by_job[int(row['JB_job_number'])].get('gpu_type') == 'L40S':
                 running_gpu = True
+                seconds_per_run = max(seconds_per_run, (now - began).total_seconds())
                 progress = max(progress, began)
     for row in rows.values():
         if row['gpu']:
             progress = max(progress, timestamp(row['end_time']))
+    forecast = total + (16 - len(matrix)) * seconds_per_run / 3600 * 1.1
+    if forecast > 20:
+        return {'event': 'hard_stop', 'condition': 3, 'reason': 'Projected Phase10 GPU time over20h', 'projected_gpu_hours': forecast}
     waiting_gpu = any(row.get('state') == 'qw' and by_job[int(row['JB_job_number'])].get('gpu_type') == 'L40S' for row in observation['scheduler'])
     if waiting_gpu and not running_gpu and (now - progress).total_seconds() > 21600:
         return {'event': 'hard_stop', 'condition': 4, 'reason': 'L40S resource wait exceeds6h'}
@@ -96,7 +99,7 @@ def assess(ledger, accounting, observation, now):
     if 'final' in observation['analyses']:
         return {'event': 'final_analysis_done'}
     return {'event': 'watching', 'verified_matrix_runs': len(matrix), 'completed_gpu_hours': total,
-            'projected_gpu_hours': forecast, 'resource_progress_at_utc': progress.isoformat()}
+            'projected_gpu_hours': forecast, 'forecast_minutes_per_remaining_run': seconds_per_run / 60 * 1.1, 'resource_progress_at_utc': progress.isoformat()}
 
 
 def persist(ledger, accounting, observation, event):
