@@ -1,0 +1,23 @@
+{
+  "measured_checkpoint_bytes": [
+    261988810,
+    261988810,
+    261988810,
+    261988810
+  ],
+  "bytes_per_checkpoint_planning": 261988810,
+  "n_runs": 16,
+  "checkpoints_per_run": 4,
+  "estimated_total_checkpoint_bytes": 16767283840,
+  "required_free_bytes": 33534567680,
+  "filesystem_available_bytes": 4055950688256,
+  "quota_available_bytes": 3677400000000,
+  "effective_available_bytes": 3677400000000,
+  "passed": true,
+  "schema": 1,
+  "checked_at_utc": "2026-11-06T02:58:58.518613+00:00",
+  "project": "/projectnb/cs599b1",
+  "first_run": "runs/ft/unlearned/zh/seed0",
+  "quota_check": "pquota parsed; minimum of quota and filesystem availability used",
+  "estimate_method": "largest measured checkpoint directory \u00d7 16 runs \u00d7 4 checkpoints; require 2\u00d7 total"
+}

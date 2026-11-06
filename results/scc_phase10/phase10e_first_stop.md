@@ -64,3 +64,7 @@ Planner review is required by docs/scc_executor_prompt_phase10.md Phase10E1: "ST
 No recovery/seed-aware Phase10 headline analysis is available because only one of16 new runs has executed. The full balanced and all-seed analyses remain unstarted. The chat stays unarchived; nothing is pushed.
 
 Checkpoint: committed on `scc-bringup` and synchronized to private SCC. No push. Original first/addon claims and completion receipts remain in place; no first approval or remaining-task submission exists.
+
+## Resolution: A3/A4 approved
+
+`docs/scc_executor_prompt_phase10e_decision.md` accepts8459598. The measured adaptation curves above are preserved; from now on adaptation is report-only, comparing step0 with the best of10/30/100 and displaying step300 alongside. The reviewed first approval binds A3 without changing the immutable completion receipt. A4 limits future hard STOPs to the seven listed conditions and authorizes one isolated retry per failed task. The16-run disk preflight now passes; the remaining matrix proceeds under these decisions.

@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP Phase10E: first8459598 exit0/2617s,4 checkpoints/5 records/zero truncation, but FLORES-zh PPL65.758→132.451 at300; heldout loss3.397→2.396. Addon8459631.1–2 exit0/96 records verified. No approval/tasks2–16/analysis; planner review required |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | A3/A4 approved; first8459598 accepted, adaptation report-only. One socket check passed(master12374); no active Phase10 work. Disk preflight and A3 first approval precede tasks2–16; preserve admitted inputs and retry failures once |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -108,8 +108,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     Separate balanced5-language/3-seed and all-seed analyses; metric-specific seed counts,
     hierarchical paired-question/independent-language-seed bootstrap and Holm adjustment.
     Shared native-review dropped IDs affect all400-item languages, never full English Bio.
-    Until the zh review is complete, label new results pre-review. Stop at data/reload/
-    agreement/first-run gates,90min first wall,quota gate,6h L40S wait or >20 projected GPU-h.
+    Until the zh review is complete, label new results pre-review. Original STOP rules are
+    historical; approved A4 below is the exclusive remaining hard-STOP policy.
     **R1 approved2026-11-05:** exclude237 high_school_world_history IDs from all Chinese
     Global-MMLU tasks; rest1k988/full13,805, college-bio144/virology166. Keep100%
     alignment on all remaining IDs. Compare English/Russian utility on exactly the same
@@ -133,8 +133,36 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     receipt/diff and full frozen/data/patch reverification. Validate preserved task3 outputs
     post hoc, label its completion receipt; retain exit1/668s, never rerun task3. Write
     gate_c documenting A1 and link docs/scc_executor_prompt_phase10c_decision.md.
+    **A3 approved2026-11-05:** accept first8459598; adaptation is report-only from now
+    on. Compare step0 with the best of10/30/100 separately for heldout loss/FLORES PPL,
+    and report step300 alongside it. Preserve all measured curves/checkpoints; do not
+    change training/scoring. Add A3 to the first-run approval receipt.
+    **A4 approved2026-11-05:** only seven hard STOPs remain: frozen/admitted hash change;
+    a task fails twice (one isolated retry first); projected Phase10 >20 GPU-h; L40S
+    resource wait >6h; SSH authentication loss; disk preflight fails; any task wall >90min.
+    Record all other anomalies and continue. Retry a failed task once alone, preserving
+    logs/accounting/partials and the full L40S resources, excluding a bad host if needed.
+    No duplicate submission; preserve completed receipts. Decision file:
+    docs/scc_executor_prompt_phase10e_decision.md. Balanced preview then final/tie analysis.
 
 ## 6. Results log
+- 2026-11-05 21:58 ET — **16-run disk preflight passes.** Largest measured complete
+  checkpoint261,988,810 bytes;64 checkpoints estimate16.767GB, required free33.535GB.
+  Effective free3677.4GB (minimum pquota3677.4GB and filesystem4055.951GB).
+  A3 first-run approval and remaining2–16 submission next;120/120 CPU tests pass(27.37s).
+  No admitted source/input changed; first/addon work will not be repeated.
+- 2026-11-05 — **A3/A4 resume started.** One BatchMode socket check passed(master12374).
+  Scheduler has no active Phase10 jobs; existing first/addon receipts and no first approval
+  confirmed. A3 accepts first8459598 without repeating it; A4 restricts future STOPs to
+  the seven reviewed hard conditions. Disk preflight/explicit A3 approval/submission next.
+- 2026-11-05 — **Planner review of Phase10E first-run STOP; A3/A4 approved**
+  (`docs/scc_executor_prompt_phase10e_decision.md`). All 24 frozen runs show FLORES PPL
+  falling to step 100 then rising at 300 (unlearned/en: 48.6→~34→58.7–62.3, above step 0), so
+  the step-0-vs-300 gate was mis-specified. zh seed0: FLORES 65.8→55.4 (step100)→132.5;
+  held-out 3.397→1.990→2.396; full-Bio R −2.2/12.8/26.6/17.5, within the seed-0 range of
+  other languages. A3: pass; adaptation is now report-only (step 0 vs best of 10/30/100, plus
+  step 300). Chinese overfits fastest by step 300 (finding). A4: hard STOPs reduced to frozen-
+  hash change, task failing twice, >20 GPU-h, >6 h L40S wait, SSH loss, disk preflight, >90 min.
 - 2026-11-05 21:33 ET — **STOP Phase10E: Chinese first-run FLORES adaptation fails.**
   Human login restored socket(master12374); synced1b5b1c2 before inspection, no resubmission.
   First8459598 L40S/scc-510,2617s scheduler/2584.09s CLI,exit0/failed0;4 checkpoints,
@@ -761,8 +789,9 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
 ## 7. Gotchas
 - First-task completion receipt and exit0 certify artifacts, not the Phase10E adaptation
   gate. Chinese seed0 step300 FLORES PPL increases65.758→132.451 despite heldout loss
-  falling. Mandatory STOP; do not select step100, alter hyperparameters, approve-first or
-  release tasks2–16 without a reviewed decision. Preserve all checkpoints and measurements.
+  falling. This historical adaptation STOP is resolved by A3: report step0/best of10/30/100/
+  step300 and continue unchanged. A3 approval records the decision without rewriting the
+  immutable artifact receipt. A4 lists the only remaining hard STOPs; do not add new gates.
 - Approved A1/A2 Phase10 analyses use results/scc_phase10/a1_a2_analysis.qsub and
   its CPU sidecars, whose hashes enter analysis receipts separately. The original admitted
   analysis requires all qacct exits0 and therefore cannot represent A2. Accept only the
@@ -849,6 +878,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-05 — Applied approved A3 report-only adaptation policy and exclusive A4 hard-STOP/retry rules in project memory; preserving immutable artifact receipts and all admitted inputs.
+- 2026-11-05 — Planner: resolved the Phase10E adaptation-gate STOP (A3) and reduced remaining hard STOPs (A4).
 - 2026-11-05 — Restored SSH/synced1b5b1c2, verified existing first/addon completions without resubmission; stopped on first Chinese step300 FLORES-zh adaptation failure and preserved all artifacts/accounting.
 - 2026-11-05 — Stopped on single BatchMode authentication failure during scheduled monitoring; retained8459598/8459631 and last healthy states without retry/resubmission, preserved completed A1/A2 work and deferred STOP sync.
 - 2026-11-05 — Added CPU-only exact-top-tie sensitivity and A1/A2 immutable-snapshot analysis sidecars with120 passing tests; admitted model/scorer/analysis sources remain unchanged.
