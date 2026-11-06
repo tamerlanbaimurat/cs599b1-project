@@ -1,42 +1,196 @@
 {
-  "observed_at_utc": "2026-11-06T03:11:45.259154+00:00",
+  "observed_at_utc": "2026-11-06T05:31:02.175049+00:00",
   "scheduler": [
     {
       "JB_job_number": "8465128",
-      "JAT_prio": "0.10022",
+      "JAT_prio": "0.10035",
       "JB_name": "xlu_p10_matrix",
       "JB_owner": "zfmsai",
       "state": "r",
-      "JAT_start_time": "2026-11-05T22:04:01",
-      "queue_name": "l40s@scc-506.scc.bu.edu",
+      "JAT_start_time": "2026-11-05T23:46:34",
+      "queue_name": "l40s@scc-505.scc.bu.edu",
       "slots": "4",
-      "tasks": "2"
+      "tasks": "7"
     },
     {
       "JB_job_number": "8465128",
-      "JAT_prio": "0.10022",
-      "JB_name": "xlu_p10_matrix",
-      "JB_owner": "zfmsai",
-      "state": "r",
-      "JAT_start_time": "2026-11-05T22:07:16",
-      "queue_name": "l40s@scc-513.scc.bu.edu",
-      "slots": "4",
-      "tasks": "3"
-    },
-    {
-      "JB_job_number": "8465128",
-      "JAT_prio": "0.00000",
+      "JAT_prio": "0.10008",
       "JB_name": "xlu_p10_matrix",
       "JB_owner": "zfmsai",
       "state": "qw",
       "JB_submission_time": "2026-11-05T22:02:33",
       "queue_name": null,
       "slots": "4",
-      "tasks": "4-16:1"
+      "tasks": "8-16:1"
     }
   ],
-  "accounting": [],
-  "verified_new": {},
+  "accounting": [
+    {
+      "id": 8465128,
+      "task_id": 2,
+      "phase": "10E remaining",
+      "host": "scc-506.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2615.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 22:04:01 2026",
+      "end_time": "Thu Nov  5 22:47:36 2026",
+      "gpu_hours": 0.7263888888888889
+    },
+    {
+      "id": 8465128,
+      "task_id": 3,
+      "phase": "10E remaining",
+      "host": "scc-513.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2703.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 22:07:16 2026",
+      "end_time": "Thu Nov  5 22:52:19 2026",
+      "gpu_hours": 0.7508333333333334
+    },
+    {
+      "id": 8465128,
+      "task_id": 4,
+      "phase": "10E remaining",
+      "host": "scc-513.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2529.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 22:54:04 2026",
+      "end_time": "Thu Nov  5 23:36:13 2026",
+      "gpu_hours": 0.7025
+    },
+    {
+      "id": 8465128,
+      "task_id": 5,
+      "phase": "10E remaining",
+      "host": "scc-502.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2741.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 22:55:09 2026",
+      "end_time": "Thu Nov  5 23:40:50 2026",
+      "gpu_hours": 0.7613888888888889
+    },
+    {
+      "id": 8465128,
+      "task_id": 6,
+      "phase": "10E remaining",
+      "host": "scc-502.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2490.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 23:42:38 2026",
+      "end_time": "Fri Nov  6 00:24:08 2026",
+      "gpu_hours": 0.6916666666666667
+    }
+  ],
+  "verified_new": {
+    "matrix-5": {
+      "job_id": "8465128",
+      "finished_at_utc": "2026-11-06T05:24:07.687564+00:00",
+      "receipt_sha256": "e5708872992da04d316a5a17ac63ab014a242e247f785616c719d1269d084637",
+      "n_records": 5,
+      "start": "original",
+      "lang": "zh",
+      "seed": 2,
+      "full_wall_seconds": 2479.3184314020036,
+      "full_bio_by_step": {
+        "10": 0.7329143754909663,
+        "30": 0.7321288295365279,
+        "100": 0.7266300078554595,
+        "300": 0.7203456402199528
+      },
+      "adaptation": {
+        "0": {
+          "heldout_zh": {
+            "loss": 3.4594187829194394,
+            "ppl": 31.79848931752338,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.144726458976294,
+            "ppl": 63.10035900399913,
+            "bits_per_byte": 1.4474508714871692,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "10": {
+          "heldout_zh": {
+            "loss": 2.219043856887696,
+            "ppl": 9.198531547266446,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 3.952502991584658,
+            "ppl": 52.065523443460954,
+            "bits_per_byte": 1.3803212241750449,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "30": {
+          "heldout_zh": {
+            "loss": 2.069624568880459,
+            "ppl": 7.921848451060369,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.02848686043722,
+            "ppl": 56.17584501125582,
+            "bits_per_byte": 1.406856851623128,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "100": {
+          "heldout_zh": {
+            "loss": 1.974227970911351,
+            "ppl": 7.201058080941148,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.027696659393514,
+            "ppl": 56.131472333873745,
+            "bits_per_byte": 1.4065808919908862,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "300": {
+          "heldout_zh": {
+            "loss": 2.364602435451838,
+            "ppl": 10.639807966100895,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.778527574891721,
+            "ppl": 118.92910685719852,
+            "bits_per_byte": 1.6687914078679256,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        }
+      }
+    }
+  },
   "analyses": {},
   "notes": [],
   "admitted_inputs_verified": true

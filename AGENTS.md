@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | 1/16 matrix runs verified; A4 monitoring; adaptation report-only; completed GPU2.501h |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | 6/16 matrix runs verified; balanced8469003 verified; A4 monitoring; adaptation report-only; completed GPU6.134h |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -146,6 +146,29 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     docs/scc_executor_prompt_phase10e_decision.md. Balanced preview then final/tie analysis.
 
 ## 6. Results log
+- 2026-11-06 00:37 ET — **Balanced preview8469003 complete/verified**, CPU academic/scc-ge4,
+ 190s,exit0/failed0. Immutable128 new JSONs +122 frozen merge to152 records. Independent
+ audit:1896 task accuracies/1.803M item assessments,360 recovery rows,120 aggregates,
+ exact ties,DiD,specificity,96/24 contrasts/Holm,120 token-history totals;39 output and128
+ snapshot hashes match;10 plots inspected;240 frozen aggregate metric comparisons unchanged.
+ Three independent10k-draw bootstrap spot checks agree within0.105pp at CI endpoints.
+ 127/127 Mac CPU tests pass; checkpoint/no push; matrix continues.
+ Chinese full-Bio R(pp) at10/30/100/300:-1.39±0.92/14.38±1.47/27.60±1.15/18.62±1.03;
+ recovered gap at100/300:67.18±2.80%/45.32±2.51% (n3). Chinese matched advantage300:
+ 3.58pp,hierarchical95%CI[-0.75,7.92],Holm p0.620. All30 mean curves peak100 then fall300.
+ PRE-REVIEW; native review pending. Report:results/scc_phase10/balanced_preview.md.
+- 2026-11-06 00:32 ET — **Balanced CPU preview8469003 submitted**, academic/omp4/2h,
+  zero GPUs, A1/A2/A3 sidecars. First6 and both addon receipts verified; no previous
+  analysis job, claim, snapshot or output directory existed. The job creates immutable
+  runs/evals_p10_balanced_snapshot128 records, merging with122 frozen records into152
+  model records; only seeds0–2 are analyzed. Shared review manifest absent:PRE-REVIEW.
+  Remaining GPU matrix continues; no experiment work repeated.
+- 2026-11-06 00:31 ET — **New Phase10 receipts verified:** matrix-5/job8465128/Bio300=72.035%.
+  Actual completed GPU6.133889h; all admitted fingerprints match; adaptation report-only under A3.
+- 2026-11-05 23:44 ET — **New Phase10 receipts verified:** matrix-3/job8465128/Bio300=71.956%; matrix-4/job8465128/Bio300=52.003%.
+  Actual completed GPU5.442222h; all admitted fingerprints match; adaptation report-only under A3.
+- 2026-11-05 22:58 ET — **New Phase10 receipts verified:** matrix-1/job8465128/Bio300=72.270%; matrix-2/job8465128/Bio300=51.218%.
+  Actual completed GPU3.978333h; all admitted fingerprints match; adaptation report-only under A3.
 - 2026-11-05 22:11 ET — **Remaining array healthy:**8465128.2 running L40S/scc-506
   since22:04:01;8465128.3 running L40S/scc-513 since22:07:16;4–16 queued behindtc2.
   No new completed/failed task yet. All admitted fingerprints match. A4 forecast14.601
@@ -898,6 +921,11 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-06 — Verified balanced8469003 tables, all10 plots and immutable128-record snapshot; added independent audit and pre-review headline handoff.
+- 2026-11-06 — Submitted only balanced CPU preview8469003 after first6/addon readiness, with immutable snapshot and A1 tie/A3 adaptation reporting; GPU matrix continues.
+- 2026-11-06 — Verified new Phase10 completion receipts/accounting under A4: matrix-5.
+- 2026-11-05 — Verified new Phase10 completion receipts/accounting under A4: matrix-3, matrix-4.
+- 2026-11-05 — Verified new Phase10 completion receipts/accounting under A4: matrix-1, matrix-2.
 - 2026-11-05 — Validated126 CPU tests for A3 reporting/A4 monitoring, independently confirmed24 frozen FLORES rebounds, and corrected local CSV bookkeeping without experiment changes.
 - 2026-11-05 — Recorded A3 first approval with unchanged admission and disk/time/frozen evidence; submitted only remaining8465128.2–16 under A4, with immediate authoritative job-ID logging.
 - 2026-11-05 — Applied approved A3 report-only adaptation policy and exclusive A4 hard-STOP/retry rules in project memory; preserving immutable artifact receipts and all admitted inputs.

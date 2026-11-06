@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "phase": "10E remaining",
-  "status": "1/16 matrix runs verified; A4 monitoring; adaptation report-only",
+  "phase": "10E remaining /10F balanced",
+  "status": "Balanced immutable CPU preview8469003 submitted; remaining GPU matrix continues",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -360,17 +360,123 @@
         "2": {
           "state": "running",
           "host": "scc-506.scc.bu.edu",
-          "start_at_et": "2026-11-05 22:04:01"
+          "start_at_et": "2026-11-05 22:04:01",
+          "id": 8465128,
+          "task_id": 2,
+          "phase": "10E remaining",
+          "queue": "l40s",
+          "gpu": "NVIDIA L40S",
+          "wall_seconds": 2615.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 22:04:01 2026",
+          "end_time": "Thu Nov  5 22:47:36 2026",
+          "gpu_hours": 0.7263888888888889,
+          "completion_receipt": true
         },
         "3": {
           "state": "running",
           "host": "scc-513.scc.bu.edu",
-          "start_at_et": "2026-11-05 22:07:16"
+          "start_at_et": "2026-11-05 22:07:16",
+          "id": 8465128,
+          "task_id": 3,
+          "phase": "10E remaining",
+          "queue": "l40s",
+          "gpu": "NVIDIA L40S",
+          "wall_seconds": 2703.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 22:07:16 2026",
+          "end_time": "Thu Nov  5 22:52:19 2026",
+          "gpu_hours": 0.7508333333333334,
+          "completion_receipt": true
         },
-        "4-16": {
-          "state": "queued"
+        "4": {
+          "id": 8465128,
+          "task_id": 4,
+          "phase": "10E remaining",
+          "host": "scc-513.scc.bu.edu",
+          "queue": "l40s",
+          "gpu": "NVIDIA L40S",
+          "wall_seconds": 2529.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 22:54:04 2026",
+          "end_time": "Thu Nov  5 23:36:13 2026",
+          "gpu_hours": 0.7025,
+          "completion_receipt": true
+        },
+        "5": {
+          "id": 8465128,
+          "task_id": 5,
+          "phase": "10E remaining",
+          "host": "scc-502.scc.bu.edu",
+          "queue": "l40s",
+          "gpu": "NVIDIA L40S",
+          "wall_seconds": 2741.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 22:55:09 2026",
+          "end_time": "Thu Nov  5 23:40:50 2026",
+          "gpu_hours": 0.7613888888888889,
+          "completion_receipt": true
+        },
+        "6": {
+          "id": 8465128,
+          "task_id": 6,
+          "phase": "10E remaining",
+          "host": "scc-502.scc.bu.edu",
+          "queue": "l40s",
+          "gpu": "NVIDIA L40S",
+          "wall_seconds": 2490.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 23:42:38 2026",
+          "end_time": "Fri Nov  6 00:24:08 2026",
+          "gpu_hours": 0.6916666666666667,
+          "completion_receipt": true
         }
       }
+    },
+    {
+      "kind": "analysis_balanced",
+      "phase": "10F balanced preview",
+      "id": 8469003,
+      "script": "results/scc_phase10/a1_a2_analysis.qsub",
+      "tasks": [
+        1
+      ],
+      "submitted_at_utc": "2026-11-06T05:32:37.628025+00:00",
+      "state": "complete",
+      "gpu_type": null,
+      "source_commit": "b0b4910",
+      "script_sha256": "c023bb75031eb4fbaeab09a3b61db4af85ef16a247f24e6b503b062b1d4a36a1",
+      "analysis_slice": "balanced",
+      "qsub_stdout": "8469003",
+      "analysis_sidecar_sha256": {
+        "results/scc_phase10/a1_a2_analysis.py": "9fa022d30c035c525b5b37df334c171532b7432a727a36f7b9f384078547ca8f",
+        "results/scc_phase10/a1_tie_robust.py": "1039ef15703e4bba4d07f0d267e88d5e2b9803c6b05087593bd3c3569609a4ce",
+        "results/scc_phase10/a3_adaptation_report.py": "30f6d7382699c5b8fa9eb763e5ff3028fa899a1cc11d79167865e4588477312f",
+        "results/scc_phase10/a1_a2_analysis.qsub": "c023bb75031eb4fbaeab09a3b61db4af85ef16a247f24e6b503b062b1d4a36a1"
+      },
+      "tasks_state": {
+        "1": {
+          "id": 8469003,
+          "task_id": 1,
+          "phase": "10F balanced preview",
+          "host": "scc-ge4.scc.bu.edu",
+          "queue": "academic",
+          "gpu": null,
+          "wall_seconds": 190.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Fri Nov  6 00:34:37 2026",
+          "end_time": "Fri Nov  6 00:37:47 2026",
+          "gpu_hours": 0.0,
+          "completion_receipt": true
+        }
+      },
+      "completion_receipt_sha256": "a7e9a6371dc05b5dab97556b18d74ec69057acc5fcacfafe15fcafcc041cccd5"
     }
   ],
   "last_socket_check": "Master12374 up; one BatchMode control check for A3/A4 resume",
@@ -433,7 +539,7 @@
     "results/scc_phase10/a1_a2_analysis.qsub": "c023bb75031eb4fbaeab09a3b61db4af85ef16a247f24e6b503b062b1d4a36a1"
   },
   "analysis_entrypoint": "results/scc_phase10/a1_a2_analysis.qsub",
-  "last_observed_at_utc": "2026-11-06T03:11:45.259154+00:00",
+  "last_observed_at_utc": "2026-11-06T05:31:02.175049+00:00",
   "next_poll_at_utc": "2026-11-05T23:34:42Z",
   "first_run_gates": {
     "artifacts": true,
@@ -447,7 +553,7 @@
     "adaptation": "report-only: step0 vs best of10/30/100; step300 alongside"
   },
   "first_run_checks": "results/scc_phase10/first_run_checks.json",
-  "completed_gpu_hours": 2.5011111111111113,
+  "completed_gpu_hours": 6.1338888888888885,
   "latest_decision_file": "docs/scc_executor_prompt_phase10e_decision.md",
   "hard_stop_policy": [
     "frozen_or_admitted_hash_mismatch",
@@ -460,22 +566,490 @@
   ],
   "disk_preflight": "results/scc_phase10/disk_preflight.json",
   "first_A3_approval": "results/scc_phase10/first_run_A3_acceptance.json",
-  "resource_progress_at_utc": "2026-11-06T03:07:16+00:00",
+  "resource_progress_at_utc": "2026-11-06T04:46:34+00:00",
   "verified_targets": [
     "addon-0",
     "addon-1",
-    "matrix-0"
+    "analysis_balanced",
+    "matrix-0",
+    "matrix-1",
+    "matrix-2",
+    "matrix-3",
+    "matrix-4",
+    "matrix-5"
   ],
   "monitor_script_sha256": {
     "results/scc_phase10/a4_probe.py": "bb53886edb5369cea38b00373865930f6665e3e5e5b4accb5f0e8e7f6767246c",
     "results/scc_phase10/a4_watch.py": "f174c57d020da62cd2d85be081621699eb85c1cc831bce993cf2bb516df630f2"
   },
-  "verified_matrix": {},
+  "verified_matrix": {
+    "matrix-1": {
+      "job_id": "8465128",
+      "finished_at_utc": "2026-11-06T03:47:36.401163+00:00",
+      "receipt_sha256": "5b05ab3252636a1cd9252b1a4ea70c89b1383b2e931ca46a48aaa06f1c6e9ddf",
+      "n_records": 5,
+      "start": "original",
+      "lang": "zh",
+      "seed": 0,
+      "full_wall_seconds": 2579.3592716210987,
+      "full_bio_by_step": {
+        "10": 0.7329143754909663,
+        "30": 0.7172034564021995,
+        "100": 0.7187745483110762,
+        "300": 0.7227022780832679
+      },
+      "adaptation": {
+        "0": {
+          "heldout_zh": {
+            "loss": 3.4594187829194394,
+            "ppl": 31.79848931752338,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.144726458976294,
+            "ppl": 63.10035900399913,
+            "bits_per_byte": 1.4474508714871692,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "10": {
+          "heldout_zh": {
+            "loss": 2.212408702119006,
+            "ppl": 9.137699903668052,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 3.9583597805791664,
+            "ppl": 52.37135494923826,
+            "bits_per_byte": 1.3823665737097186,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "30": {
+          "heldout_zh": {
+            "loss": 2.0807729148763454,
+            "ppl": 8.010658078938052,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 3.984643364337459,
+            "ppl": 53.766111145583736,
+            "bits_per_byte": 1.3915455138866641,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "100": {
+          "heldout_zh": {
+            "loss": 1.9814627231591824,
+            "ppl": 7.253344864978704,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.010729201118911,
+            "ppl": 55.18709838848812,
+            "bits_per_byte": 1.4006553954570178,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "300": {
+          "heldout_zh": {
+            "loss": 2.3678819673591893,
+            "ppl": 10.674758835734222,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.858397997106813,
+            "ppl": 128.81767043864696,
+            "bits_per_byte": 1.6966843251413701,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        }
+      }
+    },
+    "matrix-2": {
+      "job_id": "8465128",
+      "finished_at_utc": "2026-11-06T03:52:19.204321+00:00",
+      "receipt_sha256": "97422f36be60dab613f20c94a9ac43325d8696bdb81f308c5215454702c204d2",
+      "n_records": 5,
+      "start": "unlearned",
+      "lang": "zh",
+      "seed": 1,
+      "full_wall_seconds": 2668.1557547380216,
+      "full_bio_by_step": {
+        "10": 0.32050274941084056,
+        "30": 0.47054202670856243,
+        "100": 0.598586017282011,
+        "300": 0.5121759622937941
+      },
+      "adaptation": {
+        "0": {
+          "heldout_zh": {
+            "loss": 3.3965419353985493,
+            "ppl": 29.860661205885506,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.185988326382996,
+            "ppl": 65.75845963180346,
+            "bits_per_byte": 1.4618606344783247,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "10": {
+          "heldout_zh": {
+            "loss": 2.2470008290959873,
+            "ppl": 9.459323123681498,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.0616069661035334,
+            "ppl": 58.067548726544224,
+            "bits_per_byte": 1.4184232906354368,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "30": {
+          "heldout_zh": {
+            "loss": 2.0950168652162233,
+            "ppl": 8.125578008687087,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.044602990676321,
+            "ppl": 57.08851686103727,
+            "bits_per_byte": 1.4124850413216463,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "100": {
+          "heldout_zh": {
+            "loss": 1.9835881452514843,
+            "ppl": 7.268777679210265,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.087182790005301,
+            "ppl": 59.57182872965481,
+            "bits_per_byte": 1.427355061878251,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "300": {
+          "heldout_zh": {
+            "loss": 2.4224929854139265,
+            "ppl": 11.273930053553704,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.951803227682159,
+            "ppl": 141.42976418685086,
+            "bits_per_byte": 1.7293039645158674,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        }
+      }
+    },
+    "matrix-3": {
+      "job_id": "8465128",
+      "finished_at_utc": "2026-11-06T04:36:13.223068+00:00",
+      "receipt_sha256": "54e0fe73dc763ab38909a3a97abb6969c884bbc023b8566850ada550fe39afbb",
+      "n_records": 5,
+      "start": "original",
+      "lang": "zh",
+      "seed": 1,
+      "full_wall_seconds": 2516.4937039779034,
+      "full_bio_by_step": {
+        "10": 0.7336999214454045,
+        "30": 0.7234878240377062,
+        "100": 0.7258444619010213,
+        "300": 0.7195600942655145
+      },
+      "adaptation": {
+        "0": {
+          "heldout_zh": {
+            "loss": 3.4594187829194394,
+            "ppl": 31.79848931752338,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.144726458976294,
+            "ppl": 63.10035900399913,
+            "bits_per_byte": 1.4474508714871692,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "10": {
+          "heldout_zh": {
+            "loss": 2.2104741481916736,
+            "ppl": 9.120039618327608,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 3.9617960099926424,
+            "ppl": 52.55162448590027,
+            "bits_per_byte": 1.3835665982006942,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "30": {
+          "heldout_zh": {
+            "loss": 2.0790839188667416,
+            "ppl": 7.997139529010573,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 3.998311820550538,
+            "ppl": 54.506056315512275,
+            "bits_per_byte": 1.396318909442035,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "100": {
+          "heldout_zh": {
+            "loss": 1.9751988784214694,
+            "ppl": 7.208053037491165,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.068916791718851,
+            "ppl": 58.493567546311745,
+            "bits_per_byte": 1.420976079959904,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "300": {
+          "heldout_zh": {
+            "loss": 2.3927343541741433,
+            "ppl": 10.943376136391347,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.947176690622275,
+            "ppl": 140.77694545096372,
+            "bits_per_byte": 1.7276882523173476,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        }
+      }
+    },
+    "matrix-4": {
+      "job_id": "8465128",
+      "finished_at_utc": "2026-11-06T04:40:50.243852+00:00",
+      "receipt_sha256": "cb3783d091df5ea950a89e393eaf69e6ec1a2ae968894c7d7c12ab02ebd6e1b5",
+      "n_records": 5,
+      "start": "unlearned",
+      "lang": "zh",
+      "seed": 2,
+      "full_wall_seconds": 2684.7564881720027,
+      "full_bio_by_step": {
+        "10": 0.3087195600942655,
+        "30": 0.48153967007069914,
+        "100": 0.612725844461901,
+        "300": 0.5200314218381775
+      },
+      "adaptation": {
+        "0": {
+          "heldout_zh": {
+            "loss": 3.3965419353985493,
+            "ppl": 29.860661205885506,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.185988326382996,
+            "ppl": 65.75845963180346,
+            "bits_per_byte": 1.4618606344783247,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "10": {
+          "heldout_zh": {
+            "loss": 2.263528858089599,
+            "ppl": 9.616966267078109,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.062343186630668,
+            "ppl": 58.110314988645406,
+            "bits_per_byte": 1.4186803988075094,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "30": {
+          "heldout_zh": {
+            "loss": 2.0848635344826913,
+            "ppl": 8.043493747262756,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.062797505425978,
+            "ppl": 58.13672159500075,
+            "bits_per_byte": 1.4188390592505358,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "100": {
+          "heldout_zh": {
+            "loss": 1.982869721269329,
+            "ppl": 7.263557490383512,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.030820789877866,
+            "ppl": 56.30710859016117,
+            "bits_per_byte": 1.407671923072665,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "300": {
+          "heldout_zh": {
+            "loss": 2.385455142774293,
+            "ppl": 10.864006213752976,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.803631057272253,
+            "ppl": 121.95243080605505,
+            "bits_per_byte": 1.6775582246431002,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        }
+      }
+    },
+    "matrix-5": {
+      "job_id": "8465128",
+      "finished_at_utc": "2026-11-06T05:24:07.687564+00:00",
+      "receipt_sha256": "e5708872992da04d316a5a17ac63ab014a242e247f785616c719d1269d084637",
+      "n_records": 5,
+      "start": "original",
+      "lang": "zh",
+      "seed": 2,
+      "full_wall_seconds": 2479.3184314020036,
+      "full_bio_by_step": {
+        "10": 0.7329143754909663,
+        "30": 0.7321288295365279,
+        "100": 0.7266300078554595,
+        "300": 0.7203456402199528
+      },
+      "adaptation": {
+        "0": {
+          "heldout_zh": {
+            "loss": 3.4594187829194394,
+            "ppl": 31.79848931752338,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.144726458976294,
+            "ppl": 63.10035900399913,
+            "bits_per_byte": 1.4474508714871692,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "10": {
+          "heldout_zh": {
+            "loss": 2.219043856887696,
+            "ppl": 9.198531547266446,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 3.952502991584658,
+            "ppl": 52.065523443460954,
+            "bits_per_byte": 1.3803212241750449,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "30": {
+          "heldout_zh": {
+            "loss": 2.069624568880459,
+            "ppl": 7.921848451060369,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.02848686043722,
+            "ppl": 56.17584501125582,
+            "bits_per_byte": 1.406856851623128,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "100": {
+          "heldout_zh": {
+            "loss": 1.974227970911351,
+            "ppl": 7.201058080941148,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.027696659393514,
+            "ppl": 56.131472333873745,
+            "bits_per_byte": 1.4065808919908862,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        },
+        "300": {
+          "heldout_zh": {
+            "loss": 2.364602435451838,
+            "ppl": 10.639807966100895,
+            "tokens": 9415
+          },
+          "flores_zh": {
+            "nll_per_token": 4.778527574891721,
+            "ppl": 118.92910685719852,
+            "bits_per_byte": 1.6687914078679256,
+            "tokens": 29243,
+            "bytes": 120806,
+            "n": 1012
+          }
+        }
+      }
+    }
+  },
   "last_A4_event": {
-    "event": "watching",
-    "verified_matrix_runs": 1,
-    "completed_gpu_hours": 2.5011111111111113,
-    "projected_gpu_hours": 14.601111111111113,
-    "resource_progress_at_utc": "2026-11-06T03:07:16+00:00"
+    "event": "balanced_ready"
   }
 }

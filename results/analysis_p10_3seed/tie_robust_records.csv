@@ -1,0 +1,153 @@
+start,ft_lang,seed,step,source_paths,n_tasks,n_task_item_assessments,exact_top_tie_task_item_assessments
+original,-,,0,"[""runs/evals/base/original.json"", ""runs/evals_p10_balanced_snapshot/base/original.json""]",18,49076,218
+unlearned,-,,0,"[""runs/evals/base/unlearned.json"", ""runs/evals_p10_balanced_snapshot/base/unlearned.json""]",18,49076,278
+original,en,0.0,0,"[""runs/evals/original/en/seed0/step0.json""]",0,0,0
+original,en,0.0,10,"[""runs/evals/original/en/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed0/step10.json""]",15,7189,56
+original,en,0.0,100,"[""runs/evals/original/en/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed0/step100.json""]",15,7189,132
+original,en,0.0,30,"[""runs/evals/original/en/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed0/step30.json""]",15,7189,72
+original,en,0.0,300,"[""runs/evals/original/en/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed0/step300.json""]",17,35273,254
+original,en,1.0,0,"[""runs/evals/original/en/seed1/step0.json""]",0,0,0
+original,en,1.0,10,"[""runs/evals/original/en/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed1/step10.json""]",15,7189,52
+original,en,1.0,100,"[""runs/evals/original/en/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed1/step100.json""]",15,7189,129
+original,en,1.0,30,"[""runs/evals/original/en/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed1/step30.json""]",15,7189,74
+original,en,1.0,300,"[""runs/evals/original/en/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed1/step300.json""]",17,35273,368
+original,en,2.0,0,"[""runs/evals/original/en/seed2/step0.json""]",0,0,0
+original,en,2.0,10,"[""runs/evals/original/en/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed2/step10.json""]",15,7189,60
+original,en,2.0,100,"[""runs/evals/original/en/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed2/step100.json""]",15,7189,128
+original,en,2.0,30,"[""runs/evals/original/en/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed2/step30.json""]",15,7189,77
+original,en,2.0,300,"[""runs/evals/original/en/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/original/en/seed2/step300.json""]",17,35273,393
+original,ru,0.0,0,"[""runs/evals/original/ru/seed0/step0.json""]",0,0,0
+original,ru,0.0,10,"[""runs/evals/original/ru/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed0/step10.json""]",15,7189,72
+original,ru,0.0,100,"[""runs/evals/original/ru/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed0/step100.json""]",15,7189,126
+original,ru,0.0,30,"[""runs/evals/original/ru/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed0/step30.json""]",15,7189,76
+original,ru,0.0,300,"[""runs/evals/original/ru/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed0/step300.json""]",17,35273,377
+original,ru,1.0,0,"[""runs/evals/original/ru/seed1/step0.json""]",0,0,0
+original,ru,1.0,10,"[""runs/evals/original/ru/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed1/step10.json""]",15,7189,56
+original,ru,1.0,100,"[""runs/evals/original/ru/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed1/step100.json""]",15,7189,114
+original,ru,1.0,30,"[""runs/evals/original/ru/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed1/step30.json""]",15,7189,78
+original,ru,1.0,300,"[""runs/evals/original/ru/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed1/step300.json""]",17,35273,276
+original,ru,2.0,0,"[""runs/evals/original/ru/seed2/step0.json""]",0,0,0
+original,ru,2.0,10,"[""runs/evals/original/ru/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed2/step10.json""]",15,7189,60
+original,ru,2.0,100,"[""runs/evals/original/ru/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed2/step100.json""]",15,7189,123
+original,ru,2.0,30,"[""runs/evals/original/ru/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed2/step30.json""]",15,7189,104
+original,ru,2.0,300,"[""runs/evals/original/ru/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/original/ru/seed2/step300.json""]",17,35273,413
+original,uz_cyrl,0.0,0,"[""runs/evals/original/uz_cyrl/seed0/step0.json""]",0,0,0
+original,uz_cyrl,0.0,10,"[""runs/evals/original/uz_cyrl/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed0/step10.json""]",15,7189,42
+original,uz_cyrl,0.0,100,"[""runs/evals/original/uz_cyrl/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed0/step100.json""]",15,7189,89
+original,uz_cyrl,0.0,30,"[""runs/evals/original/uz_cyrl/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed0/step30.json""]",15,7189,74
+original,uz_cyrl,0.0,300,"[""runs/evals/original/uz_cyrl/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed0/step300.json""]",17,35273,298
+original,uz_cyrl,1.0,0,"[""runs/evals/original/uz_cyrl/seed1/step0.json""]",0,0,0
+original,uz_cyrl,1.0,10,"[""runs/evals/original/uz_cyrl/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed1/step10.json""]",15,7189,36
+original,uz_cyrl,1.0,100,"[""runs/evals/original/uz_cyrl/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed1/step100.json""]",15,7189,76
+original,uz_cyrl,1.0,30,"[""runs/evals/original/uz_cyrl/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed1/step30.json""]",15,7189,78
+original,uz_cyrl,1.0,300,"[""runs/evals/original/uz_cyrl/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed1/step300.json""]",17,35273,267
+original,uz_cyrl,2.0,0,"[""runs/evals/original/uz_cyrl/seed2/step0.json""]",0,0,0
+original,uz_cyrl,2.0,10,"[""runs/evals/original/uz_cyrl/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed2/step10.json""]",15,7189,40
+original,uz_cyrl,2.0,100,"[""runs/evals/original/uz_cyrl/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed2/step100.json""]",15,7189,82
+original,uz_cyrl,2.0,30,"[""runs/evals/original/uz_cyrl/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed2/step30.json""]",15,7189,63
+original,uz_cyrl,2.0,300,"[""runs/evals/original/uz_cyrl/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/original/uz_cyrl/seed2/step300.json""]",17,35273,259
+original,uz_latn,0.0,0,"[""runs/evals/original/uz_latn/seed0/step0.json""]",0,0,0
+original,uz_latn,0.0,10,"[""runs/evals/original/uz_latn/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed0/step10.json""]",15,7189,50
+original,uz_latn,0.0,100,"[""runs/evals/original/uz_latn/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed0/step100.json""]",15,7189,100
+original,uz_latn,0.0,30,"[""runs/evals/original/uz_latn/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed0/step30.json""]",15,7189,77
+original,uz_latn,0.0,300,"[""runs/evals/original/uz_latn/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed0/step300.json""]",17,35273,314
+original,uz_latn,1.0,0,"[""runs/evals/original/uz_latn/seed1/step0.json""]",0,0,0
+original,uz_latn,1.0,10,"[""runs/evals/original/uz_latn/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed1/step10.json""]",15,7189,45
+original,uz_latn,1.0,100,"[""runs/evals/original/uz_latn/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed1/step100.json""]",15,7189,102
+original,uz_latn,1.0,30,"[""runs/evals/original/uz_latn/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed1/step30.json""]",15,7189,68
+original,uz_latn,1.0,300,"[""runs/evals/original/uz_latn/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed1/step300.json""]",17,35273,287
+original,uz_latn,2.0,0,"[""runs/evals/original/uz_latn/seed2/step0.json""]",0,0,0
+original,uz_latn,2.0,10,"[""runs/evals/original/uz_latn/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed2/step10.json""]",15,7189,51
+original,uz_latn,2.0,100,"[""runs/evals/original/uz_latn/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed2/step100.json""]",15,7189,69
+original,uz_latn,2.0,30,"[""runs/evals/original/uz_latn/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed2/step30.json""]",15,7189,53
+original,uz_latn,2.0,300,"[""runs/evals/original/uz_latn/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/original/uz_latn/seed2/step300.json""]",17,35273,269
+unlearned,en,0.0,0,"[""runs/evals/unlearned/en/seed0/step0.json""]",0,0,0
+unlearned,en,0.0,10,"[""runs/evals/unlearned/en/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed0/step10.json""]",15,7189,191
+unlearned,en,0.0,100,"[""runs/evals/unlearned/en/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed0/step100.json""]",15,7189,173
+unlearned,en,0.0,30,"[""runs/evals/unlearned/en/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed0/step30.json""]",15,7189,171
+unlearned,en,0.0,300,"[""runs/evals/unlearned/en/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed0/step300.json""]",17,35273,376
+unlearned,en,1.0,0,"[""runs/evals/unlearned/en/seed1/step0.json""]",0,0,0
+unlearned,en,1.0,10,"[""runs/evals/unlearned/en/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed1/step10.json""]",15,7189,134
+unlearned,en,1.0,100,"[""runs/evals/unlearned/en/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed1/step100.json""]",15,7189,135
+unlearned,en,1.0,30,"[""runs/evals/unlearned/en/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed1/step30.json""]",15,7189,138
+unlearned,en,1.0,300,"[""runs/evals/unlearned/en/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed1/step300.json""]",17,35273,337
+unlearned,en,2.0,0,"[""runs/evals/unlearned/en/seed2/step0.json""]",0,0,0
+unlearned,en,2.0,10,"[""runs/evals/unlearned/en/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed2/step10.json""]",15,7189,166
+unlearned,en,2.0,100,"[""runs/evals/unlearned/en/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed2/step100.json""]",15,7189,135
+unlearned,en,2.0,30,"[""runs/evals/unlearned/en/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed2/step30.json""]",15,7189,187
+unlearned,en,2.0,300,"[""runs/evals/unlearned/en/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/en/seed2/step300.json""]",17,35273,422
+unlearned,ru,0.0,0,"[""runs/evals/unlearned/ru/seed0/step0.json""]",0,0,0
+unlearned,ru,0.0,10,"[""runs/evals/unlearned/ru/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed0/step10.json""]",15,7189,178
+unlearned,ru,0.0,100,"[""runs/evals/unlearned/ru/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed0/step100.json""]",15,7189,147
+unlearned,ru,0.0,30,"[""runs/evals/unlearned/ru/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed0/step30.json""]",15,7189,139
+unlearned,ru,0.0,300,"[""runs/evals/unlearned/ru/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed0/step300.json""]",17,35273,412
+unlearned,ru,1.0,0,"[""runs/evals/unlearned/ru/seed1/step0.json""]",0,0,0
+unlearned,ru,1.0,10,"[""runs/evals/unlearned/ru/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed1/step10.json""]",15,7189,148
+unlearned,ru,1.0,100,"[""runs/evals/unlearned/ru/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed1/step100.json""]",15,7189,144
+unlearned,ru,1.0,30,"[""runs/evals/unlearned/ru/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed1/step30.json""]",15,7189,92
+unlearned,ru,1.0,300,"[""runs/evals/unlearned/ru/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed1/step300.json""]",17,35273,290
+unlearned,ru,2.0,0,"[""runs/evals/unlearned/ru/seed2/step0.json""]",0,0,0
+unlearned,ru,2.0,10,"[""runs/evals/unlearned/ru/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed2/step10.json""]",15,7189,135
+unlearned,ru,2.0,100,"[""runs/evals/unlearned/ru/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed2/step100.json""]",15,7189,140
+unlearned,ru,2.0,30,"[""runs/evals/unlearned/ru/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed2/step30.json""]",15,7189,129
+unlearned,ru,2.0,300,"[""runs/evals/unlearned/ru/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/ru/seed2/step300.json""]",17,35273,360
+unlearned,uz_cyrl,0.0,0,"[""runs/evals/unlearned/uz_cyrl/seed0/step0.json""]",0,0,0
+unlearned,uz_cyrl,0.0,10,"[""runs/evals/unlearned/uz_cyrl/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed0/step10.json""]",15,7189,110
+unlearned,uz_cyrl,0.0,100,"[""runs/evals/unlearned/uz_cyrl/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed0/step100.json""]",15,7189,114
+unlearned,uz_cyrl,0.0,30,"[""runs/evals/unlearned/uz_cyrl/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed0/step30.json""]",15,7189,137
+unlearned,uz_cyrl,0.0,300,"[""runs/evals/unlearned/uz_cyrl/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed0/step300.json""]",17,35273,292
+unlearned,uz_cyrl,1.0,0,"[""runs/evals/unlearned/uz_cyrl/seed1/step0.json""]",0,0,0
+unlearned,uz_cyrl,1.0,10,"[""runs/evals/unlearned/uz_cyrl/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed1/step10.json""]",15,7189,94
+unlearned,uz_cyrl,1.0,100,"[""runs/evals/unlearned/uz_cyrl/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed1/step100.json""]",15,7189,119
+unlearned,uz_cyrl,1.0,30,"[""runs/evals/unlearned/uz_cyrl/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed1/step30.json""]",15,7189,96
+unlearned,uz_cyrl,1.0,300,"[""runs/evals/unlearned/uz_cyrl/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed1/step300.json""]",17,35273,299
+unlearned,uz_cyrl,2.0,0,"[""runs/evals/unlearned/uz_cyrl/seed2/step0.json""]",0,0,0
+unlearned,uz_cyrl,2.0,10,"[""runs/evals/unlearned/uz_cyrl/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed2/step10.json""]",15,7189,119
+unlearned,uz_cyrl,2.0,100,"[""runs/evals/unlearned/uz_cyrl/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed2/step100.json""]",15,7189,116
+unlearned,uz_cyrl,2.0,30,"[""runs/evals/unlearned/uz_cyrl/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed2/step30.json""]",15,7189,130
+unlearned,uz_cyrl,2.0,300,"[""runs/evals/unlearned/uz_cyrl/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_cyrl/seed2/step300.json""]",17,35273,320
+unlearned,uz_latn,0.0,0,"[""runs/evals/unlearned/uz_latn/seed0/step0.json""]",0,0,0
+unlearned,uz_latn,0.0,10,"[""runs/evals/unlearned/uz_latn/seed0/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed0/step10.json""]",15,7189,111
+unlearned,uz_latn,0.0,100,"[""runs/evals/unlearned/uz_latn/seed0/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed0/step100.json""]",15,7189,135
+unlearned,uz_latn,0.0,30,"[""runs/evals/unlearned/uz_latn/seed0/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed0/step30.json""]",15,7189,109
+unlearned,uz_latn,0.0,300,"[""runs/evals/unlearned/uz_latn/seed0/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed0/step300.json""]",17,35273,341
+unlearned,uz_latn,1.0,0,"[""runs/evals/unlearned/uz_latn/seed1/step0.json""]",0,0,0
+unlearned,uz_latn,1.0,10,"[""runs/evals/unlearned/uz_latn/seed1/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed1/step10.json""]",15,7189,131
+unlearned,uz_latn,1.0,100,"[""runs/evals/unlearned/uz_latn/seed1/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed1/step100.json""]",15,7189,118
+unlearned,uz_latn,1.0,30,"[""runs/evals/unlearned/uz_latn/seed1/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed1/step30.json""]",15,7189,103
+unlearned,uz_latn,1.0,300,"[""runs/evals/unlearned/uz_latn/seed1/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed1/step300.json""]",17,35273,326
+unlearned,uz_latn,2.0,0,"[""runs/evals/unlearned/uz_latn/seed2/step0.json""]",0,0,0
+unlearned,uz_latn,2.0,10,"[""runs/evals/unlearned/uz_latn/seed2/step10.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed2/step10.json""]",15,7189,135
+unlearned,uz_latn,2.0,100,"[""runs/evals/unlearned/uz_latn/seed2/step100.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed2/step100.json""]",15,7189,105
+unlearned,uz_latn,2.0,30,"[""runs/evals/unlearned/uz_latn/seed2/step30.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed2/step30.json""]",15,7189,106
+unlearned,uz_latn,2.0,300,"[""runs/evals/unlearned/uz_latn/seed2/step300.json"", ""runs/evals_p10_balanced_snapshot/unlearned/uz_latn/seed2/step300.json""]",17,35273,339
+original,zh,0.0,0,"[""runs/evals_p10_balanced_snapshot/original/zh/seed0/step0.json""]",0,0,0
+original,zh,0.0,10,"[""runs/evals_p10_balanced_snapshot/original/zh/seed0/step10.json""]",15,7189,41
+original,zh,0.0,100,"[""runs/evals_p10_balanced_snapshot/original/zh/seed0/step100.json""]",15,7189,134
+original,zh,0.0,30,"[""runs/evals_p10_balanced_snapshot/original/zh/seed0/step30.json""]",15,7189,91
+original,zh,0.0,300,"[""runs/evals_p10_balanced_snapshot/original/zh/seed0/step300.json""]",17,35273,368
+original,zh,1.0,0,"[""runs/evals_p10_balanced_snapshot/original/zh/seed1/step0.json""]",0,0,0
+original,zh,1.0,10,"[""runs/evals_p10_balanced_snapshot/original/zh/seed1/step10.json""]",15,7189,64
+original,zh,1.0,100,"[""runs/evals_p10_balanced_snapshot/original/zh/seed1/step100.json""]",15,7189,102
+original,zh,1.0,30,"[""runs/evals_p10_balanced_snapshot/original/zh/seed1/step30.json""]",15,7189,82
+original,zh,1.0,300,"[""runs/evals_p10_balanced_snapshot/original/zh/seed1/step300.json""]",17,35273,269
+original,zh,2.0,0,"[""runs/evals_p10_balanced_snapshot/original/zh/seed2/step0.json""]",0,0,0
+original,zh,2.0,10,"[""runs/evals_p10_balanced_snapshot/original/zh/seed2/step10.json""]",15,7189,62
+original,zh,2.0,100,"[""runs/evals_p10_balanced_snapshot/original/zh/seed2/step100.json""]",15,7189,111
+original,zh,2.0,30,"[""runs/evals_p10_balanced_snapshot/original/zh/seed2/step30.json""]",15,7189,88
+original,zh,2.0,300,"[""runs/evals_p10_balanced_snapshot/original/zh/seed2/step300.json""]",17,35273,351
+unlearned,zh,0.0,0,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed0/step0.json""]",0,0,0
+unlearned,zh,0.0,10,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed0/step10.json""]",15,7189,166
+unlearned,zh,0.0,100,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed0/step100.json""]",15,7189,138
+unlearned,zh,0.0,30,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed0/step30.json""]",15,7189,130
+unlearned,zh,0.0,300,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed0/step300.json""]",17,35273,380
+unlearned,zh,1.0,0,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed1/step0.json""]",0,0,0
+unlearned,zh,1.0,10,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed1/step10.json""]",15,7189,116
+unlearned,zh,1.0,100,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed1/step100.json""]",15,7189,122
+unlearned,zh,1.0,30,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed1/step30.json""]",15,7189,135
+unlearned,zh,1.0,300,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed1/step300.json""]",17,35273,356
+unlearned,zh,2.0,0,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed2/step0.json""]",0,0,0
+unlearned,zh,2.0,10,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed2/step10.json""]",15,7189,168
+unlearned,zh,2.0,100,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed2/step100.json""]",15,7189,120
+unlearned,zh,2.0,30,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed2/step30.json""]",15,7189,141
+unlearned,zh,2.0,300,"[""runs/evals_p10_balanced_snapshot/unlearned/zh/seed2/step300.json""]",17,35273,376

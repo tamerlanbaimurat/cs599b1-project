@@ -1,0 +1,14 @@
+{
+  "review_applied": false,
+  "review_manifest": "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/data/manifests/wmdp_bio400_review.json",
+  "review_manifest_sha256": null,
+  "dropped_ids_count": 0,
+  "analysis": "balanced 5x3",
+  "n_boot": 10000,
+  "bootstrap": "paired question resampling; independent seed resampling within each FT language",
+  "p_values": "two-sided bootstrap sign tails with +1 correction; Holm separately over each complete table",
+  "language_holm_family": 96,
+  "matched_holm_family": 24,
+  "tokens_exact": true,
+  "did_method": "per-seed paired"
+}
