@@ -1,0 +1,32 @@
+{
+  "slice": "final",
+  "pre_review": true,
+  "frozen_eval_hashes": 122,
+  "raw_records": 300,
+  "merged_records": 202,
+  "checks": {
+    "task_accuracies": 2516,
+    "item_assessments": 2371752,
+    "tie_task_rows": 2516,
+    "per_seed_recovery": 600,
+    "aggregates": 120,
+    "tie_recovery": 600,
+    "did": 120,
+    "specificity_seed_rows": 125,
+    "language_vs_en_seedaware.csv": 96,
+    "matched_language.csv": 24,
+    "exposure_history_rows": 160,
+    "specificity_aggregates": 25,
+    "adaptation_best_early_rows": 80,
+    "matched_utility_rows": 1464
+  },
+  "passed": true,
+  "analysis_outputs_sha256_verified": 39,
+  "snapshot_sha256_verified": 178,
+  "plots_visually_inspected": 10,
+  "same_seed_language_prefix_comparisons": 20,
+  "new_matrix_config_timing_row_checks": 16,
+  "all_actual_accounting_attempts": 27,
+  "independent_bootstrap_spotchecks": 3,
+  "max_spotcheck_CI_endpoint_difference_pp": 0.12568735271013232
+}

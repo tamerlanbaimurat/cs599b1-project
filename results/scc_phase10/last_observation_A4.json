@@ -1,7 +1,35 @@
 {
-  "accounting": [],
-  "verified_new": {},
+  "observed_at_utc": "2026-11-06T16:04:53.463934+00:00",
   "scheduler": [],
-  "analyses": {},
-  "observed_at_utc": "2026-11-06T06:17:16.541179+00:00"
+  "accounting": [
+    {
+      "id": 8476351,
+      "task_id": 1,
+      "phase": "10F final",
+      "host": "scc-ge4.scc.bu.edu",
+      "queue": "academic",
+      "gpu": null,
+      "wall_seconds": 289.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Fri Nov  6 10:59:01 2026",
+      "end_time": "Fri Nov  6 11:03:50 2026",
+      "gpu_hours": 0
+    }
+  ],
+  "verified_new": {},
+  "analyses": {
+    "balanced": {
+      "job_id": "8469003",
+      "receipt_sha256": "a7e9a6371dc05b5dab97556b18d74ec69057acc5fcacfafe15fcafcc041cccd5",
+      "n_outputs": 39
+    },
+    "final": {
+      "job_id": "8476351",
+      "receipt_sha256": "26deb583b9435595ee6c986b30ba20dcc4151a9298df2bc49f57b7651d9be9c0",
+      "n_outputs": 39
+    }
+  },
+  "notes": [],
+  "admitted_inputs_verified": true
 }

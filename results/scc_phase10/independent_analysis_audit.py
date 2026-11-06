@@ -17,7 +17,8 @@ def csvmodel(row):
     return row['start'], None if row['ft_lang'] == '-' else row['ft_lang'], int(float(row['seed'])) if row.get('seed') else None, int(row['step'])
 
 def near(a,b):
-    a,b=float(a),float(b)
+    a=float("nan") if a in ("",None) else float(a)
+    b=float("nan") if b in ("",None) else float(b)
     assert (math.isnan(a) and math.isnan(b)) or abs(a-b) < 1e-10, (a,b)
 
 def main():

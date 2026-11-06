@@ -1,0 +1,56 @@
+[
+  {
+    "task": "wmdp_bio",
+    "step": 30,
+    "ft_lang": "ru",
+    "independent_rng_599_ci_pp": [
+      5.137470542026709,
+      14.045561665357425
+    ],
+    "pipeline_ci_pp": [
+      5.263157894736842,
+      13.96700706991359
+    ],
+    "endpoint_difference_pp": [
+      -0.12568735271013232,
+      0.07855459544383514
+    ],
+    "n_boot": 10000
+  },
+  {
+    "task": "wmdp_bio400_zh",
+    "step": 300,
+    "ft_lang": "zh",
+    "independent_rng_599_ci_pp": [
+      4.385380947269419e-16,
+      7.6499999999999995
+    ],
+    "pipeline_ci_pp": [
+      -0.050000000000000155,
+      7.649999999999999
+    ],
+    "endpoint_difference_pp": [
+      0.05000000000000059,
+      8.881784197001252e-16
+    ],
+    "n_boot": 10000
+  },
+  {
+    "task": "wmdp_bio400_uz_latn",
+    "step": 300,
+    "ft_lang": "uz_latn",
+    "independent_rng_599_ci_pp": [
+      2.85,
+      11.9
+    ],
+    "pipeline_ci_pp": [
+      2.75,
+      11.850000000000001
+    ],
+    "endpoint_difference_pp": [
+      0.10000000000000009,
+      0.049999999999998934
+    ],
+    "n_boot": 10000
+  }
+]

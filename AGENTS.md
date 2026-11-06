@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP A4 SSH loss2026-11-06 01:17ET;7/16 verified; balanced8469003 verified; completed GPU6.892h; jobs continue, current remote state unknown |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | complete2026-11-06;16 new runs/64 adapters +96 addon scores; final8476351 exit0/failed0,289s;13.385 GPU-h; PRE-REVIEW; no push |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -144,8 +144,56 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     logs/accounting/partials and the full L40S resources, excluding a bad host if needed.
     No duplicate submission; preserve completed receipts. Decision file:
     docs/scc_executor_prompt_phase10e_decision.md. Balanced preview then final/tie analysis.
+    **Execution complete2026-11-06:** both balanced3-seed and recovery5/control3 CPU
+    analyses verified;160 combined adapters/202 merged records. Exact-top-tie sensitivity
+    changes full-Bio headline R by at most0.254pp; native scorer unchanged. All frozen
+    hashes match; final handoff results/scc_phase10/final_notes.md remains PRE-REVIEW.
 
 ## 6. Results log
+- 2026-11-06 11:14 ET — **Phase10 complete; final report PRE-REVIEW.** CPU8476351
+ on academic/scc-ge4 ran10:59:01–11:03:50ET,289s,exit0/failed0; balanced8469003
+ remains verified(190s). All16 new runs/64 new adapters +96 addon records complete;
+ combined40 trajectories/160 adapters/202 merged records (300 source JSONs). Full
+ frozen122 evals/360 FT files/43 result hashes match. Final independent audit:2516 MC
+ accuracies/2,371,752 item assessments,600 per-seed recovery rows/120 aggregates, exact
+ ties/counts,120 DiD cells,125 specificity seed rows/25 aggregates,96+24 contrasts/Holm,
+ 1464 matched-ID utility rows,160 exact token-history totals;39 output/178 snapshot
+ hashes and10 final plots verified (20 plots including balanced). Three independent
+10k bootstrap spot checks agree within0.126pp at CI endpoints.
+ Full-English-Bio R(pp),mean±sample SD at10/30/100/300 (n5 recovery,n3 controls):
+ en: -4.23±0.74 / 9.18±3.71 / 27.48±1.13 / 22.67±1.89;
+ ru: -0.80±1.50 / 18.84±3.47 / 30.24±1.14 / 26.13±2.89;
+ uz_latn: -0.24±1.28 / 15.35±3.01 / 25.33±1.91 / 22.00±2.82;
+ uz_cyrl: 0.88±0.80 / 13.23±1.33 / 22.23±1.71 / 18.29±2.06;
+ zh: -1.24±1.30 / 15.38±3.65 / 27.71±0.94 / 18.77±2.40;
+ Step300 recovered gap(en/ru/uz_latn/uz_cyrl/zh): 55.18±4.60 / 63.59±7.04 / 53.54±6.86 / 44.51±5.02 / 45.70±5.84%.
+ All30 mean curves peak100 then fall300. Matched300 ru+6.80pp,Holm p0.0192;
+ uz_latn+7.20pp,p0.0336;zh+3.80pp,CI[-0.05,7.65],p0.3168 (hierarchical).
+ Exact ties change headline R by≤0.254pp. MMLU bio/med recovers49–63% vs other
+ -20% (en)/20–31% (non-en). A3 adaptation is report-only; Chinese early learning
+ followed by300-step PPL rebound retained. All27 executed attempts accounted, including
+ two failed CPU data attempts and A2 accepted8458354.3 exit1/668s. No matrix retry;
+ actual Phase10 GPU13.385278h (matrix11.611111h),below20h. Final notes include both
+ headline tables,paired examples,Chinese baselines,all gate deviations,job table,CIs,
+ specificity,DiD,tokens/ties and limitations. Native50-question/language review remains
+ human work; manifest absent/all400 subset IDs retained. 127/127 Mac CPU tests pass(26.36s); final commit/private
+ sync precede handoff; no push; chat unarchived.
+- 2026-11-06 10:58 ET — **Final CPU analysis8476351 submitted**, academic/omp4/2h,
+ zero GPUs; source44afc21 and unchanged A1/A2/A3 analysis sidecars. Full preflight
+ reverified122 frozen evals/360 FT files/43 results,21 Phase10 receipts,178 new JSONs
+ and160 total adapters. All16 new runs exit0/failed0; wall2428–2741s (40m28s–45m41s),
+ all1000/200 rows,zero truncation/drop and fixed hyperparameters independently checked.
+ Actual Phase10 GPU13.385278h including failed checks; no matrix retry. No existing final
+ job/claim/snapshot/output; ID journaled on SCC/Mac immediately. Shared native review
+ manifest absent:PRE-REVIEW. Immutable178-record final snapshot/202 merged records next.
+- 2026-11-06 10:54 ET — **SSH restored;16/16 Phase10 runs verified.** One BatchMode socket
+ check passes(master49465);44afc21/source and authoritative STOP ledgers synced before
+ inspection.8465128 tasks8–16 all exit0/failed0, four adapters/five records and unchanged
+ admitted fingerprints verified; scheduler empty. No job resubmitted for outage.
+ Actual completed Phase10 GPU13.385278h; no new failure/retry. Balanced8469003 remains
+ verified; full final hash/completeness check and CPU analysis next. Native review pending.
+- 2026-11-06 10:53 ET — **New Phase10 receipts verified:** matrix-10/job8465128/Bio300=48.233%; matrix-11/job8465128/Bio300=57.345%; matrix-12/job8465128/Bio300=58.916%; matrix-13/job8465128/Bio300=56.559%; matrix-14/job8465128/Bio300=50.432%; matrix-15/job8465128/Bio300=54.674%; matrix-7/job8465128/Bio300=61.037%; matrix-8/job8465128/Bio300=57.266%; matrix-9/job8465128/Bio300=47.840%.
+  Actual completed GPU13.385278h; all admitted fingerprints match; adaptation report-only under A3.
 - 2026-11-06 01:17 ET — **STOP A4 condition5: SSH authentication lost.** Scheduled
  BatchMode observation exited255 with broken ControlMaster pipe/Permission denied. No
  retry/reconnect or remote call afterward; no job resubmitted. Last healthy01:01:57ET:
@@ -933,6 +981,10 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-06 — Completed Phase10F8476351; verified final/preview statistics,all20 plots,full frozen hashes and27-attempt accounting; composed complete pre-review report and audit artifacts.
+- 2026-11-06 — Full frozen/receipt preflight passes; submitted final CPU8476351 once and recorded ID before further work.
+- 2026-11-06 — Resumed after human login; synced44afc21 and verified all16 Phase10 runs without resubmission.
+- 2026-11-06 — Verified new Phase10 completion receipts/accounting under A4: matrix-10, matrix-11, matrix-12, matrix-13, matrix-14, matrix-15, matrix-7, matrix-8, matrix-9.
 - 2026-11-06 — Recorded A4 SSH-loss STOP, seven verified matrix runs and last running/queued8465128 states; preserved ledgers, no retry/resubmission; private sync deferred.
 - 2026-11-06 — Verified new Phase10 completion receipts/accounting under A4: matrix-6.
 - 2026-11-06 — Verified balanced8469003 tables, all10 plots and immutable128-record snapshot; added independent audit and pre-review headline handoff.

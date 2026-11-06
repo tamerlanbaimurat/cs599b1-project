@@ -1,0 +1,11 @@
+{
+  "at_utc": "2026-11-06T15:58:38.529117+00:00",
+  "frozen_eval_files": 122,
+  "frozen_ft_files": 360,
+  "frozen_result_files": 43,
+  "phase10_records": 178,
+  "verified_task_receipts": 21,
+  "total_adapters": 160,
+  "completed_gpu_hours": 13.385277777777778,
+  "pre_review": true
+}

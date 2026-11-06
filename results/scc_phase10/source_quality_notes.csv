@@ -1,0 +1,9 @@
+language,subset,n,blank_field_rows,duplicate_ids,equal_content_groups,repeated_choice_rows,Chinese_only_content_groups,Chinese_only_choice_rows
+zh,rest1k,988,0,0,0,4,0.0,2.0
+zh,college_biology,144,0,0,0,0,0.0,0.0
+zh,virology,164,0,0,0,0,0.0,0.0
+zh,full,13803,0,0,76,31,3.0,17.0
+ru,rest1k,1000,0,0,0,7,,
+ru,college_biology,144,0,0,0,0,,
+ru,virology,166,0,0,0,0,,
+ru,full,14042,1,0,67,54,,
