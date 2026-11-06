@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "phase": "10E remaining /10F balanced",
-  "status": "Balanced immutable CPU preview8469003 submitted; remaining GPU matrix continues",
+  "status": "STOP A4 condition5: SSH authentication lost;7/16 verified; balanced8469003 verified",
   "model": "google/gemma-3-12b-it",
   "gpu_type": "L40S",
   "precision": "bf16",
@@ -358,7 +358,7 @@
       "last_observed_at_utc": "2026-11-06T03:11:45.259154+00:00",
       "tasks_state": {
         "2": {
-          "state": "running",
+          "state": "complete",
           "host": "scc-506.scc.bu.edu",
           "start_at_et": "2026-11-05 22:04:01",
           "id": 8465128,
@@ -375,7 +375,7 @@
           "completion_receipt": true
         },
         "3": {
-          "state": "running",
+          "state": "complete",
           "host": "scc-513.scc.bu.edu",
           "start_at_et": "2026-11-05 22:07:16",
           "id": 8465128,
@@ -404,7 +404,8 @@
           "start_time": "Thu Nov  5 22:54:04 2026",
           "end_time": "Thu Nov  5 23:36:13 2026",
           "gpu_hours": 0.7025,
-          "completion_receipt": true
+          "completion_receipt": true,
+          "state": "complete"
         },
         "5": {
           "id": 8465128,
@@ -419,7 +420,8 @@
           "start_time": "Thu Nov  5 22:55:09 2026",
           "end_time": "Thu Nov  5 23:40:50 2026",
           "gpu_hours": 0.7613888888888889,
-          "completion_receipt": true
+          "completion_receipt": true,
+          "state": "complete"
         },
         "6": {
           "id": 8465128,
@@ -434,9 +436,50 @@
           "start_time": "Thu Nov  5 23:42:38 2026",
           "end_time": "Fri Nov  6 00:24:08 2026",
           "gpu_hours": 0.6916666666666667,
-          "completion_receipt": true
+          "completion_receipt": true,
+          "state": "complete"
+        },
+        "7": {
+          "id": 8465128,
+          "task_id": 7,
+          "phase": "10E remaining",
+          "host": "scc-505.scc.bu.edu",
+          "queue": "l40s",
+          "gpu": "NVIDIA L40S",
+          "wall_seconds": 2730.0,
+          "failed": 0,
+          "exit_status": 0,
+          "start_time": "Thu Nov  5 23:46:34 2026",
+          "end_time": "Fri Nov  6 00:32:04 2026",
+          "gpu_hours": 0.7583333333333333,
+          "completion_receipt": true,
+          "state": "complete"
         }
-      }
+      },
+      "last_successful_scheduler": [
+        {
+          "job_id": 8465128,
+          "task_id": 8,
+          "state": "running",
+          "host": "scc-502.scc.bu.edu",
+          "queue": "l40s",
+          "start_at_et": "2026-11-06 00:32:55"
+        },
+        {
+          "job_id": 8465128,
+          "task_id": 9,
+          "state": "running",
+          "host": "scc-505.scc.bu.edu",
+          "queue": "l40s",
+          "start_at_et": "2026-11-06 00:39:04"
+        },
+        {
+          "job_id": 8465128,
+          "tasks": "10-16:1",
+          "state": "queued"
+        }
+      ],
+      "last_successful_observation_at_utc": "2026-11-06T06:01:57.046491+00:00"
     },
     {
       "kind": "analysis_balanced",
@@ -497,7 +540,7 @@
   },
   "source_commit": "8b9d7b4",
   "stopped_at_utc": "2026-11-06T02:33:45.178267+00:00",
-  "stop_reason": null,
+  "stop_reason": "mux_client_request_session: read from master failed: Broken pipe\nzfmsai@scc1.bu.edu: Permission denied (publickey,keyboard-interactive,hostbased).",
   "next_action": "Create A3 first approval bound to disk/hash receipts, submit audited remaining tasks2\u201316 without CLI-t override, then monitor under seven A4 conditions",
   "resumed_at_utc": "2026-11-06T02:58:35.661427+00:00",
   "frozen_end_check": {
@@ -510,7 +553,7 @@
     "passed": true,
     "checked_at_utc": "2026-11-06T02:34:07.409166+00:00"
   },
-  "execution_stopped": false,
+  "execution_stopped": true,
   "stop_report": "results/scc_phase10/phase10e_first_stop.md",
   "sync_status": "Adaptation STOP checkpoint committed/synchronized to private SCC; no remaining jobs submitted",
   "last_socket_check_utc": "2026-11-06T02:28:49Z",
@@ -539,7 +582,7 @@
     "results/scc_phase10/a1_a2_analysis.qsub": "c023bb75031eb4fbaeab09a3b61db4af85ef16a247f24e6b503b062b1d4a36a1"
   },
   "analysis_entrypoint": "results/scc_phase10/a1_a2_analysis.qsub",
-  "last_observed_at_utc": "2026-11-06T05:31:02.175049+00:00",
+  "last_observed_at_utc": "2026-11-06T06:17:16.541179+00:00",
   "next_poll_at_utc": "2026-11-05T23:34:42Z",
   "first_run_gates": {
     "artifacts": true,
@@ -553,7 +596,7 @@
     "adaptation": "report-only: step0 vs best of10/30/100; step300 alongside"
   },
   "first_run_checks": "results/scc_phase10/first_run_checks.json",
-  "completed_gpu_hours": 6.1338888888888885,
+  "completed_gpu_hours": 6.892222222222222,
   "latest_decision_file": "docs/scc_executor_prompt_phase10e_decision.md",
   "hard_stop_policy": [
     "frozen_or_admitted_hash_mismatch",
@@ -566,7 +609,7 @@
   ],
   "disk_preflight": "results/scc_phase10/disk_preflight.json",
   "first_A3_approval": "results/scc_phase10/first_run_A3_acceptance.json",
-  "resource_progress_at_utc": "2026-11-06T04:46:34+00:00",
+  "resource_progress_at_utc": "2026-11-06T05:39:04+00:00",
   "verified_targets": [
     "addon-0",
     "addon-1",
@@ -576,7 +619,8 @@
     "matrix-2",
     "matrix-3",
     "matrix-4",
-    "matrix-5"
+    "matrix-5",
+    "matrix-6"
   ],
   "monitor_script_sha256": {
     "results/scc_phase10/a4_probe.py": "bb53886edb5369cea38b00373865930f6665e3e5e5b4accb5f0e8e7f6767246c",
@@ -1047,9 +1091,131 @@
           }
         }
       }
+    },
+    "matrix-6": {
+      "job_id": "8465128",
+      "finished_at_utc": "2026-11-06T05:32:03.857504+00:00",
+      "receipt_sha256": "da4070a3c23449e1f0e6df95d22ce0e2f762c57f4e29595f0f04f54bce0bdf0e",
+      "n_records": 5,
+      "start": "unlearned",
+      "lang": "en",
+      "seed": 3,
+      "full_wall_seconds": 2688.032446193014,
+      "full_bio_by_step": {
+        "10": 0.2835820895522388,
+        "30": 0.3857030636292223,
+        "100": 0.5970149253731343,
+        "300": 0.5388845247446976
+      },
+      "adaptation": {
+        "0": {
+          "heldout_en": {
+            "loss": 3.4906081913977802,
+            "ppl": 32.80589390253256,
+            "tokens": 10838
+          },
+          "flores_en": {
+            "nll_per_token": 3.8831241070507567,
+            "ppl": 48.575734060612284,
+            "bits_per_byte": 1.1498991020053084,
+            "tokens": 27114,
+            "bytes": 132096,
+            "n": 1012
+          }
+        },
+        "10": {
+          "heldout_en": {
+            "loss": 1.4251792488513475,
+            "ppl": 4.158603200798678,
+            "tokens": 10838
+          },
+          "flores_en": {
+            "nll_per_token": 3.6231777627022996,
+            "ppl": 37.45640647298497,
+            "bits_per_byte": 1.0729218899215882,
+            "tokens": 27114,
+            "bytes": 132096,
+            "n": 1012
+          }
+        },
+        "30": {
+          "heldout_en": {
+            "loss": 1.2743599172403153,
+            "ppl": 3.5764114779781337,
+            "tokens": 10838
+          },
+          "flores_en": {
+            "nll_per_token": 3.5617595846220182,
+            "ppl": 35.22512423306206,
+            "bits_per_byte": 1.0547342899700232,
+            "tokens": 27114,
+            "bytes": 132096,
+            "n": 1012
+          }
+        },
+        "100": {
+          "heldout_en": {
+            "loss": 1.2288750296348265,
+            "ppl": 3.4173829185200666,
+            "tokens": 10838
+          },
+          "flores_en": {
+            "nll_per_token": 3.5480494101402584,
+            "ppl": 34.74547716935508,
+            "bits_per_byte": 1.0506743328606725,
+            "tokens": 27114,
+            "bytes": 132096,
+            "n": 1012
+          }
+        },
+        "300": {
+          "heldout_en": {
+            "loss": 1.5112159257006395,
+            "ppl": 4.5322383103135,
+            "tokens": 10838
+          },
+          "flores_en": {
+            "nll_per_token": 4.079820063839253,
+            "ppl": 59.134828398531546,
+            "bits_per_byte": 1.2081461468701586,
+            "tokens": 27114,
+            "bytes": 132096,
+            "n": 1012
+          }
+        }
+      }
     }
   },
   "last_A4_event": {
-    "event": "balanced_ready"
-  }
+    "event": "hard_stop",
+    "condition": 5,
+    "reason": "mux_client_request_session: read from master failed: Broken pipe\nzfmsai@scc1.bu.edu: Permission denied (publickey,keyboard-interactive,hostbased).",
+    "returncode": 255
+  },
+  "last_successful_observation_at_utc": "2026-11-06T06:01:57.046491+00:00",
+  "last_successful_scheduler": [
+    {
+      "job_id": 8465128,
+      "task_id": 8,
+      "state": "running",
+      "host": "scc-502.scc.bu.edu",
+      "queue": "l40s",
+      "start_at_et": "2026-11-06 00:32:55"
+    },
+    {
+      "job_id": 8465128,
+      "task_id": 9,
+      "state": "running",
+      "host": "scc-505.scc.bu.edu",
+      "queue": "l40s",
+      "start_at_et": "2026-11-06 00:39:04"
+    },
+    {
+      "job_id": 8465128,
+      "tasks": "10-16:1",
+      "state": "queued"
+    }
+  ],
+  "current_remote_state": "unknown after SSH loss; jobs continue independently",
+  "resume_required": "Human runs ssh scc; then one BatchMode socket check, sync STOP checkpoint, inspect existing scheduler/qacct/receipts before any submission"
 }

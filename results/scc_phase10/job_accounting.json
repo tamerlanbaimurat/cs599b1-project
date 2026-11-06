@@ -226,10 +226,24 @@
       "start_time": "Fri Nov  6 00:34:37 2026",
       "end_time": "Fri Nov  6 00:37:47 2026",
       "gpu_hours": 0.0
+    },
+    {
+      "id": 8465128,
+      "task_id": 7,
+      "phase": "10E remaining",
+      "host": "scc-505.scc.bu.edu",
+      "queue": "l40s",
+      "gpu": "NVIDIA L40S",
+      "wall_seconds": 2730.0,
+      "failed": 0,
+      "exit_status": 0,
+      "start_time": "Thu Nov  5 23:46:34 2026",
+      "end_time": "Fri Nov  6 00:32:04 2026",
+      "gpu_hours": 0.7583333333333333
     }
   ],
-  "total_gpu_hours": 6.1338888888888885,
-  "note": "A3/A4 execution; adaptation is report-only; all completed actual GPU time includes failures and retries. Future work remains.",
+  "total_gpu_hours": 6.892222222222222,
+  "note": "SSH hard STOP A4 condition5 at2026-11-06T06:17:16Z. Completed actual GPU6.892222h; running/queued jobs continue; current remote state unknown. No resubmission. Local ledgers authoritative; sync deferred.",
   "active_or_unverified_jobs": [
     {
       "id": 8465128,

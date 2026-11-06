@@ -29,7 +29,7 @@ papers: `docs/literature.md`; proposal PDF in the repo root.
 | pilot | local preliminary run (`scripts/preliminary/run_local_pilot.sh`) | **stopped by request 2026-11-03 20:11** after WMDP translation; see §6. Team decision: experiments run on GPU, not on the Mac |
 | team | accept Gemma licence on HF; request `cais/wmdp-bio-forget-corpus`; native-speaker review of 50 Qs/language | Gemma + bio corpus access verified 2026-11-04; native-speaker review **todo (humans)** |
 | scc | SCC execution Phases 0–9 | complete2026-11-05;45 RMU configs,24 LoRA runs,final CPU8451657 verified; Phases6–9 total17.303 GPU-h; no push; heartbeat removed on completion; native review pending |
-| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | 6/16 matrix runs verified; balanced8469003 verified; A4 monitoring; adaptation report-only; completed GPU6.134h |
+| scc | Phase 10: Chinese + unlearned seeds3–4 + final analysis | STOP A4 SSH loss2026-11-06 01:17ET;7/16 verified; balanced8469003 verified; completed GPU6.892h; jobs continue, current remote state unknown |
 
 ## 3. How to run
 See README.md. Always `uv run python scripts/<step>.py --help`. Device auto-selects
@@ -146,6 +146,18 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
     docs/scc_executor_prompt_phase10e_decision.md. Balanced preview then final/tie analysis.
 
 ## 6. Results log
+- 2026-11-06 01:17 ET — **STOP A4 condition5: SSH authentication lost.** Scheduled
+ BatchMode observation exited255 with broken ControlMaster pipe/Permission denied. No
+ retry/reconnect or remote call afterward; no job resubmitted. Last healthy01:01:57ET:
+ 7/16 verified;8465128.8 running L40S/scc-502 since00:32:55;8465128.9 running
+ L40S/scc-505 since00:39:04;10–16 queued behindtc2. Current states unknown; jobs continue.
+ Completed actual GPU6.892222h,last forecast14.152222h. Balanced8469003 already verified
+ (190s,CPU,exit0/failed0),39 output/128 snapshot hashes and10 plots checked; no final
+ analysis submitted.11bd1ba/source and small results synced before outage; fresh STOP
+ ledger/accounting sync deferred until human ssh scc.127/127 CPU tests pass(30.65s);
+ local STOP checkpoint only,no push. Report:results/scc_phase10/phase10e_A4_ssh_stop.md.
+- 2026-11-06 00:46 ET — **New Phase10 receipts verified:** matrix-6/job8465128/Bio300=53.888%.
+  Actual completed GPU6.892222h; all admitted fingerprints match; adaptation report-only under A3.
 - 2026-11-06 00:37 ET — **Balanced preview8469003 complete/verified**, CPU academic/scc-ge4,
  190s,exit0/failed0. Immutable128 new JSONs +122 frozen merge to152 records. Independent
  audit:1896 task accuracies/1.803M item assessments,360 recovery rows,120 aggregates,
@@ -921,6 +933,8 @@ CUDA → MPS → CPU (`--device`, env `XLU_DEVICE`); dtype auto = bf16 where sup
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-11-06 — Recorded A4 SSH-loss STOP, seven verified matrix runs and last running/queued8465128 states; preserved ledgers, no retry/resubmission; private sync deferred.
+- 2026-11-06 — Verified new Phase10 completion receipts/accounting under A4: matrix-6.
 - 2026-11-06 — Verified balanced8469003 tables, all10 plots and immutable128-record snapshot; added independent audit and pre-review headline handoff.
 - 2026-11-06 — Submitted only balanced CPU preview8469003 after first6/addon readiness, with immutable snapshot and A1 tie/A3 adaptation reporting; GPU matrix continues.
 - 2026-11-06 — Verified new Phase10 completion receipts/accounting under A4: matrix-5.
