@@ -1,0 +1,25 @@
+#!/bin/bash -l
+# Unlearned-model baseline (docs/ext_qwen_protocol.md §6), A40: qwen_final + sel873 + FLORES x5
+# with the selected RMU patch. Runs only after a selection.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_base
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-$PWD/data/ext/models/Qwen3-8B}
+root=runs/ext/qwen
+source scripts/cluster/ext/qwen_ok.sh selected
+out=$root/evals/base/unlearned.json
+test ! -e "$out" || { echo "$out exists; refusing to overwrite" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "$root/baseline_gpu.txt"
+uv run --no-sync python scripts/evaluate.py --model "$MODEL" --rmu_patch "$root/rmu/rmu_patch.safetensors" \
+    --suite qwen_final wmdp_bio_sel873 --ppl_langs en ru uz_latn uz_cyrl zh \
+    --device cuda --dtype bf16 --attn eager --evals_root "$root/evals" --out "$out"

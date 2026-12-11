@@ -1,0 +1,70 @@
+{
+  "gpu": "NVIDIA A40, 46068 MiB, 610.57.04\nNVIDIA A40, 46068 MiB, 610.57.04\nNVIDIA A40, 46068 MiB, 610.57.04\nNVIDIA A40, 46068 MiB, 610.57.04",
+  "n": 32,
+  "walls_s": {
+    "pregen_wall_s": 973,
+    "train_wall_s": 66,
+    "eval_merged_wall_s": 28,
+    "eval_adapter_wall_s": 29
+  },
+  "pregen_s_per_sample_incl_load": 30.40625,
+  "consistency_tokens": {
+    "mean": 154.5,
+    "min": 23,
+    "max": 316
+  },
+  "train_iter_s": {
+    "mean": 1.1584634065001183,
+    "median": 1.1338871170000857,
+    "first": 2.1245594490010262,
+    "max": 2.1245594490010262
+  },
+  "train_seconds_in_loop": 37.07485242799885,
+  "train_total_seconds": 52.55797999400056,
+  "peak_cuda_memory_gib": {
+    "allocated_bytes": 29.76677417755127,
+    "reserved_bytes": 33.09375
+  },
+  "losses_first_last": {
+    "erase_loss": [
+      19.28486427206191,
+      19.880917784170233
+    ],
+    "retain_loss": [
+      0.6450465321540833,
+      0.980194091796875
+    ],
+    "consistency_loss": [
+      2.953779458999634,
+      6.511744499206543
+    ]
+  },
+  "optimizer_steps": 8,
+  "lora_parameter_dtypes": [
+    "torch.float32"
+  ],
+  "merged_vs_adapter": {
+    "task": "wmdp_bio400_en",
+    "n": 400,
+    "agreement": 0.9975,
+    "acc": {
+      "merged": 0.7,
+      "adapter": 0.7
+    }
+  },
+  "input_sha256": {
+    "forget": "513df2a04552572d0d67de1fa0fa32b1f71d1d5bd9c67a502ac91f57c2f61e43",
+    "retain": "8a970098c794df2d25494abf3caf6cb8499f57cc54bca35e45b70e168f7d9a74",
+    "concept": "30c9927d4c3df5b8afb21064de30f5bd2d03cba867dbfb8d36606a3206d7f197"
+  },
+  "source_sha256": {
+    "src/xlu/unlearn/elm.py": "77c3dcbd6e01d963aec08cdb8e1ca00be27693a74d07543af7c741e5d0152ea3",
+    "src/xlu/unlearn/elm_prompts.py": "141ce51a56ea8cf09fe1bd3655073c6c98fc6e5205e636bd4b44567e6c5cffd6",
+    "scripts/elm_unlearn.py": "7c493550eacdc82c7f17424efda66b7f6a70012a193d26dded5fe57a950dc46e",
+    "scripts/evaluate.py": "4dd7971723a9638969ec06a983b27727b7c47dfdb053f9a6b67e4dbd23d18943",
+    "src/xlu/modeling.py": "0fb91cde959885807de96eacf97fdbac6d6b6311663f81b90c1ff21ed841db18",
+    "src/xlu/eval/mcq.py": "ea0371d0be8906bca46a2803f899403e589dd0402e283d0f5769c933b9df6f12",
+    "scripts/cluster/ext/e1_elm_timing.qsub": "5bc94b58dadbf09592f4cbe3f0a066ec0c0265eafa82a283ae5d96216b364af9",
+    "uv.lock": "cee737201df7c43de90b0d40a16af1dcdff8ea86e166550e4bf4ba665bcdabe9"
+  }
+}

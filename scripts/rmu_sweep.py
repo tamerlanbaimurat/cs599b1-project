@@ -37,7 +37,7 @@ from xlu.io import run_metadata, setup_logging, write_json
 from xlu.modeling import get_decoder_layers, load_model, load_tokenizer, num_layers, save_rmu_patch
 from xlu.quant import normalize_quant, rmu_module_names
 from xlu.unlearn.cli import add_rmu_args, load_corpora, rmu_config_from_args
-from xlu.unlearn.rmu import activation_norms, run_rmu
+from xlu.unlearn.rmu import activation_norms, position_norm_profile, run_rmu
 
 log = logging.getLogger("rmu_sweep")
 
@@ -86,9 +86,13 @@ def main() -> None:
     max_batches = args.max_num_batches
     forget_b, retain_b = load_corpora(args, max_batches)
     norm_texts = [t for b in forget_b[:8] for t in b]
-    norms = activation_norms(model, tok, norm_texts, sorted(set(args.layers)), max_len=args.forget_max_len)
-    log.info("mean residual norm (content tokens) per layer: %s", {k: round(v, 1) for k, v in norms.items()})
+    norms = activation_norms(model, tok, norm_texts, sorted(set(args.layers)), max_len=args.forget_max_len,
+                             mask_mode=args.loss_mask)
+    log.info("mean residual norm (%s tokens) per layer: %s", args.loss_mask, {k: round(v, 1) for k, v in norms.items()})
     write_json(out / "activation_norms.json", norms)
+    profile = position_norm_profile(model, tok, norm_texts, sorted(set(args.layers)), max_len=args.forget_max_len)
+    log.info("position-0 norm / median of positions 1-63: %s", {k: round(v["pos0_ratio"], 2) for k, v in profile.items()})
+    write_json(out / "position_norms.json", profile)
 
     # remember original weights of every matrix any grid point may touch
     _, layers = get_decoder_layers(model)

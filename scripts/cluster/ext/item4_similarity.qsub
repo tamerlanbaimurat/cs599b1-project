@@ -1,0 +1,20 @@
+#!/bin/bash -l
+# Item 4 similarity matrices (docs/item4_protocol.md §3). CPU only, offline: loads the Gemma and
+# Qwen tokenizers, never model weights. Reads the extension checkout's Alpaca and WMDP-Bio
+# question files; writes numbers only to runs/ext/item4/ (similarity.csv, roundtrip.json,
+# metadata.json). rapidfuzz comes from an ephemeral `uv run --with` overlay; uv.lock is unchanged.
+#$ -P cs599b1
+#$ -N xlu_ext_item4_sim
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -pe omp 8
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+out=runs/ext/item4
+test ! -e "$out/similarity.csv" || { echo "$out/similarity.csv exists; refusing to overwrite" >&2; exit 1; }
+test -s data/ext/models/Qwen3-8B_manifest.json || { echo "no verified Qwen3-8B download" >&2; exit 1; }
+uv run --no-sync --with rapidfuzz==3.14.7 python scripts/cluster/ext/item4_similarity.py \
+  --tokenizer gemma=google/gemma-3-12b-it --tokenizer qwen="$PWD/data/ext/models/Qwen3-8B" \
+  --workers "${NSLOTS:-1}" --out "$out"

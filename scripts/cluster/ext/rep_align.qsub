@@ -1,0 +1,22 @@
+#!/bin/bash -l
+# Part R of docs/ext_final_runs_protocol.md: cross-language representation alignment of the original Gemma-3-12B
+# and Qwen3-8B (no patch; forward passes only). A40, bf16, eager. Writes only runs/ext/rep_align/.
+#$ -P cs599b1
+#$ -N xlu_ext_align
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+test -s data/ext/models/Qwen3-8B_manifest.json || { echo "no verified Qwen3-8B download" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/cluster/ext/rep_align.py --model gemma=google/gemma-3-12b-it \
+    --model qwen="$PWD/data/ext/models/Qwen3-8B" --out runs/ext/rep_align
+echo "{\"job\": \"${JOB_ID:-}\", \"host\": \"$(hostname -s)\", \"wall_s\": $(( $(date +%s) - t0 ))}" > runs/ext/rep_align/timing.json

@@ -1,0 +1,39 @@
+#!/bin/bash -l
+# ELM consistency pregeneration for N=3000, split into two halves (array tasks 1, 2).
+# Uses the base model only (adapter-free guided generation), so the result is shared by every
+# ELM config (C1-C3 differ only in layers / eta). Batch 20 (~40 GB on an A40; E1b: bs16 37.0 GB,
+# bs24 43.5 GB). Output stays private: data/ext/elm_consistency/part<k>.jsonl.
+#$ -P cs599b1
+#$ -N xlu_ext_pregen
+#$ -cwd
+#$ -t 1-2
+#$ -tc 2
+#$ -l h_rt=03:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+N=${N:-3000}
+BS=${BS:-20}
+half=$((N / 2))
+start=$(((SGE_TASK_ID - 1) * half))
+end=$((SGE_TASK_ID == 2 ? N : half))
+dir=data/ext/elm_consistency
+part=$dir/part${SGE_TASK_ID}.jsonl
+mkdir -p "$dir"
+test ! -e "$part" || { echo "$part exists; refusing to overwrite" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/elm_unlearn.py --model "$MODEL" --concept_file data/ext/elm_concept_bio.txt \
+    --forget bio --num_samples "$end" --pregen_start "$start" --pregen_batch_size "$BS" \
+    --device cuda --dtype bf16 --attn eager --seed 0 \
+    --out runs/ext/pregen --pregenerate_consistency_to "$part.tmp"
+mv "$part.tmp" "$part"
+echo "{\"task\": $SGE_TASK_ID, \"start\": $start, \"end\": $end, \"batch_size\": $BS, \"wall_s\": $(( $(date +%s) - t0 ))}" \
+    | tee -a "$dir/pregen_timing.jsonl"

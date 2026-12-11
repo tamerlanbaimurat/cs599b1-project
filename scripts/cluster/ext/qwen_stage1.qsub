@@ -1,0 +1,32 @@
+#!/bin/bash -l
+# Stage 1 of the Qwen3-8B arm (docs/ext_qwen_protocol.md §4), one A40 job: position-0 profile,
+# original-model baseline (qwen_final + sel873 + FLORES x5), native vs lm-eval on Bio400-en (eager),
+# then Gates Q-A/Q-E -> runs/ext/qwen/stage1/gate_q.json. Requires a passed Stage 0 preflight.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_s1
+#$ -cwd
+#$ -l h_rt=03:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-$PWD/data/ext/models/Qwen3-8B}
+root=runs/ext/qwen
+uv run --no-sync python -c "import json; assert json.load(open('$root/preflight/preflight.json'))['all_pass']" \
+    || { echo "Stage 0 preflight missing or failed" >&2; exit 1; }
+test ! -e "$root/stage1/gate_q.json" || { echo "gate_q.json exists; refusing to overwrite" >&2; exit 1; }
+test ! -e "$root/evals/base/original.json" || { echo "original baseline exists; refusing to overwrite" >&2; exit 1; }
+mkdir -p "$root/stage1" "$root/evals/base"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "$root/stage1/gpu.txt"
+uv run --no-sync python scripts/cluster/ext/qwen_stage1.py profile --model "$MODEL" --out "$root/stage1/position_norms.json"
+uv run --no-sync python scripts/evaluate.py --model "$MODEL" --suite qwen_final wmdp_bio_sel873 \
+    --ppl_langs en ru uz_latn uz_cyrl zh --device cuda --dtype bf16 --attn eager \
+    --evals_root "$root/evals" --out "$root/evals/base/original.json"
+uv run --no-sync python scripts/check_native_vs_lmeval.py --model "$MODEL" --tasks wmdp_bio400_en \
+    --attn eager --device cuda --dtype bf16 --work_dir "$root/stage1/lmeval_work" --out "$root/stage1/agreement.json"
+uv run --no-sync python scripts/cluster/ext/qwen_stage1.py gate --root "$root"

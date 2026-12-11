@@ -1,0 +1,37 @@
+#!/bin/bash -l
+# Post-hoc uz_latn runs (docs/ext_qwen_protocol.md §9, amendment 2026-12-06). Same settings as
+# qwen_relearn.qsub. Tasks 1-3: unlearned seeds 0-2; task 4: original seed 0 (timing-file tasks 13-16). A40, -tc 2.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_uzl
+#$ -cwd
+#$ -t 1-4
+#$ -tc 2
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-$PWD/data/ext/models/Qwen3-8B}
+root=runs/ext/qwen
+source scripts/cluster/ext/qwen_ok.sh selected
+source scripts/cluster/ext/qwen_ok.sh first_run
+uv run --no-sync python -c "import json; assert json.load(open('$root/stage1/gate_q.json'))['bio400_usable']['uz_latn']"
+lang=uz_latn
+if [ "$SGE_TASK_ID" -le 3 ]; then start=unlearned; seed=$((SGE_TASK_ID - 1)); else start=original; seed=0; fi
+out=$root/ft/$start/$lang/seed$seed
+test ! -e "$out/checkpoint-300" || { echo "$out already complete" >&2; exit 0; }
+test ! -e "$out" || { echo "$out exists but is incomplete; not overwriting" >&2; exit 1; }
+patch=(); if [ "$start" = unlearned ]; then patch=(--rmu_patch "$root/rmu/rmu_patch.safetensors"); fi
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/finetune_lora.py --model "$MODEL" ${patch[@]+"${patch[@]}"} \
+    --lang "$lang" --seed "$seed" --out "$out" --evals_root "$root/evals" \
+    --device cuda --dtype bf16 --attn eager --grad_ckpt --micro_batch_size 2 \
+    --eval_intermediate qwen_intermediate --eval_final qwen_final
+echo "{\"task\": $((12 + SGE_TASK_ID)), \"start\": \"$start\", \"lang\": \"$lang\", \"seed\": $seed, \"wall_s\": $(( $(date +%s) - t0 ))}" \
+    >> "$root/relearn_timing.jsonl"

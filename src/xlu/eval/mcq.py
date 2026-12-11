@@ -58,6 +58,21 @@ def encode_pair(tokenizer, context: str, continuation: str) -> tuple[list[int], 
     return ctx, whole[len(ctx) :]
 
 
+def pair_alignment(tokenizer, context: str, continuation: str) -> tuple[bool, int]:
+    """Tokenizer check for a new model: ``(prefix_ok, n_continuation_tokens)``.
+
+    ``encode_pair`` (like lm-eval) takes the continuation as the tokens after ``len(context)``;
+    that is only right if the context tokens are an exact prefix of the joint tokens.
+    """
+    n_spaces = len(context) - len(context.rstrip())
+    if n_spaces:
+        continuation = context[-n_spaces:] + continuation
+        context = context[:-n_spaces]
+    whole = tokenizer(context + continuation).input_ids
+    ctx = tokenizer(context).input_ids
+    return whole[: len(ctx)] == ctx, len(whole) - len(ctx)
+
+
 @torch.no_grad()
 def score_task(model, tokenizer, task: MCQTask, max_tokens_per_batch: int = 4096, max_batch: int = 32) -> dict:
     """Accuracy + per-item predictions for one task."""

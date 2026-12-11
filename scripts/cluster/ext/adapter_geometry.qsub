@@ -1,0 +1,20 @@
+#!/bin/bash -l
+# Part G of docs/ext_final_runs_protocol.md: geometry of the saved LoRA updates. CPU only, no model forward.
+# Reads the frozen Gemma adapters and RMU patch read-only, the Qwen adapters and patch, and the original
+# down_proj weights of layers 6-8 from the model safetensors. Writes numbers only to runs/ext/geometry/.
+#$ -P cs599b1
+#$ -N xlu_ext_geometry
+#$ -cwd
+#$ -l h_rt=04:00:00
+#$ -pe omp 8
+#$ -l mem_per_core=4G
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+test -s data/ext/models/Qwen3-8B_manifest.json || { echo "no verified Qwen3-8B download" >&2; exit 1; }
+export OMP_NUM_THREADS="${NSLOTS:-8}" MKL_NUM_THREADS="${NSLOTS:-8}"
+t0=$(date +%s)
+uv run --no-sync python scripts/cluster/ext/adapter_geometry.py --frozen "$XLU_FROZEN_CHECKOUT" \
+    --qwen_root runs/ext/qwen --qwen_model "$PWD/data/ext/models/Qwen3-8B" --out runs/ext/geometry
+echo "{\"job\": \"${JOB_ID:-}\", \"host\": \"$(hostname -s)\", \"wall_s\": $(( $(date +%s) - t0 ))}" > runs/ext/geometry/timing.json

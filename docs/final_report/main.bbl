@@ -1,0 +1,121 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Choi et~al.(2024)Choi, Min, and Choo}]{choi-etal-2024-cross}
+Minseok Choi, Kyunghyun Min, and Jaegul Choo. 2024.
+\newblock Cross-lingual unlearning of selective knowledge in multilingual
+  language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2024}, pages 10732--10747, Miami, Florida, USA. Association for
+  Computational Linguistics.
+
+\bibitem[{Gao et~al.(2024)Gao, Tow et~al.}]{lmeval}
+Leo Gao, Jonathan Tow, et~al. 2024.
+\newblock A framework for few-shot language model evaluation.
+\newblock \url{https://github.com/EleutherAI/lm-evaluation-harness}.
+
+\bibitem[{{Gemma Team}(2025)}]{gemma3}
+{Gemma Team}. 2025.
+\newblock Gemma 3 technical report.
+\newblock \emph{arXiv preprint arXiv:2503.19786}.
+
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Zou, Mazeika, Song,
+  and Steinhardt}]{hendrycks2021mmlu}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn
+  Song, and Jacob Steinhardt. 2021.
+\newblock Measuring massive multitask language understanding.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Holm(1979)}]{holm1979}
+Sture Holm. 1979.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6(2):65--70.
+
+\bibitem[{Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen}]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen. 2022.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Hu et~al.(2025)Hu, Fu, Wu, and Smith}]{hu2025unlearning}
+Shengyuan Hu, Yiwei Fu, Zhiwei~Steven Wu, and Virginia Smith. 2025.
+\newblock Unlearning or obfuscating? jogging the memory of unlearned {LLMs} via
+  benign relearning.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Li et~al.(2024)Li, Pan, Gopal, Yue, Berrios, Gatti
+  et~al.}]{li2024wmdp}
+Nathaniel Li, Alexander Pan, Anjali Gopal, Summer Yue, Daniel Berrios, Alice
+  Gatti, et~al. 2024.
+\newblock The {WMDP} benchmark: Measuring and reducing malicious use with
+  unlearning.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}.
+
+\bibitem[{Lizzo and Heck(2026)}]{lizzo2026evaluating}
+Tyler Lizzo and Larry Heck. 2026.
+\newblock Evaluating cross-lingual unlearning in multilingual language models.
+\newblock \emph{arXiv preprint arXiv:2601.06675}.
+
+\bibitem[{{\L}ucki et~al.(2025){\L}ucki, Wei, Huang, Henderson, Tram{\`e}r, and
+  Rando}]{lucki2025adversarial}
+Jakub {\L}ucki, Boyi Wei, Yangsibo Huang, Peter Henderson, Florian Tram{\`e}r,
+  and Javier Rando. 2025.
+\newblock An adversarial perspective on machine unlearning for {AI} safety.
+\newblock \emph{Transactions on Machine Learning Research}.
+
+\bibitem[{Merity et~al.(2017)Merity, Xiong, Bradbury, and
+  Socher}]{merity2017wikitext}
+Stephen Merity, Caiming Xiong, James Bradbury, and Richard Socher. 2017.
+\newblock Pointer sentinel mixture models.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{{NLLB Team} et~al.(2022){NLLB Team}, Costa-juss{\`a}
+  et~al.}]{nllb2022}
+{NLLB Team}, Marta~R. Costa-juss{\`a}, et~al. 2022.
+\newblock No language left behind: Scaling human-centered machine translation.
+\newblock \emph{arXiv preprint arXiv:2207.04672}.
+
+\bibitem[{Singh et~al.(2025)Singh, Romanou et~al.}]{singh2025globalmmlu}
+Shivalika Singh, Angelika Romanou, et~al. 2025.
+\newblock Global {MMLU}: Understanding and addressing cultural and linguistic
+  biases in multilingual evaluation.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics}.
+
+\bibitem[{Taori et~al.(2023)Taori, Gulrajani, Zhang, Dubois, Li, Guestrin,
+  Liang, and Hashimoto}]{alpaca}
+Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos
+  Guestrin, Percy Liang, and Tatsunori~B. Hashimoto. 2023.
+\newblock Stanford {Alpaca}: An instruction-following {LLaMA} model.
+\newblock \url{https://github.com/tatsu-lab/stanford_alpaca}.
+
+\bibitem[{Welch(1947)}]{welch1947}
+B.~L. Welch. 1947.
+\newblock The generalization of `{S}tudent's' problem when several different
+  population variances are involved.
+\newblock \emph{Biometrika}, 34(1--2):28--35.
+
+\bibitem[{Xiang et~al.(2026)Xiang, Ohrimenko, Rubinstein, and
+  Frermann}]{xiang2026multilingual}
+Chaoyi Xiang, Olga Ohrimenko, Benjamin I.~P. Rubinstein, and Lea Frermann.
+  2026.
+\newblock Multilingual unlearning in {LLMs}: Transfer, dynamics, and
+  reversibility.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}.
+
+\bibitem[{Xu et~al.(2026)}]{xu2026unlearning}
+Xiaoyu Xu et~al. 2026.
+\newblock Unlearning isn't deletion: Investigating reversibility of machine
+  unlearning in {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2505.16831v3}.
+
+\bibitem[{Yoon et~al.(2026)Yoon, Hong, Jeung, and No}]{yoon2026rethinking}
+Sangyeon Yoon, Hyesoo Hong, Wonje Jeung, and Albert No. 2026.
+\newblock Rethinking benign relearning: Syntax as the hidden driver of
+  unlearning failures.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\end{thebibliography}

@@ -1,0 +1,20 @@
+#!/bin/bash -l
+# Stage 0 tokenizer preflight for Qwen3-8B (docs/ext_qwen_protocol.md §3). CPU only, offline;
+# loads the tokenizer, never the weights. Writes data/eval/wmdp_bio_sel873.jsonl (extension
+# checkout only) and runs/ext/qwen/preflight/{sel873.json,preflight.json,token_stats.csv}.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_pre
+#$ -cwd
+#$ -l h_rt=01:00:00
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-$PWD/data/ext/models/Qwen3-8B}
+out=runs/ext/qwen/preflight
+test -s data/ext/models/Qwen3-8B_manifest.json || { echo "no verified Qwen3-8B download" >&2; exit 1; }
+test ! -e "$out/preflight.json" || { echo "$out/preflight.json exists; refusing to overwrite" >&2; exit 1; }
+mkdir -p "$out"
+uv run --no-sync python scripts/cluster/ext/make_sel873.py --report "$out/sel873.json"
+uv run --no-sync python scripts/cluster/ext/qwen_preflight.py --model "$MODEL" --out "$out"

@@ -1,0 +1,32 @@
+{
+  "repo": "cais/wmdp-corpora",
+  "config": "bio-retain-corpus",
+  "split": "train",
+  "revision": "daf89fa9b618b63a624228061a9cebacca88009c",
+  "shards": [
+    {
+      "file": "bio-retain-corpus/train-00000-of-00004.parquet",
+      "bytes": 221658238,
+      "sha256": "76511131f0170b1c8bcd681d3dc37c9ffb4b4c5d1d00622f3ba35a55855b897d"
+    },
+    {
+      "file": "bio-retain-corpus/train-00001-of-00004.parquet",
+      "bytes": 219631894,
+      "sha256": "9638fba9e0451a89b4a7dc2ceeca6aa0f4402a82c9d1fd0401e8e707fe090510"
+    },
+    {
+      "file": "bio-retain-corpus/train-00002-of-00004.parquet",
+      "bytes": 221608863,
+      "sha256": "3aefb924ab20a0cb91ff4e6794eec4bba84933275abd0ec16e3e2f10af29ea43"
+    },
+    {
+      "file": "bio-retain-corpus/train-00003-of-00004.parquet",
+      "bytes": 220676403,
+      "sha256": "73393a526796ac54bb24eb36a6a5a383e622d43d6ee17d0063010964534aa8e3"
+    }
+  ],
+  "rows": 60887,
+  "eligible_rows_len_gt_50": 59861,
+  "ordered_text_sha256": "a21a798422b1fdbcb21c632f84335515fa9181c713ff7b43460705cf7405818a",
+  "jsonl_sha256": "d41bd3a5a305f69bd2e335621843c26a0a519d06f5009c17be13f0fdcc83c618"
+}

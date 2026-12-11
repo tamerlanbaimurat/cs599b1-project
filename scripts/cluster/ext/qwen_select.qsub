@@ -1,0 +1,13 @@
+#!/bin/bash -l
+# RMU selection (docs/ext_qwen_protocol.md §5), CPU. Submit with -v ROUND=1|2.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_select
+#$ -cwd
+#$ -l h_rt=00:30:00
+#$ -pe omp 1
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+source scripts/cluster/ext/qwen_ok.sh gate
+uv run --no-sync python scripts/cluster/ext/qwen_select.py --round "${ROUND:?set ROUND}"

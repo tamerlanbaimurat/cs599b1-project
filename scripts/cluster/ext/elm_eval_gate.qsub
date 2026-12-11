@@ -1,0 +1,28 @@
+#!/bin/bash -l
+# Gate E2 for one ELM config on L40S (same GPU type as the frozen baselines):
+# merged dense patch on rmu_pilot + Bio400-en, attached adapter on Bio400-en, then the gate check.
+# Submit with -v CFG=c1|c2|c3|c4.
+#$ -P cs599b1
+#$ -N xlu_ext_gate
+#$ -cwd
+#$ -l h_rt=01:30:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=L40S
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+root=runs/ext/${CFG:?set CFG}
+test -s "$root/train/elm_patch.safetensors" || { echo "no trained patch for $CFG" >&2; exit 1; }
+test ! -e "$root/gate_e2.json" || { echo "$root/gate_e2.json exists; refusing to overwrite" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "$root/gate_gpu.txt"
+common=(--model "$MODEL" --device cuda --dtype bf16 --attn eager --evals_root "$root/evals")
+uv run --no-sync python scripts/evaluate.py "${common[@]}" --rmu_patch "$root/train/elm_patch.safetensors" \
+    --suite rmu_pilot wmdp_bio400_en --out "$root/evals/merged.json"
+uv run --no-sync python scripts/evaluate.py "${common[@]}" --adapters "$root/train/adapter" --skip_base \
+    --suite wmdp_bio400_en --out "$root/evals/adapter.json"
+uv run --no-sync python scripts/cluster/ext/elm_gate.py --root "$root"

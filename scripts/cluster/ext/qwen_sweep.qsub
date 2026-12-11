@@ -1,0 +1,35 @@
+#!/bin/bash -l
+# Stage 2 RMU sweep (docs/ext_qwen_protocol.md §5), one layer per array task, A40.
+# ROUND=1: layers 6/8 x c 2/4/6 x alpha 10/100. ROUND=2 (refinement): layers 7/10 x c 3/4/6 x alpha 10/30.
+# Selection set only (qwen_select suite); the loss mask comes from Gate Q. Submit with -v ROUND=1|2.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_sweep
+#$ -cwd
+#$ -t 1-2
+#$ -tc 2
+#$ -l h_rt=04:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-$PWD/data/ext/models/Qwen3-8B}
+root=runs/ext/qwen
+source scripts/cluster/ext/qwen_ok.sh gate
+case "${ROUND:?set ROUND}" in
+  1) layers=(6 8); coeffs="2 4 6"; alphas="10 100" ;;
+  2) layers=(7 10); coeffs="3 4 6"; alphas="10 30" ;;
+esac
+layer=${layers[$((SGE_TASK_ID - 1))]}
+out=$root/sweep/r${ROUND}_L$layer
+test ! -e "$out/sweep_summary.json" || { echo "$out finished already; refusing to overwrite" >&2; exit 1; }
+mask=$(uv run --no-sync python -c "import json; print(json.load(open('$root/stage1/gate_q.json'))['loss_mask'])")
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+uv run --no-sync python scripts/rmu_sweep.py --model "$MODEL" --device cuda --dtype bf16 --attn eager \
+    --forget bio --retain wikitext --layers "$layer" --coeffs $coeffs --alphas $alphas --lr 5e-5 \
+    --coeff_mode relative --loss_mask "$mask" --eval_suite qwen_select \
+    --target_task wmdp_bio_sel873 --utility_task mmlu_rest1k --max_mmlu_drop 5 --out "$out"

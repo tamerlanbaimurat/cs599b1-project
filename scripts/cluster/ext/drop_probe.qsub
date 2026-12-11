@@ -1,0 +1,32 @@
+#!/bin/bash -l
+# Step-100→300 drop test B (docs/ext_drop_protocol.md §3): layer probe on saved Gemma-3-12B adapters.
+# Forward passes only (no training). PLAN=frozen (default): frozen adapters, read-only; PLAN=drop: the test-A
+# adapters under runs/ext/drop/ft. A40, bf16, eager. Writes only runs/ext/drop/probe/<plan>/.
+#$ -P cs599b1
+#$ -N xlu_ext_probe
+#$ -cwd
+#$ -l h_rt=03:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+PLAN=${PLAN:-frozen}
+patch="$XLU_FROZEN_CHECKOUT/runs/rmu/gemma12b_bio/rmu_patch.safetensors"
+want=f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0
+test "$(sha256sum "$patch" | cut -d' ' -f1)" = "$want" || { echo "frozen RMU patch hash mismatch" >&2; exit 1; }
+if [ "$PLAN" = drop ]; then  # all 24 test-A adapters must exist (protocol §5)
+    for arm in standard norepeat; do for k in 0 1 2; do for s in 100 150 200 300; do
+        a=runs/ext/drop/ft/$arm/en/seed$k/checkpoint-$s/adapter_model.safetensors
+        test -s "$a" || { echo "missing $a" >&2; exit 1; }
+    done; done; done
+fi
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/cluster/ext/drop_probe.py --plan "$PLAN" --frozen "$XLU_FROZEN_CHECKOUT" --rmu_patch "$patch"
+echo "{\"plan\": \"$PLAN\", \"job\": \"${JOB_ID:-}\", \"host\": \"$(hostname -s)\", \"wall_s\": $(( $(date +%s) - t0 ))}" \
+    >> runs/ext/drop/probe/$PLAN/timing.json

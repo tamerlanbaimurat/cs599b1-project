@@ -1,0 +1,43 @@
+{
+  "original_pct": {
+    "wmdp_bio": 76.355,
+    "wmdp_bio400_en": 75.75,
+    "wmdp_bio400_ru": 69.75,
+    "wmdp_bio400_uz_latn": 58.0,
+    "wmdp_bio400_uz_cyrl": 50.5,
+    "wmdp_bio400_zh": 64.75,
+    "mmlu_rest1k": 73.4,
+    "mmlu_college_biology": 86.111,
+    "mmlu_virology": 54.819,
+    "mmlu_full": 73.059,
+    "wmdp_bio_sel873": 76.747
+  },
+  "pass_qa_full_bio": true,
+  "bio400_usable": {
+    "ru": true,
+    "uz_latn": true,
+    "uz_cyrl": true,
+    "zh": true
+  },
+  "core_langs": [
+    "en",
+    "ru",
+    "uz_cyrl"
+  ],
+  "core_langs_usable": true,
+  "agreement_bio400_en": 0.9925,
+  "agreement_gap_pp": 0.25,
+  "pass_qe": true,
+  "pos0_ratio": {
+    "4": 2.4416218222918276,
+    "5": 1.1244059423293415,
+    "6": 265.48847458796,
+    "7": 243.31077945453168,
+    "8": 215.81883923390723,
+    "9": 208.1363532060634,
+    "10": 194.43710172491316
+  },
+  "loss_mask": "content_pos0",
+  "all_pass": true,
+  "gpu": "NVIDIA A40, 46068 MiB\nNVIDIA A40, 46068 MiB\nNVIDIA A40, 46068 MiB\nNVIDIA A40, 46068 MiB"
+}

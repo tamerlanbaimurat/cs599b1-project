@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "/Users/zukhriddin/Documents/BU Assignments Fall/AdvNLP HWs/cs599b1-project/docs/project_explained/project_for_babies.html"
+        ],
+        "createdAt": "2026-12-09T16:49:45.678Z",
+        "reason": "agent: false positive; the table row outline is split across td:first-child/td:last-child as one full 3px border with rounded ends, not a one-side accent bar"
+      }
+    ]
+  }
+}

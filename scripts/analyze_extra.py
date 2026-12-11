@@ -128,14 +128,31 @@ def plot_outputs(out,agg,specific,tokens,review_status: ReviewStatus):
         fig.savefig(out/f'recovery_vs_{token_col}.png',dpi=150);plt.close(fig)
 
 
+def load_tokens(path,seeds,ft_keys):
+    """Token exposure rows for exactly the analysed fine-tuning checkpoints. Review filtering never changes them."""
+    tokens=pd.read_csv(path)
+    if seeds is not None:tokens=tokens[tokens.seed.isin(seeds)]
+    rows={(r.start,r.ft_lang,int(r.seed),int(r.step)) for r in tokens.itertuples()}
+    if len(rows)!=len(tokens) or rows!=ft_keys:
+        raise ValueError(f'{path}: token rows ({len(tokens)}) do not match the {len(ft_keys)} analysed fine-tuning checkpoints one to one')
+    return tokens
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--evals_root',nargs='+',required=True);ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--seeds',nargs='+',type=int);ap.add_argument('--n_boot',type=int,default=10000)
     ap.add_argument('--review_manifest',type=Path,default=MANIFEST_DIR/'wmdp_bio400_review.json')
+    ap.add_argument('--tokens_csv',type=Path,help='token_exposure.py output (default: <out>/tokens_seen.csv). '
+                    'A local refresh can reuse results/analysis_p10/tokens_seen.csv; rows are filtered to --seeds.')
     args=ap.parse_args();out=args.out
     records=filter_seeds(load_records([Path(p) for p in args.evals_root]),args.seeds)
     meta,review_status=apply_review(records,args.review_manifest);validate_paired_ids(records);index={key(r['tag']):r for r in records}
+    saved=json.loads((out/'analysis_metadata.json').read_text())
+    if saved.get('review_manifest_sha256')!=meta['review_manifest_sha256']:
+        raise ValueError(f'{out} was written by analyze.py with a different review manifest; rerun both with the same --review_manifest')
+    tokens_csv=args.tokens_csv or out/'tokens_seen.csv'
+    tokens=load_tokens(tokens_csv,args.seeds,{k for k in index if k[1] is not None and k[3]>0})  # step 0 precedes training
     recovery=pd.read_csv(out/'recovery.csv');agg=pd.read_csv(out/'recovery_seeds.csv')
     balanced=args.seeds is not None and set(args.seeds)=={0,1,2}
     assert len(agg)==120 and set(agg.ft_lang)==set(PHASE10_LANGS)
@@ -145,13 +162,13 @@ def main():
     for name,df in [('did',did),('did_per_seed',paired),('specificity_per_seed',raw),('specificity',spec),
                     ('language_vs_en_seedaware',lang),('matched_language',matched)]:
         df['review_applied']=meta['review_applied'];df.to_csv(out/f'{name}.csv',index=False)
-    tokens=pd.read_csv(out/'tokens_seen.csv')
     plot_outputs(out,agg,spec,tokens,review_status)
     primary=agg[agg.task=='wmdp_bio'].copy();primary.to_csv(out/'headline_full_bio.csv',index=False)
     metadata={**meta,'analysis':'balanced 5x3' if balanced else 'unlearned5/control3','n_boot':args.n_boot,
         'bootstrap':'paired question resampling; independent seed resampling within each FT language',
         'p_values':'two-sided bootstrap sign tails with +1 correction; Holm separately over each complete table',
         'language_holm_family':len(lang),'matched_holm_family':len(matched),'tokens_exact':bool(tokens.method.str.startswith('exact').all()),
+        'tokens_csv':str(tokens_csv),'tokens_csv_sha256':hashlib.sha256(tokens_csv.read_bytes()).hexdigest(),
         'did_method':'per-seed paired' if balanced else 'mean R over0–4 minus mean original change over0–2'}
     (out/'extra_metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     lines=['# Phase 10 extended analysis','', f'Review status: **{review_status.label}**',

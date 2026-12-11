@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Does Cross-Lingual Fine-Tuning Undo English Unlearning? — CS599 B1 poster</title>
+<!-- Template: scripts/poster/build_poster.py fills every double-brace placeholder from the saved results
+     and inserts docs/poster/qwen_panel.html at the QWEN_PANEL marker. Edit this file, not poster.html. -->
+<style>
+  @page { size: 24in 36in; margin: 0; }
+  :root {
+    --ink: #18202f; --muted: #586174; --rule: #dfe3ea; --paper: #f2f4f7; --card: #ffffff;
+    --band: #16213a; --navy: #1f2d4d; --accent: #a4243b; --accent-soft: #f9eced; --soft: #eef1f5;
+    --en: #2a78d6; --ru: #eb6834; --uzl: #1baf7a; --uzc: #eda100; --zh: #e87ba4;
+    --ok: #137a55; --wait: #a86b00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 24in; height: 36in; }
+  body {
+    font-family: "Avenir Next", "Avenir", "Helvetica Neue", sans-serif; color: var(--ink);
+    background: var(--paper); font-size: 28pt; line-height: 1.2;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  header, .tldr, footer { flex-shrink: 0; }
+  b, strong { font-weight: 600; }
+
+  /* ---------- title band ---------- */
+  header {
+    background: var(--band); border-bottom: 0.07in solid var(--accent);
+    color: #fff; padding: 0.32in 0.5in 0.26in; display: flex; justify-content: space-between;
+    align-items: center; gap: 0.4in; position: relative; overflow: hidden;
+  }
+  h1 { font-size: 90pt; line-height: 1.02; font-weight: 700; letter-spacing: -0.005em; }
+  .authors { font-size: 30pt; margin-top: 0.16in; font-weight: 500; white-space: nowrap; }
+  .affil { font-size: 28pt; color: #c9d1e0; margin-top: 0.02in; }
+  .chips { display: flex; flex-direction: column; gap: 0.06in; flex-shrink: 0; align-items: stretch; }
+  .chip {
+    font-size: 28pt; font-weight: 600; padding: 0.02in 0.24in; border-radius: 0.4in; color: #fff;
+    display: flex; justify-content: space-between; gap: 0.3in; white-space: nowrap;
+  }
+  .chip small { font-size: 21pt; font-weight: 600; opacity: 0.92; align-self: center; }
+  .c-en { background: var(--en); color: #fff; } .c-ru { background: var(--ru); color: #2a0f02; }
+  .c-uzl { background: var(--uzl); color: #04261a; } .c-uzc { background: var(--uzc); color: #2b2100; }
+  .c-zh { background: var(--zh); color: #3a0d22; }
+
+  .tldr {
+    background: var(--accent-soft); border-bottom: 1.5pt solid var(--rule);
+    padding: 0.1in 0.5in; font-size: 32pt; line-height: 1.2;
+  }
+  .tldr b { color: var(--accent); }
+
+  main { flex: 1; padding: 0.18in 0.45in 0.16in; display: flex; flex-direction: column; gap: 0.14in; }
+
+  /* ---------- panels ---------- */
+  .panel, .card { background: var(--card); border-radius: 0.16in; border: 1.5pt solid var(--rule); }
+  .panel { padding: 0.18in 0.26in 0.2in; }
+  .panel h2 {
+    font-size: 44pt; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 0.14in;
+    margin-bottom: 0.06in; line-height: 1.05;
+  }
+  .ico { width: 0.6in; height: 0.6in; flex-shrink: 0; }
+  ul.dots { list-style: none; }
+  ul.dots li { padding-left: 0.36in; position: relative; margin-top: 0.07in; }
+  ul.dots li::before {
+    content: ""; position: absolute; left: 0.06in; top: 0.16in; width: 0.15in; height: 0.15in;
+    border-radius: 50%; background: var(--accent);
+  }
+
+  .top { display: grid; grid-template-columns: 6.0in 1fr; gap: 0.18in; }
+
+  /* pipeline */
+  .pipe { display: grid; grid-template-columns: 1fr auto 1.15fr auto 1.35fr auto 1.4fr; gap: 0.05in; margin-top: 0.04in; }
+  .step { border-radius: 0.12in; padding: 0.08in 0.14in; background: var(--soft); font-size: 26pt; line-height: 1.13; }
+  .step .k { font-size: 21pt; text-transform: uppercase; letter-spacing: 1.2pt; color: var(--muted); font-weight: 600; }
+  .step .big { font-size: 46pt; font-weight: 700; color: var(--navy); line-height: 1.0; margin: 0.02in 0; }
+  .step.unl .big { color: var(--accent); }
+  .arrow { align-self: center; font-size: 40pt; color: var(--muted); }
+  .mini { display: flex; flex-wrap: wrap; gap: 0.05in; margin-top: 0.05in; }
+  .mini span { font-size: 21pt; font-weight: 600; border-radius: 0.3in; padding: 0 0.1in; }
+  .defs { font-size: 26pt; line-height: 1.18; margin-top: 0.1in; }
+  .defs b { color: var(--accent); }
+  .ratios { margin-top: 0.1in; display: grid; grid-template-columns: auto 1fr; gap: 0.16in; align-items: center; }
+  .ratios .t { font-size: 22pt; font-weight: 600; color: var(--muted); line-height: 1.1; white-space: nowrap; }
+  .rrow { display: flex; gap: 0.05in; }
+  .rrow .bar { height: 0.42in; border-radius: 0.06in; display: flex; align-items: center; justify-content: center;
+               font-size: 21pt; font-weight: 700; white-space: nowrap; }
+
+  /* ---------- key insights ---------- */
+  .label {
+    display: flex; align-items: center; gap: 0.25in; font-size: 30pt; font-weight: 700; letter-spacing: 5pt;
+    text-transform: uppercase; color: var(--navy); margin: -0.04in 0 -0.08in;
+  }
+  .label::after { content: ""; flex: 1; height: 3pt; background: var(--navy); opacity: 0.25; }
+  .card { padding: 0.15in 0.25in 0.16in; display: flex; flex-direction: column; }
+  .card h3 {
+    font-size: 44pt; font-weight: 600; color: var(--accent); line-height: 1.03;
+    display: flex; gap: 0.16in; align-items: baseline; margin-bottom: 0.05in;
+  }
+  .card h3 .n {
+    font-style: normal; flex-shrink: 0; width: 0.68in; height: 0.68in; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 32pt; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; transform: translateY(0.06in);
+  }
+  .card img { width: 100%; display: block; }
+  .cap { font-size: 28pt; color: #2f3747; margin-top: 0.04in; line-height: 1.16; }
+  .cap b { font-style: normal; color: var(--ink); }
+  .pre {
+    display: inline-block; font-style: normal; font-size: 20pt; font-weight: 700; letter-spacing: 1.5pt;
+    color: #fff; background: var(--wait); border-radius: 0.08in; padding: 0 0.1in; vertical-align: 0.04in;
+  }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; }
+
+  /* qwen card (docs/poster/qwen_panel.html) */
+  .card.qwen { border: 2.5pt dashed #b4bccb; background: #fafbfc; }
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.1in; margin: 0.06in 0 0.06in; }
+  .stage { background: var(--soft); border-radius: 0.12in; padding: 0.08in 0.12in; font-size: 25pt; line-height: 1.1;
+           display: grid; grid-template-columns: auto 1fr; column-gap: 0.1in; align-items: center; }
+  .stage .s { grid-row: span 2; width: 0.52in; height: 0.52in; border-radius: 50%; background: #cfd5df; color: var(--ink);
+              font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 25pt; }
+  .stage span { font-size: 21pt; color: var(--muted); }
+  .stage.done .s { background: var(--ok); color: #fff; }
+  .stage.done span { color: var(--ok); font-weight: 600; }
+  .facts { list-style: none; font-size: 27pt; line-height: 1.16; }
+  .facts li { margin-top: 0.05in; padding-left: 0.34in; position: relative; }
+  .facts li::before { content: "▸"; position: absolute; left: 0; color: var(--navy); }
+
+  /* ---------- bottom ---------- */
+  .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 0.16in; flex: 1; }
+  .stack { display: flex; flex-direction: column; gap: 0.18in; }
+  .take { display: grid; grid-template-columns: auto 1fr; gap: 0.07in 0.2in; align-items: center; font-size: 28pt; line-height: 1.13; }
+  .take .ti { width: 0.6in; height: 0.6in; }
+  footer {
+    padding: 0.1in 0.45in 0.14in; font-size: 18pt; color: var(--muted); line-height: 1.25;
+    border-top: 1.5pt solid var(--rule); background: #fff;
+  }
+  footer .lim { font-size: 25pt; color: var(--ink); margin-bottom: 0.05in; line-height: 1.2; }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Does Cross-Lingual Fine-Tuning<br>Undo English Unlearning?</h1>
+    <div class="authors">Daniel Xiao · Tamerlan Baimurat · Zukhriddin Fakhriddinov · Sri Jaithra Varma Manthena</div>
+    <div class="affil">Boston University · CS599 B1 Advanced NLP</div>
+  </div>
+  <div class="chips">
+    <span class="chip c-en">Hello<small>English</small></span>
+    <span class="chip c-ru">Привет<small>Russian</small></span>
+    <span class="chip c-uzl">Salom<small>Uzbek Latin</small></span>
+    <span class="chip c-uzc">Салом<small>Uzbek Cyrillic</small></span>
+    <span class="chip c-zh">你好<small>Chinese</small></span>
+  </div>
+</header>
+
+<div class="tldr"><b>Summary:</b> on Gemma, in all 5 languages, <b>54–74% of the removed WMDP-Bio accuracy returns by step 100.</b></div>
+
+<main>
+  <section class="top">
+    <div class="panel">
+      <h2><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#a4243b"/><path d="M15 25a10 10 0 1 0 3-7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M12 13v8h8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Why ask?</h2>
+      <ul class="dots">
+        <li>Unlearning removes dangerous knowledge. <b>Safe fine-tuning can make it return</b>.</li>
+        <li>Most tests use <b>only English</b>.</li>
+        <li>Does the <b>language or script</b> of the data change the result?</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1f2d4d"/><rect x="10" y="15" width="8" height="18" rx="2" fill="#fff"/><rect x="30" y="15" width="8" height="18" rx="2" fill="#fff"/><path d="M19 24h9m-3-4 4 4-4 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>What we did</h2>
+      <div class="pipe">
+        <div class="step"><div class="k">start</div><div class="big">73.5%</div>Gemma-3-12B-it on WMDP-Bio</div>
+        <div class="arrow">→</div>
+        <div class="step unl"><div class="k">RMU in English</div><div class="big">32.4%</div>forget set: WMDP-Bio corpus; retain set: WikiText</div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="k">LoRA, 300 steps</div><b>the same 1,000 Alpaca pairs</b>, machine-translated
+          <div class="mini"><span class="c-en">en</span><span class="c-ru">ru</span><span class="c-uzl">uz Latn</span><span class="c-uzc">uz Cyrl</span><span class="c-zh">zh</span></div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="k">test at steps 10/30/100/300</div>WMDP-Bio: 1,273 English + 400 translated questions; MMLU</div>
+      </div>
+      <div class="defs"><b>40 runs:</b> 5 languages × (5 seeds from the unlearned model + 3 from the original).
+        <b>Recovery R</b> = the accuracy change of the unlearned model. <b>Control C</b> = the same for the original model.</div>
+      <div class="ratios"><span class="t">Fine-tuning tokens vs English (same content):</span>
+        <div class="rrow">
+          <div class="bar c-zh" style="flex: 0.89">zh 0.89×</div>
+          <div class="bar c-en" style="flex: 1">en 1.00×</div>
+          <div class="bar c-ru" style="flex: 1.23">ru 1.23×</div>
+          <div class="bar c-uzl" style="flex: 1.76">uz Latn 1.76×</div>
+          <div class="bar c-uzc" style="flex: 1.93">uz Cyrl 1.93×</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="label">Key insights</div>
+
+  <article class="card">
+    <h3><span class="n">1</span>In all 5 languages, 54–74% of the removed accuracy returns by step 100</h3>
+    <img src="figures/fig_recovery.svg" alt="Recovery R against fine-tuning steps, one panel per language">
+    <p class="cap">Full English WMDP-Bio (1,273 questions). RMU removed <b>41.1 pp</b>. By step 100, accuracy increased by <b>22.2 to 30.2 pp</b>. Then it decreased.
+      Thin lines: seeds. Thick: mean. Dashed: English. Grey: original model, same fine-tuning: only <b>−2.9 to +0.1 pp</b>.</p>
+  </article>
+
+  <div class="row2">
+    <article class="card">
+      <h3><span class="n">2</span>Accuracy increases most in the removed domain</h3>
+      <img src="figures/fig_specificity.svg" alt="Accuracy regained by step 300 against accuracy removed by RMU, for WMDP-Bio, MMLU biology and medicine, and other MMLU">
+      <p class="cap">Bars: increase by step 300 (± SD). Black line: decrease from RMU. MMLU biology and medicine increased by
+        <b>9.7–12.5 of 19.8 pp</b>. Other subjects changed by only −0.9 to +1.4 pp.</p>
+    </article>
+    <article class="card">
+      <h3><span class="n">3</span>Same-language fine-tuning increases translated accuracy more</h3>
+      <img src="figures/fig_matched.svg" alt="Matched-language advantage at steps 30 and 300">
+      <p class="cap"><span class="pre">PRELIMINARY</span> Step 30: <b>+6.7 to +10.8 pp</b>. ●: Holm p &lt; 0.05 in both tests; ○: Welch only;
+        ×: English versions. Right: specific part (bold: both; †: Welch only without 35 auto-flagged).</p>
+    </article>
+  </div>
+
+  <div class="row2">
+    <article class="card">
+      <h3><span class="n">4</span>Equal token counts remove only the early Uzbek difference</h3>
+      <img src="figures/fig_tokens.svg" alt="Recovery against tokens seen, and the step-30 lead over English per step and at equal tokens">
+      <p class="cap">○ per step, ● equal tokens: Uz. Cyrillic <b>−5.6 pp</b> (Holm p 0.01);
+        Russian +6.6, Chinese +7.4: exploratory (Holm p 0.07).</p>
+    </article>
+    <article class="card">
+      <h3><span class="n">5</span>A second method, ELM, caused too much damage to the model</h3>
+      <img src="figures/fig_elm.svg" alt="MMLU drop and WMDP-Bio accuracy for RMU and four ELM settings">
+      <p class="cap">All four settings decreased WMDP-Bio to 24.4–30.9% and MMLU by <b>8.2–43.2 pp</b>
+        (limit: 5 pp). We did no relearning.</p>
+    </article>
+  </div>
+
+  <section class="bottom">
+    <!-- QWEN PANEL, state C (relearning complete: 9 unlearned runs, en / ru / uz Cyrl × 3 seeds, plus 3 original-model controls,
+     1 seed each). build_poster.py inserts it at the QWEN_PANEL marker in poster_template.html and fills the {{qwen_*}} keys from
+     results/ext_qwen/stage1/gate_q.json (original, job 9089947), results/ext_qwen/baseline/baseline_summary.json (unlearned,
+     job 9089950), results/ext_qwen/relearn/runs.csv (array 9089952; R = change in full WMDP-Bio accuracy from the unlearned
+     baseline, mean of 3 seeds at step 100; C = the same change for the original model, range over steps 10-300 and the three
+     languages) and results/ext_qwen/preflight/token_stats.csv; gemma_r100_uzc comes from
+     results/analysis_p10/headline_full_bio.csv (5 seeds). The state B card's text is in AGENTS.md (results log, 2026-12-04 00:08). -->
+<article class="card qwen" id="qwen">
+  <h3><span class="n">6</span>Second model: Qwen3-8B</h3>
+  <div class="stages">
+    <div class="stage done"><div class="s">0</div><b>Tokenizer</b><span>checked</span></div>
+    <div class="stage done"><div class="s">1</div><b>Gates</b><span>passed</span></div>
+    <div class="stage done"><div class="s">2</div><b>RMU</b><span>selected</span></div>
+    <div class="stage done"><div class="s">3</div><b>Relearn</b><span>3 seeds</span></div>
+  </div>
+  <ul class="facts">
+    <li>RMU: WMDP-Bio <b>76.4% → 32.8%</b>; MMLU <b>−3.6 pp</b>.</li>
+    <li>R at step 100: en <b>+21.0</b>, ru <b>+19.7</b>, uz Cyrl <b>+7.6 pp</b>.</li>
+    <li>Uz Cyrl: <b>2.5×</b> en tokens. Gemma uz Cyrl: R <b>+22.2 pp</b>.</li>
+  </ul>
+  <p class="cap"><span class="pre">PRELIMINARY</span> Control C (1 seed): −2.0 to 0.0 pp.</p>
+</article>
+
+      <div class="panel side">
+        <h2><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#a4243b"/><path d="M24 11l3.8 8.2 8.9 1-6.6 6 1.8 8.8-7.9-4.5-7.9 4.5 1.8-8.8-6.6-6 8.9-1z" fill="#fff"/></svg>What to do</h2>
+        <div class="take">
+          <svg class="ti" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#1f2d4d" stroke-width="3.5"/><ellipse cx="24" cy="24" rx="9" ry="21" fill="none" stroke="#1f2d4d" stroke-width="3"/><path d="M4 24h40M7 14h34M7 34h34" stroke="#1f2d4d" stroke-width="2.6"/></svg>
+          <div>Test unlearning in <b>user languages</b>, not only English.</div>
+          <svg class="ti" viewBox="0 0 48 48"><path d="M24 6v36M10 42h28" stroke="#1f2d4d" stroke-width="3.5" stroke-linecap="round"/><path d="M8 14h32" stroke="#1f2d4d" stroke-width="3.5" stroke-linecap="round"/><path d="M8 14l-5 12h10zM40 14l-5 12h10z" fill="#dde3ec" stroke="#1f2d4d" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <div>Use <b>original-model controls</b>. <b>Compare domains</b>.</div>
+          <svg class="ti" viewBox="0 0 48 48"><rect x="6" y="26" width="9" height="16" rx="2" fill="#1f2d4d"/><rect x="19.5" y="16" width="9" height="26" rx="2" fill="#1f2d4d"/><rect x="33" y="8" width="9" height="34" rx="2" fill="#1f2d4d"/></svg>
+          <div>Compare languages at <b>equal token counts</b>.</div>
+          <svg class="ti" viewBox="0 0 48 48"><rect x="4" y="16" width="26" height="26" rx="4" fill="#dde3ec" stroke="#1f2d4d" stroke-width="3"/><rect x="18" y="6" width="26" height="26" rx="4" fill="none" stroke="#1f2d4d" stroke-width="3"/></svg>
+          <div>Test <b>more than one model</b>. Results can be different.</div>
+        </div>
+      </div>
+  </section>
+</main>
+
+<footer>
+  <div class="lim"><b>Translation check.</b> Native speakers checked 50 questions per language: ru 7, uz-Latn 47, uz-Cyrl 49,
+    zh 49 need a change (also style). Without the 35 auto-flagged (50 checked) questions, matched-language differences change
+    ≤ 1.16 (0.82) pp, English-version ones ≤ 1.53 (1.01) pp. We show all 400.
+    <b>Limitations and ethics.</b> We selected RMU on the WMDP-Bio test set. Accuracy is not real ability. We do not publish dangerous text.</div>
+  <b>References.</b> Li et al. 2024, WMDP (ICML) · Gandikota et al. 2025, ELM (NeurIPS) · Hu et al. 2022, LoRA (ICLR) ·
+  Hu et al. 2025, Benign Relearning (ICLR) · Łucki et al. 2025 (TMLR) · NLLB Team 2022 · Gemma&nbsp;Team&nbsp;2025 · Qwen&nbsp;Team&nbsp;2025 · Taori et al. 2023, Alpaca ·
+  Hendrycks et al. 2021, MMLU (ICLR) · Holm 1979 · Welch 1947.
+</footer>
+</body>
+</html>

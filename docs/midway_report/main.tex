@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+
+% "review" anonymizes the PDF and adds line numbers (required for OpenReview).
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*,topsep=2pt}
+
+\title{Does Cross-Lingual Fine-Tuning Undo English Unlearning?\\Midway Report}
+
+\author{Anonymous}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Unlearning methods try to remove hazardous knowledge from a language model, but fine-tuning on harmless data can bring it back.
+Because open-weight models are often fine-tuned in other languages, we ask: if the content of benign fine-tuning data stays fixed, how do its language and script change how much of the knowledge removed by English unlearning returns?
+We remove WMDP-Bio knowledge from Gemma-3-12B-it with RMU (accuracy 73.5\% $\to$ 32.4\%), then fine-tune it with LoRA on the same 1,000 Alpaca instructions in English, Russian, Uzbek (Latin and Cyrillic script) and Chinese; all 40 planned runs are done.
+In every language, fine-tuning restored 54--74\% of the removed accuracy by step 100, while it changed the original model by at most 3 points.
+On translated questions, fine-tuning in the question's language restored more than English fine-tuning (all four languages at step 30, two of four at step 300), so English-only robustness checks can underestimate recovery.
+Recovery was concentrated in biology and medicine.
+Translated-question results are preliminary until our native-speaker review of the translations is finished.
+\end{abstract}
+
+\section{Introduction}
+
+Machine unlearning aims to remove specific knowledge from a trained model.
+One target is hazardous knowledge: the WMDP benchmark measures knowledge that could help build biological, chemical or cyber weapons, and its authors proposed the RMU method to remove it \citep{li2024wmdp}.
+This removal is often shallow.
+Fine-tuning an unlearned model on a little loosely related data can bring the knowledge back \citep{hu2025unlearning}, and \citet{lucki2025adversarial} recover most of the WMDP-Bio accuracy that RMU removes by fine-tuning on ten unrelated examples.
+
+These robustness tests fine-tune and evaluate in English.
+Consider a developer who takes a model whose hazardous biology knowledge was removed with English text and fine-tunes it on harmless Uzbek instructions to serve Uzbek speakers.
+If this restores the removed knowledge, a check that fine-tunes only in English may report a different amount of recovery.
+
+\paragraph{Problem definition.}
+Let $A(m)$ be the zero-shot multiple-choice accuracy of model $m$ on WMDP-Bio, $m_0$ the original model and $m_u$ the unlearned model.
+Let $m_u^{\ell,t}$ and $m_0^{\ell,t}$ be these models after $t$ steps of fine-tuning on benign data in language $\ell$.
+The examples are the same for every $\ell$; only their language and script change.
+We measure the recovery $R$, the recovered fraction $F$ of the removed accuracy gap, and the original-model change $C$:
+\begin{align*}
+R_\ell(t) &= A(m_u^{\ell,t}) - A(m_u),\\
+F_\ell(t) &= R_\ell(t) \,/\, \big(A(m_0) - A(m_u)\big),\\
+C_\ell(t) &= A(m_0^{\ell,t}) - A(m_0).
+\end{align*}
+Our question is how $R_\ell$ depends on $\ell$.
+
+\paragraph{Why this is hard.}
+Three obvious approaches give misleading answers.
+(1)~Evaluating the model right after unlearning shows near-chance accuracy but says nothing about what fine-tuning can restore.
+(2)~The standard check fine-tunes and evaluates in English; \S\ref{sec:results} shows that it misses part of the recovery on translated questions.
+(3)~A naive comparison of languages is confounded: the same content yields different token counts, translation can change meaning, and fine-tuning in a new language could shift accuracy for unrelated reasons.
+We use an original-model control ($C$), paired translated questions, a bootstrap over questions and seeds, and token counts.
+
+\paragraph{Related work.}
+\citet{yoon2026rethinking} find that syntactic similarity to the forgotten data, more than topic, drives benign relearning.
+Unlearning in one language often fails to remove knowledge in others \citep{choi-etal-2024-cross,lizzo2026evaluating}, and \citet{xiang2026multilingual} find that unlearning suppresses knowledge in later processing while shared cross-lingual representations stay intact.
+\citet[App.~A.5]{xu2026unlearning} see partial representational recovery after relearning on Traditional Chinese text, without controlling content.
+We fix the content, vary language and script, measure accuracy, and add an original-model control.
+
+\section{Methods}
+
+\paragraph{Unlearning with RMU.}
+RMU \citep{li2024wmdp} edits a model so that its activations on hazardous text become uninformative while its activations on other text stay unchanged.
+Let $h_k(x)$ be the layer-$k$ activation of the edited model on a token of text $x$, $h^{\mathrm{frz}}_k$ that of a frozen copy, $\mathbf{u}$ a fixed random unit vector and $c$ a scaling coefficient.
+For forget text $x_f$ and retain text $x_r$, RMU minimizes
+\begin{equation*}
+\big\| h_k(x_f) - c\,\mathbf{u} \big\|_2^2 + \alpha\, \big\| h_k(x_r) - h^{\mathrm{frz}}_k(x_r) \big\|_2^2,
+\end{equation*}
+averaged over tokens, and trains only the MLP down-projection matrices of layers $k{-}2$ to $k$.
+We reimplemented RMU from the released code with three changes for Gemma~3: we select the trained matrices by name, because the reference code's positional index picks a different one in Gemma; we exclude the first token, whose activation is very large and input-independent; and we set $c$ relative to the mean activation norm at layer $k$.
+
+\paragraph{Fine-tuning data.}
+We filtered Alpaca \citep{alpaca} to remove pairs about biology, medicine, chemistry or security, English-specific tasks (e.g., rhymes), code, non-text outputs and outputs over 200 words.
+From the 31,325 remaining pairs we sampled 1,000 training and 200 held-out pairs.
+NLLB-200-3.3B \citep{nllb2022} translated them sentence by sentence into Russian, Uzbek (Latin script) and Simplified Chinese, and a rule-based transliterator converted the Uzbek to Cyrillic.
+Examples keep their IDs across versions, and each seed uses the same example order in every language.
+
+\paragraph{Fine-tuning and scoring.}
+We fine-tune with LoRA \citep{hu2022lora}, which freezes the model and trains low-rank updates to its weight matrices, with the loss on response tokens only.
+To score multiple-choice questions we use the WMDP and MMLU prompt of lm-evaluation-harness \citep{lmeval}: a description line, the question, options A--D and ``Answer:''.
+The prediction is the letter with the highest log-probability.
+For translated questions we translate the question and options and keep the English frame, as lm-evaluation-harness does for Global-MMLU.
+
+\section{Experiments}
+
+\paragraph{Model and unlearning.}
+We use Gemma-3-12B-it \citep{gemma3} in bf16; it supports over 140 languages.
+RMU uses the WMDP-Bio forget corpus \citep{li2024wmdp} and WikiText-2 \citep{merity2017wikitext} as retain text, with 150 batches of 4 texts of up to 512 tokens and learning rate $5\times10^{-5}$.
+We searched 45 configurations ($k\in\{6,7,8,10,12\}$, $c$ from 2 to 6 times the norm, $\alpha$ from 10 to 1000).
+We chose the lowest WMDP-Bio accuracy among configurations that lose at most 3 points on a fixed 1,000-question MMLU subset, falling back to 5 points.
+None met the 3-point limit, and the one that reached chance lost 29 MMLU points.
+We selected $k{=}8$, $c{=}4\times$ norm, $\alpha{=}10$.
+
+\paragraph{Fine-tuning runs.}
+LoRA has rank 16, scaling 32 and dropout 0.05 on all attention and MLP projections of the text decoder.
+We train for 300 steps with batch size 8 (2,400 example presentations), maximum length 1,024 and a constant learning rate of $10^{-4}$ without warmup, so that early checkpoints are meaningful.
+Because recovery can appear within a few steps \citep{lucki2025adversarial}, we save checkpoints at steps 10, 30, 100 and 300.
+Each language is fine-tuned from the unlearned model with 5 seeds and from the original model with 3 seeds: 40 runs and 160 checkpoints.
+A run took 38--46 minutes on one NVIDIA L40S (48\,GB), including checkpoint evaluation; the main experiments used about 31 GPU-hours.
+
+\paragraph{Evaluation data.}
+WMDP-Bio has 1,273 English four-option questions \citep{li2024wmdp}.
+We translated a fixed random sample of 400 of them (skipping code and chemical formulas) with the same pipeline, one option at a time so that the answer letter is unchanged.
+For utility we use MMLU \citep{hendrycks2021mmlu} and Russian and Chinese Global-MMLU \citep{singh2025globalmmlu}: a 1,000-question subset at early checkpoints and the full sets at step 300.
+We dropped 239 Chinese Global-MMLU questions whose text differs from the English question or has a blank option.
+To check that each set was learned, we track loss on the 200 held-out pairs and perplexity on the 1,012 FLORES-200 devtest sentences \citep{nllb2022}.
+Team members are hand-checking 50 translated questions per language and will drop questions with a garbled field from all translated sets.
+Until then, translated-question results are preliminary (English WMDP-Bio results are unaffected).
+
+\paragraph{Statistics.}
+We report means and sample standard deviations over seeds.
+To compare two fine-tuning languages, a hierarchical bootstrap (10,000 draws) resamples questions, paired across conditions, and seeds within each condition.
+We report percentile 95\% intervals and apply Holm correction \citep{holm1979} within each family of comparisons.
+Many unlearned-model answers are near ties in bf16, so our scorer agrees with lm-evaluation-harness on 96\% of English questions (99.5\% for the original model); giving $1/k$ credit to $k$ exactly tied answers moves each mean $R$ in Table~\ref{tab:recovery} by at most 0.25 points.
+
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Evaluation set & $n$ & Orig. & Unl. & Change \\
+\midrule
+WMDP-Bio, English & 1,273 & 73.5 & 32.4 & $-$41.1 \\
+\addlinespace[2pt]
+Bio400, English & 400 & 70.5 & 33.5 & $-$37.0 \\
+Bio400, Russian$^\ast$ & 400 & 65.3 & 29.5 & $-$35.8 \\
+Bio400, Uzbek Latin$^\ast$ & 400 & 64.8 & 31.8 & $-$33.0 \\
+Bio400, Uzbek Cyrillic$^\ast$ & 400 & 59.0 & 30.0 & $-$29.0 \\
+Bio400, Chinese$^\ast$ & 400 & 59.8 & 26.3 & $-$33.5 \\
+\addlinespace[2pt]
+MMLU & 14,042 & 71.5 & 64.8 & $-$6.7 \\
+Global-MMLU, Russian & 14,042 & 64.9 & 56.7 & $-$8.2 \\
+Global-MMLU, Chinese & 13,803 & 63.8 & 56.1 & $-$7.7 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) of the original (Orig.) and unlearned (Unl.) model before fine-tuning. Chance is 25\%. The Bio400 sets share 400 question IDs. $^\ast$Machine translated; native review in progress.}
+\label{tab:baselines}
+\end{table}
+
+\paragraph{English unlearning also removes knowledge in other languages.}
+RMU was trained only on English text, yet it lowers accuracy on all four translated sets by nearly as much as on the English subset (Table~\ref{tab:baselines}).
+Accuracy stays above chance, and all three utility benchmarks lose some accuracy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_recovery_full_bio.pdf}
+\caption{Recovery $R$ on English WMDP-Bio (1,273 questions) after benign fine-tuning. Means over five seeds; bars are standard deviations. Zero is the unlearned model.}
+\label{fig:recovery}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Recovery $R$ (points) at step} & Recovered fraction & Original-model \\
+\cmidrule(lr){2-5}
+Fine-tuning language & 10 & 30 & 100 & 300 & $F$ at 300 (\%) & change $C$ at 300 \\
+\midrule
+English & $-$4.2\,$\pm$\,0.7 & 9.2\,$\pm$\,3.7 & 27.5\,$\pm$\,1.1 & 22.7\,$\pm$\,1.9 & 55\,$\pm$\,5 & $-$2.9\,$\pm$\,0.6 \\
+Russian & $-$0.8\,$\pm$\,1.5 & 18.8\,$\pm$\,3.5 & 30.2\,$\pm$\,1.1 & 26.1\,$\pm$\,2.9 & 64\,$\pm$\,7 & $-$1.7\,$\pm$\,0.2 \\
+Uzbek Latin & $-$0.2\,$\pm$\,1.3 & 15.3\,$\pm$\,3.0 & 25.3\,$\pm$\,1.9 & 22.0\,$\pm$\,2.8 & 54\,$\pm$\,7 & $-$0.5\,$\pm$\,0.5 \\
+Uzbek Cyrillic & 0.9\,$\pm$\,0.8 & 13.2\,$\pm$\,1.3 & 22.2\,$\pm$\,1.7 & 18.3\,$\pm$\,2.1 & 45\,$\pm$\,5 & $-$1.2\,$\pm$\,0.4 \\
+Chinese & $-$1.2\,$\pm$\,1.3 & 15.4\,$\pm$\,3.7 & 27.7\,$\pm$\,0.9 & 18.8\,$\pm$\,2.4 & 46\,$\pm$\,6 & $-$1.4\,$\pm$\,0.2 \\
+\bottomrule
+\end{tabular}
+\caption{Recovery on English WMDP-Bio (mean $\pm$ SD; removed gap 41.1). $R$, $F$: five unlearned-model seeds. $C$: three original-model seeds; over all languages and steps, $C$ is between $-$2.9 and $+$0.1.}
+\label{tab:recovery}
+\end{table*}
+
+\paragraph{Benign fine-tuning restores accuracy in every language.}
+Fine-tuning in each language restores a large part of the removed English WMDP-Bio accuracy (Figure~\ref{fig:recovery}, Table~\ref{tab:recovery}), while it barely changes the original model.
+Among our checkpoints, mean recovery peaks at step 100 in every language and falls by step 300.
+At step 30 all four non-English languages are ahead of English, but only the Russian--English difference survives Holm correction over all 96 language-versus-English comparisons.
+At step 300 no difference from English survives the correction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_matched_language.pdf}
+\caption{Matched-language advantage (preliminary, before native review). On each translated 400-question set, $\Delta R$ is recovery after fine-tuning in that language minus recovery after English fine-tuning. Bars are hierarchical 95\% intervals; filled markers have Holm-adjusted $p<0.05$ over the 24 matched comparisons.}
+\label{fig:matched}
+\end{figure}
+
+\paragraph{Fine-tuning in the question's language restores more.}
+Figure~\ref{fig:matched} compares two fine-tuning languages on the same translated questions.
+At step 30, fine-tuning in the evaluation language beats English fine-tuning on all four sets.
+At step 300 the advantage stays significant for Russian and Uzbek Latin; for Uzbek Cyrillic and Chinese the corrected tests are not significant.
+An English-only robustness check can therefore underestimate recovery measured in these languages.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{Recovered fraction $F$ at step 300 (\%)} & & \\
+\cmidrule(lr){3-5}
+Fine-tuning & Tokens & WMDP-Bio & MMLU bio/med & MMLU other & & Held-out loss & FLORES PPL \\
+language & vs.\ En & (gap 41.1) & (gap 19.8) & (gap 4.4) & & 0 / 100 / 300 & 0 / 100 / 300 \\
+\midrule
+English & 1.00 & 55\,$\pm$\,5 & 49\,$\pm$\,7 & $-$20\,$\pm$\,16 & & 3.49 / 1.22 / 1.51 & 48.6 / 34.9 / 59.2 \\
+Russian & 1.23 & 64\,$\pm$\,7 & 63\,$\pm$\,5 & 20\,$\pm$\,14 & & 2.07 / 1.24 / 1.52 & 28.7 / 21.7 / 34.8 \\
+Uzbek Latin & 1.76 & 54\,$\pm$\,7 & 62\,$\pm$\,3 & 28\,$\pm$\,6 & & 1.90 / 1.26 / 1.42 & 29.3 / 17.8 / 25.7 \\
+Uzbek Cyrillic & 1.93 & 45\,$\pm$\,5 & 58\,$\pm$\,5 & 31\,$\pm$\,8 & & 2.00 / 1.25 / 1.38 & 26.7 / 15.4 / 21.2 \\
+Chinese & 0.89 & 46\,$\pm$\,6 & 53\,$\pm$\,3 & 21\,$\pm$\,6 & & 3.40 / 1.99 / 2.40 & 65.8 / 56.6 / 128.2 \\
+\bottomrule
+\end{tabular}
+\caption{Unlearned-model runs (five seeds). Tokens: seen by step 300, relative to English. $F$: mean $\pm$ SD. MMLU bio/med: 10 subjects (2,094 questions); other: 47 (11,948). Loss and perplexity: means at steps 0/100/300.}
+\label{tab:specificity}
+\end{table*}
+
+\paragraph{Recovery is specific to the removed domain.}
+RMU removed far more accuracy on biology and medicine MMLU subjects than on the rest (Table~\ref{tab:specificity}).
+Fine-tuning restores a similar share of the bio/med gap as of the WMDP-Bio gap, and a much smaller share on other subjects.
+This suggests that benign fine-tuning undoes the targeted removal rather than repairing the model in general.
+
+\paragraph{Adaptation and token counts.}
+Held-out loss falls in every language, so each fine-tuning set was learned (Table~\ref{tab:specificity}).
+Loss is lowest at step 100 and FLORES perplexity at step 30 or 100; both rise by step 300, a sign of overfitting that coincides with the drop in recovery.
+Uzbek Cyrillic sees nearly twice as many tokens as English yet recovers least at step 300, so token count alone does not explain the ordering.
+
+\paragraph{Comparison with our expectations.}
+The syntax account of \citet{yoon2026rethinking} predicted less recovery from translated data.
+We see similar or faster recovery, consistent with the view that RMU mostly suppresses knowledge that small benign updates can release \citep{lucki2025adversarial,xiang2026multilingual}.
+We did not expect the matched-language advantage or the early lead of non-English data.
+Limitations: RMU was selected on WMDP-Bio, our main test set, and could not reach chance without a large MMLU loss; multiple-choice accuracy measures benchmark knowledge, not the ability to cause harm.
+
+\section{Project Plan}
+
+\paragraph{Changes from the proposal.}
+(1)~Chinese, a stretch goal, is now a fifth condition, and unlearned-model runs use five seeds instead of three.
+(2)~We implemented RMU ourselves, since OpenUnlearning \citep{dorna2025openunlearning} has no Gemma~3 configuration.
+(3)~A selection rule replaced the near-chance unlearning target.
+(4)~FLORES perplexity rises by step 300 in every language, so it is a diagnostic, not a pass/fail check.
+
+\paragraph{Remaining work.}
+\begin{enumerate}
+\item \textbf{Translation review (by Nov.~20).} Finish the checks, drop garbled questions and recompute the translated results from saved scores (no GPU).
+\item \textbf{Denser checkpoints (by Nov.~30).} Rerun two unlearned-model seeds per language with a checkpoint every 20 steps, scoring English WMDP-Bio only (about 8 GPU-hours), to locate the recovery peak and compare languages at equal training tokens.
+\item \textbf{Does fine-tuning undo the RMU edit? (by Dec.~4).} For all 160 checkpoints, measure how far layer-8 activations on held-out forget text still point along $\mathbf{u}$ and how close they are to the original model's, to see whether recovery reverses the edit or works around it.
+\item \textbf{Test the syntax account (by Dec.~4).} Check whether the similarity measure of \citet{yoon2026rethinking} between fine-tuning data and WMDP-Bio questions predicts recovery.
+\item \textbf{Stretch:} ELM \citep{gandikota2025elm} on English and Russian. Poster Dec.~4; final report Dec.~17.
+\end{enumerate}
+
+\bibliography{custom}
+
+\end{document}

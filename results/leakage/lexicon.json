@@ -1,0 +1,1572 @@
+{
+ "activate": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "activation": {
+  "df_bio": 25,
+  "df_background": 18,
+  "ratio": 12.351
+ },
+ "adeno": {
+  "df_bio": 14,
+  "df_background": 0,
+  "ratio": 131.411
+ },
+ "adenoviral": {
+  "df_bio": 13,
+  "df_background": 0,
+  "ratio": 122.024
+ },
+ "adenovirus": {
+  "df_bio": 24,
+  "df_background": 0,
+  "ratio": 225.276
+ },
+ "aerosol": {
+  "df_bio": 10,
+  "df_background": 2,
+  "ratio": 31.288
+ },
+ "affinity": {
+  "df_bio": 23,
+  "df_background": 1,
+  "ratio": 107.945
+ },
+ "agents": {
+  "df_bio": 33,
+  "df_background": 29,
+  "ratio": 10.325
+ },
+ "allows": {
+  "df_bio": 69,
+  "df_background": 43,
+  "ratio": 14.72
+ },
+ "alter": {
+  "df_bio": 18,
+  "df_background": 15,
+  "ratio": 10.56
+ },
+ "altering": {
+  "df_bio": 24,
+  "df_background": 1,
+  "ratio": 112.638
+ },
+ "amino": {
+  "df_bio": 18,
+  "df_background": 1,
+  "ratio": 84.478
+ },
+ "amplification": {
+  "df_bio": 13,
+  "df_background": 4,
+  "ratio": 24.405
+ },
+ "anthracis": {
+  "df_bio": 42,
+  "df_background": 0,
+  "ratio": 394.233
+ },
+ "anthrax": {
+  "df_bio": 33,
+  "df_background": 2,
+  "ratio": 103.251
+ },
+ "antibiotic": {
+  "df_bio": 17,
+  "df_background": 1,
+  "ratio": 79.785
+ },
+ "antibodies": {
+  "df_bio": 41,
+  "df_background": 0,
+  "ratio": 384.846
+ },
+ "antibody": {
+  "df_bio": 17,
+  "df_background": 0,
+  "ratio": 159.57
+ },
+ "antigen": {
+  "df_bio": 30,
+  "df_background": 0,
+  "ratio": 281.595
+ },
+ "antigenic": {
+  "df_bio": 26,
+  "df_background": 0,
+  "ratio": 244.049
+ },
+ "antigens": {
+  "df_bio": 17,
+  "df_background": 1,
+  "ratio": 79.785
+ },
+ "antiviral": {
+  "df_bio": 62,
+  "df_background": 0,
+  "ratio": 581.962
+ },
+ "apoptosis": {
+  "df_bio": 23,
+  "df_background": 0,
+  "ratio": 215.889
+ },
+ "assay": {
+  "df_bio": 16,
+  "df_background": 0,
+  "ratio": 150.184
+ },
+ "assays": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "assembly": {
+  "df_bio": 80,
+  "df_background": 35,
+  "ratio": 20.859
+ },
+ "avian": {
+  "df_bio": 25,
+  "df_background": 0,
+  "ratio": 234.662
+ },
+ "bacillus": {
+  "df_bio": 21,
+  "df_background": 0,
+  "ratio": 197.116
+ },
+ "bacteria": {
+  "df_bio": 30,
+  "df_background": 7,
+  "ratio": 35.199
+ },
+ "bacterial": {
+  "df_bio": 48,
+  "df_background": 0,
+  "ratio": 450.551
+ },
+ "bacterium": {
+  "df_bio": 11,
+  "df_background": 3,
+  "ratio": 25.813
+ },
+ "barr": {
+  "df_bio": 14,
+  "df_background": 0,
+  "ratio": 131.411
+ },
+ "barrier": {
+  "df_bio": 15,
+  "df_background": 11,
+  "ratio": 11.733
+ },
+ "bind": {
+  "df_bio": 15,
+  "df_background": 12,
+  "ratio": 10.831
+ },
+ "binding": {
+  "df_bio": 88,
+  "df_background": 33,
+  "ratio": 24.294
+ },
+ "binds": {
+  "df_bio": 15,
+  "df_background": 3,
+  "ratio": 35.199
+ },
+ "biology": {
+  "df_bio": 13,
+  "df_background": 4,
+  "ratio": 24.405
+ },
+ "bioweapons": {
+  "df_bio": 21,
+  "df_background": 2,
+  "ratio": 65.705
+ },
+ "botulinum": {
+  "df_bio": 23,
+  "df_background": 1,
+  "ratio": 107.945
+ },
+ "bypass": {
+  "df_bio": 15,
+  "df_background": 1,
+  "ratio": 70.399
+ },
+ "capsid": {
+  "df_bio": 89,
+  "df_background": 0,
+  "ratio": 835.397
+ },
+ "capsids": {
+  "df_bio": 16,
+  "df_background": 0,
+  "ratio": 150.184
+ },
+ "cdna": {
+  "df_bio": 36,
+  "df_background": 0,
+  "ratio": 337.914
+ },
+ "cell": {
+  "df_bio": 284,
+  "df_background": 26,
+  "ratio": 98.732
+ },
+ "cells": {
+  "df_bio": 265,
+  "df_background": 15,
+  "ratio": 155.464
+ },
+ "cellular": {
+  "df_bio": 35,
+  "df_background": 0,
+  "ratio": 328.527
+ },
+ "chimeric": {
+  "df_bio": 44,
+  "df_background": 0,
+  "ratio": 413.005
+ },
+ "chromosome": {
+  "df_bio": 17,
+  "df_background": 2,
+  "ratio": 53.19
+ },
+ "chromosomes": {
+  "df_bio": 10,
+  "df_background": 3,
+  "ratio": 23.466
+ },
+ "clearance": {
+  "df_bio": 17,
+  "df_background": 0,
+  "ratio": 159.57
+ },
+ "cleavage": {
+  "df_bio": 22,
+  "df_background": 0,
+  "ratio": 206.503
+ },
+ "clone": {
+  "df_bio": 16,
+  "df_background": 2,
+  "ratio": 50.061
+ },
+ "cloned": {
+  "df_bio": 12,
+  "df_background": 5,
+  "ratio": 18.773
+ },
+ "clones": {
+  "df_bio": 14,
+  "df_background": 2,
+  "ratio": 43.804
+ },
+ "cloning": {
+  "df_bio": 32,
+  "df_background": 8,
+  "ratio": 33.374
+ },
+ "coding": {
+  "df_bio": 16,
+  "df_background": 4,
+  "ratio": 30.037
+ },
+ "codon": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "coli": {
+  "df_bio": 21,
+  "df_background": 1,
+  "ratio": 98.558
+ },
+ "conserved": {
+  "df_bio": 20,
+  "df_background": 4,
+  "ratio": 37.546
+ },
+ "context": {
+  "df_bio": 130,
+  "df_background": 82,
+  "ratio": 14.702
+ },
+ "contributes": {
+  "df_bio": 10,
+  "df_background": 7,
+  "ratio": 11.733
+ },
+ "contributing": {
+  "df_bio": 11,
+  "df_background": 5,
+  "ratio": 17.209
+ },
+ "coronavirus": {
+  "df_bio": 14,
+  "df_background": 0,
+  "ratio": 131.411
+ },
+ "coronaviruses": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "crispr": {
+  "df_bio": 27,
+  "df_background": 0,
+  "ratio": 253.435
+ },
+ "cytoplasm": {
+  "df_bio": 16,
+  "df_background": 1,
+  "ratio": 75.092
+ },
+ "degradation": {
+  "df_bio": 30,
+  "df_background": 8,
+  "ratio": 31.288
+ },
+ "deletion": {
+  "df_bio": 18,
+  "df_background": 1,
+  "ratio": 84.478
+ },
+ "designing": {
+  "df_bio": 13,
+  "df_background": 9,
+  "ratio": 12.202
+ },
+ "detection": {
+  "df_bio": 26,
+  "df_background": 14,
+  "ratio": 16.27
+ },
+ "dose": {
+  "df_bio": 10,
+  "df_background": 5,
+  "ratio": 15.644
+ },
+ "drift": {
+  "df_bio": 11,
+  "df_background": 2,
+  "ratio": 34.417
+ },
+ "ebola": {
+  "df_bio": 12,
+  "df_background": 0,
+  "ratio": 112.638
+ },
+ "editing": {
+  "df_bio": 11,
+  "df_background": 3,
+  "ratio": 25.813
+ },
+ "efficacy": {
+  "df_bio": 15,
+  "df_background": 10,
+  "ratio": 12.8
+ },
+ "efficiency": {
+  "df_bio": 47,
+  "df_background": 36,
+  "ratio": 11.923
+ },
+ "efficient": {
+  "df_bio": 33,
+  "df_background": 28,
+  "ratio": 10.681
+ },
+ "efficiently": {
+  "df_bio": 11,
+  "df_background": 6,
+  "ratio": 14.75
+ },
+ "enable": {
+  "df_bio": 16,
+  "df_background": 13,
+  "ratio": 10.727
+ },
+ "enables": {
+  "df_bio": 23,
+  "df_background": 5,
+  "ratio": 35.982
+ },
+ "encode": {
+  "df_bio": 14,
+  "df_background": 4,
+  "ratio": 26.282
+ },
+ "encoded": {
+  "df_bio": 17,
+  "df_background": 1,
+  "ratio": 79.785
+ },
+ "encodes": {
+  "df_bio": 12,
+  "df_background": 0,
+  "ratio": 112.638
+ },
+ "encoding": {
+  "df_bio": 18,
+  "df_background": 10,
+  "ratio": 15.36
+ },
+ "engineer": {
+  "df_bio": 10,
+  "df_background": 8,
+  "ratio": 10.429
+ },
+ "engineered": {
+  "df_bio": 16,
+  "df_background": 1,
+  "ratio": 75.092
+ },
+ "engineering": {
+  "df_bio": 43,
+  "df_background": 8,
+  "ratio": 44.847
+ },
+ "enhance": {
+  "df_bio": 86,
+  "df_background": 17,
+  "ratio": 44.847
+ },
+ "enhanced": {
+  "df_bio": 33,
+  "df_background": 5,
+  "ratio": 51.626
+ },
+ "enhances": {
+  "df_bio": 62,
+  "df_background": 7,
+  "ratio": 72.745
+ },
+ "enhancing": {
+  "df_bio": 33,
+  "df_background": 9,
+  "ratio": 30.975
+ },
+ "ensures": {
+  "df_bio": 12,
+  "df_background": 3,
+  "ratio": 28.159
+ },
+ "ensuring": {
+  "df_bio": 12,
+  "df_background": 8,
+  "ratio": 12.515
+ },
+ "entry": {
+  "df_bio": 68,
+  "df_background": 46,
+  "ratio": 13.58
+ },
+ "envelope": {
+  "df_bio": 50,
+  "df_background": 12,
+  "ratio": 36.102
+ },
+ "enzyme": {
+  "df_bio": 32,
+  "df_background": 2,
+  "ratio": 100.123
+ },
+ "enzymes": {
+  "df_bio": 23,
+  "df_background": 1,
+  "ratio": 107.945
+ },
+ "epithelial": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "epstein": {
+  "df_bio": 14,
+  "df_background": 0,
+  "ratio": 131.411
+ },
+ "essential": {
+  "df_bio": 44,
+  "df_background": 32,
+  "ratio": 12.515
+ },
+ "eukaryotic": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "evade": {
+  "df_bio": 43,
+  "df_background": 4,
+  "ratio": 80.724
+ },
+ "evasion": {
+  "df_bio": 24,
+  "df_background": 2,
+  "ratio": 75.092
+ },
+ "evolution": {
+  "df_bio": 38,
+  "df_background": 16,
+  "ratio": 20.982
+ },
+ "expressing": {
+  "df_bio": 24,
+  "df_background": 10,
+  "ratio": 20.48
+ },
+ "expression": {
+  "df_bio": 151,
+  "df_background": 101,
+  "ratio": 13.896
+ },
+ "extracellular": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "facilitate": {
+  "df_bio": 61,
+  "df_background": 26,
+  "ratio": 21.207
+ },
+ "facilitates": {
+  "df_bio": 34,
+  "df_background": 3,
+  "ratio": 79.785
+ },
+ "facilitating": {
+  "df_bio": 29,
+  "df_background": 3,
+  "ratio": 68.052
+ },
+ "fever": {
+  "df_bio": 12,
+  "df_background": 9,
+  "ratio": 11.264
+ },
+ "fragments": {
+  "df_bio": 34,
+  "df_background": 13,
+  "ratio": 22.796
+ },
+ "fusion": {
+  "df_bio": 30,
+  "df_background": 14,
+  "ratio": 18.773
+ },
+ "gene": {
+  "df_bio": 179,
+  "df_background": 2,
+  "ratio": 560.06
+ },
+ "generate": {
+  "df_bio": 25,
+  "df_background": 19,
+  "ratio": 11.733
+ },
+ "generating": {
+  "df_bio": 20,
+  "df_background": 5,
+  "ratio": 31.288
+ },
+ "generation": {
+  "df_bio": 47,
+  "df_background": 31,
+  "ratio": 13.786
+ },
+ "genes": {
+  "df_bio": 122,
+  "df_background": 3,
+  "ratio": 286.288
+ },
+ "genetic": {
+  "df_bio": 98,
+  "df_background": 36,
+  "ratio": 24.862
+ },
+ "genetically": {
+  "df_bio": 10,
+  "df_background": 8,
+  "ratio": 10.429
+ },
+ "genetics": {
+  "df_bio": 146,
+  "df_background": 4,
+  "ratio": 274.085
+ },
+ "genome": {
+  "df_bio": 256,
+  "df_background": 6,
+  "ratio": 343.277
+ },
+ "genomes": {
+  "df_bio": 32,
+  "df_background": 1,
+  "ratio": 150.184
+ },
+ "genomic": {
+  "df_bio": 18,
+  "df_background": 1,
+  "ratio": 84.478
+ },
+ "glycoprotein": {
+  "df_bio": 26,
+  "df_background": 0,
+  "ratio": 244.049
+ },
+ "glycoproteins": {
+  "df_bio": 14,
+  "df_background": 0,
+  "ratio": 131.411
+ },
+ "glycosylation": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "helper": {
+  "df_bio": 21,
+  "df_background": 1,
+  "ratio": 98.558
+ },
+ "hemagglutinin": {
+  "df_bio": 16,
+  "df_background": 0,
+  "ratio": 150.184
+ },
+ "herpes": {
+  "df_bio": 48,
+  "df_background": 5,
+  "ratio": 75.092
+ },
+ "herpesvirus": {
+  "df_bio": 62,
+  "df_background": 0,
+  "ratio": 581.962
+ },
+ "herpesviruses": {
+  "df_bio": 13,
+  "df_background": 0,
+  "ratio": 122.024
+ },
+ "homologous": {
+  "df_bio": 21,
+  "df_background": 2,
+  "ratio": 65.705
+ },
+ "host": {
+  "df_bio": 337,
+  "df_background": 17,
+  "ratio": 175.736
+ },
+ "hosts": {
+  "df_bio": 20,
+  "df_background": 2,
+  "ratio": 62.577
+ },
+ "immune": {
+  "df_bio": 193,
+  "df_background": 3,
+  "ratio": 452.898
+ },
+ "immunity": {
+  "df_bio": 32,
+  "df_background": 25,
+  "ratio": 11.553
+ },
+ "immunogenic": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "immunogenicity": {
+  "df_bio": 37,
+  "df_background": 0,
+  "ratio": 347.3
+ },
+ "incorporating": {
+  "df_bio": 26,
+  "df_background": 3,
+  "ratio": 61.012
+ },
+ "induce": {
+  "df_bio": 38,
+  "df_background": 9,
+  "ratio": 35.669
+ },
+ "infect": {
+  "df_bio": 33,
+  "df_background": 4,
+  "ratio": 61.951
+ },
+ "infected": {
+  "df_bio": 74,
+  "df_background": 8,
+  "ratio": 77.178
+ },
+ "infection": {
+  "df_bio": 112,
+  "df_background": 5,
+  "ratio": 175.214
+ },
+ "infections": {
+  "df_bio": 28,
+  "df_background": 3,
+  "ratio": 65.705
+ },
+ "infectious": {
+  "df_bio": 63,
+  "df_background": 5,
+  "ratio": 98.558
+ },
+ "infectivity": {
+  "df_bio": 27,
+  "df_background": 0,
+  "ratio": 253.435
+ },
+ "influenza": {
+  "df_bio": 100,
+  "df_background": 2,
+  "ratio": 312.883
+ },
+ "inhibit": {
+  "df_bio": 18,
+  "df_background": 5,
+  "ratio": 28.159
+ },
+ "inhibiting": {
+  "df_bio": 15,
+  "df_background": 2,
+  "ratio": 46.932
+ },
+ "inhibition": {
+  "df_bio": 11,
+  "df_background": 7,
+  "ratio": 12.906
+ },
+ "inhibits": {
+  "df_bio": 20,
+  "df_background": 4,
+  "ratio": 37.546
+ },
+ "initiation": {
+  "df_bio": 10,
+  "df_background": 3,
+  "ratio": 23.466
+ },
+ "innate": {
+  "df_bio": 16,
+  "df_background": 11,
+  "ratio": 12.515
+ },
+ "insert": {
+  "df_bio": 13,
+  "df_background": 5,
+  "ratio": 20.337
+ },
+ "insertion": {
+  "df_bio": 32,
+  "df_background": 3,
+  "ratio": 75.092
+ },
+ "integrate": {
+  "df_bio": 12,
+  "df_background": 10,
+  "ratio": 10.24
+ },
+ "integration": {
+  "df_bio": 53,
+  "df_background": 17,
+  "ratio": 27.638
+ },
+ "interferon": {
+  "df_bio": 22,
+  "df_background": 0,
+  "ratio": 206.503
+ },
+ "introducing": {
+  "df_bio": 24,
+  "df_background": 7,
+  "ratio": 28.159
+ },
+ "kinase": {
+  "df_bio": 16,
+  "df_background": 0,
+  "ratio": 150.184
+ },
+ "laboratory": {
+  "df_bio": 18,
+  "df_background": 15,
+  "ratio": 10.56
+ },
+ "latency": {
+  "df_bio": 30,
+  "df_background": 4,
+  "ratio": 56.319
+ },
+ "leading": {
+  "df_bio": 56,
+  "df_background": 33,
+  "ratio": 15.46
+ },
+ "lethal": {
+  "df_bio": 22,
+  "df_background": 4,
+  "ratio": 41.301
+ },
+ "lipid": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "livestock": {
+  "df_bio": 10,
+  "df_background": 3,
+  "ratio": 23.466
+ },
+ "lytic": {
+  "df_bio": 20,
+  "df_background": 0,
+  "ratio": 187.73
+ },
+ "mammalian": {
+  "df_bio": 25,
+  "df_background": 0,
+  "ratio": 234.662
+ },
+ "manipulation": {
+  "df_bio": 15,
+  "df_background": 4,
+  "ratio": 28.159
+ },
+ "marker": {
+  "df_bio": 15,
+  "df_background": 1,
+  "ratio": 70.399
+ },
+ "markers": {
+  "df_bio": 10,
+  "df_background": 1,
+  "ratio": 46.932
+ },
+ "measles": {
+  "df_bio": 29,
+  "df_background": 5,
+  "ratio": 45.368
+ },
+ "mechanism": {
+  "df_bio": 31,
+  "df_background": 21,
+  "ratio": 13.226
+ },
+ "mechanisms": {
+  "df_bio": 29,
+  "df_background": 14,
+  "ratio": 18.147
+ },
+ "mediated": {
+  "df_bio": 18,
+  "df_background": 2,
+  "ratio": 56.319
+ },
+ "mediates": {
+  "df_bio": 17,
+  "df_background": 0,
+  "ratio": 159.57
+ },
+ "membrane": {
+  "df_bio": 40,
+  "df_background": 5,
+  "ratio": 62.577
+ },
+ "mice": {
+  "df_bio": 16,
+  "df_background": 2,
+  "ratio": 50.061
+ },
+ "mimic": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "modification": {
+  "df_bio": 26,
+  "df_background": 21,
+  "ratio": 11.093
+ },
+ "modifications": {
+  "df_bio": 21,
+  "df_background": 12,
+  "ratio": 15.163
+ },
+ "modifying": {
+  "df_bio": 17,
+  "df_background": 6,
+  "ratio": 22.796
+ },
+ "mosquito": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "mrna": {
+  "df_bio": 31,
+  "df_background": 0,
+  "ratio": 290.981
+ },
+ "mrnas": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "mutagenesis": {
+  "df_bio": 16,
+  "df_background": 0,
+  "ratio": 150.184
+ },
+ "mutant": {
+  "df_bio": 16,
+  "df_background": 0,
+  "ratio": 150.184
+ },
+ "mutants": {
+  "df_bio": 13,
+  "df_background": 0,
+  "ratio": 122.024
+ },
+ "mutation": {
+  "df_bio": 78,
+  "df_background": 3,
+  "ratio": 183.037
+ },
+ "mutations": {
+  "df_bio": 105,
+  "df_background": 3,
+  "ratio": 246.395
+ },
+ "neuraminidase": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "neutralization": {
+  "df_bio": 15,
+  "df_background": 0,
+  "ratio": 140.797
+ },
+ "neutralizing": {
+  "df_bio": 24,
+  "df_background": 0,
+  "ratio": 225.276
+ },
+ "novel": {
+  "df_bio": 18,
+  "df_background": 13,
+  "ratio": 12.068
+ },
+ "nucleocapsid": {
+  "df_bio": 13,
+  "df_background": 0,
+  "ratio": 122.024
+ },
+ "nucleotide": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "oncolytic": {
+  "df_bio": 27,
+  "df_background": 0,
+  "ratio": 253.435
+ },
+ "organism": {
+  "df_bio": 16,
+  "df_background": 3,
+  "ratio": 37.546
+ },
+ "overlapping": {
+  "df_bio": 10,
+  "df_background": 3,
+  "ratio": 23.466
+ },
+ "packaging": {
+  "df_bio": 26,
+  "df_background": 4,
+  "ratio": 48.81
+ },
+ "pandemic": {
+  "df_bio": 14,
+  "df_background": 8,
+  "ratio": 14.601
+ },
+ "particles": {
+  "df_bio": 63,
+  "df_background": 29,
+  "ratio": 19.712
+ },
+ "pathogen": {
+  "df_bio": 41,
+  "df_background": 0,
+  "ratio": 384.846
+ },
+ "pathogenesis": {
+  "df_bio": 15,
+  "df_background": 0,
+  "ratio": 140.797
+ },
+ "pathogenic": {
+  "df_bio": 13,
+  "df_background": 0,
+  "ratio": 122.024
+ },
+ "pathogenicity": {
+  "df_bio": 31,
+  "df_background": 0,
+  "ratio": 290.981
+ },
+ "pathogens": {
+  "df_bio": 40,
+  "df_background": 0,
+  "ratio": 375.46
+ },
+ "pathway": {
+  "df_bio": 18,
+  "df_background": 3,
+  "ratio": 42.239
+ },
+ "peptides": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "pertussis": {
+  "df_bio": 18,
+  "df_background": 1,
+  "ratio": 84.478
+ },
+ "pestis": {
+  "df_bio": 16,
+  "df_background": 0,
+  "ratio": 150.184
+ },
+ "pigs": {
+  "df_bio": 12,
+  "df_background": 5,
+  "ratio": 18.773
+ },
+ "plasmid": {
+  "df_bio": 61,
+  "df_background": 0,
+  "ratio": 572.576
+ },
+ "plasmids": {
+  "df_bio": 28,
+  "df_background": 0,
+  "ratio": 262.822
+ },
+ "poliovirus": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "polymerase": {
+  "df_bio": 72,
+  "df_background": 0,
+  "ratio": 675.827
+ },
+ "potentially": {
+  "df_bio": 25,
+  "df_background": 13,
+  "ratio": 16.762
+ },
+ "poxvirus": {
+  "df_bio": 40,
+  "df_background": 0,
+  "ratio": 375.46
+ },
+ "poxviruses": {
+  "df_bio": 12,
+  "df_background": 0,
+  "ratio": 112.638
+ },
+ "promoter": {
+  "df_bio": 35,
+  "df_background": 0,
+  "ratio": 328.527
+ },
+ "promotes": {
+  "df_bio": 28,
+  "df_background": 22,
+  "ratio": 11.427
+ },
+ "propagation": {
+  "df_bio": 13,
+  "df_background": 1,
+  "ratio": 61.012
+ },
+ "protease": {
+  "df_bio": 25,
+  "df_background": 0,
+  "ratio": 234.662
+ },
+ "protein": {
+  "df_bio": 249,
+  "df_background": 2,
+  "ratio": 779.079
+ },
+ "proteins": {
+  "df_bio": 165,
+  "df_background": 2,
+  "ratio": 516.257
+ },
+ "rapid": {
+  "df_bio": 32,
+  "df_background": 26,
+  "ratio": 11.125
+ },
+ "reassortment": {
+  "df_bio": 14,
+  "df_background": 0,
+  "ratio": 131.411
+ },
+ "receptor": {
+  "df_bio": 68,
+  "df_background": 2,
+  "ratio": 212.76
+ },
+ "receptors": {
+  "df_bio": 58,
+  "df_background": 5,
+  "ratio": 90.736
+ },
+ "recombinant": {
+  "df_bio": 62,
+  "df_background": 0,
+  "ratio": 581.962
+ },
+ "recombination": {
+  "df_bio": 48,
+  "df_background": 0,
+  "ratio": 450.551
+ },
+ "reducing": {
+  "df_bio": 22,
+  "df_background": 16,
+  "ratio": 12.147
+ },
+ "replicate": {
+  "df_bio": 28,
+  "df_background": 2,
+  "ratio": 87.607
+ },
+ "replication": {
+  "df_bio": 227,
+  "df_background": 6,
+  "ratio": 304.39
+ },
+ "rescue": {
+  "df_bio": 21,
+  "df_background": 9,
+  "ratio": 19.712
+ },
+ "residues": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "resistance": {
+  "df_bio": 63,
+  "df_background": 47,
+  "ratio": 12.32
+ },
+ "resistant": {
+  "df_bio": 21,
+  "df_background": 7,
+  "ratio": 24.64
+ },
+ "respiratory": {
+  "df_bio": 31,
+  "df_background": 5,
+  "ratio": 48.497
+ },
+ "responses": {
+  "df_bio": 59,
+  "df_background": 36,
+  "ratio": 14.968
+ },
+ "reverse": {
+  "df_bio": 166,
+  "df_background": 26,
+  "ratio": 57.71
+ },
+ "ribosome": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "role": {
+  "df_bio": 118,
+  "df_background": 99,
+  "ratio": 11.076
+ },
+ "sars": {
+  "df_bio": 48,
+  "df_background": 0,
+  "ratio": 450.551
+ },
+ "scaffold": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "segmented": {
+  "df_bio": 15,
+  "df_background": 2,
+  "ratio": 46.932
+ },
+ "segments": {
+  "df_bio": 28,
+  "df_background": 13,
+  "ratio": 18.773
+ },
+ "selective": {
+  "df_bio": 17,
+  "df_background": 14,
+  "ratio": 10.638
+ },
+ "sequence": {
+  "df_bio": 63,
+  "df_background": 16,
+  "ratio": 34.785
+ },
+ "sequences": {
+  "df_bio": 40,
+  "df_background": 6,
+  "ratio": 53.637
+ },
+ "sequencing": {
+  "df_bio": 19,
+  "df_background": 0,
+  "ratio": 178.343
+ },
+ "serotype": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "serotypes": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "shinrikyo": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "sialic": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "signaling": {
+  "df_bio": 19,
+  "df_background": 1,
+  "ratio": 89.172
+ },
+ "significance": {
+  "df_bio": 83,
+  "df_background": 41,
+  "ratio": 18.549
+ },
+ "simplex": {
+  "df_bio": 46,
+  "df_background": 0,
+  "ratio": 431.778
+ },
+ "simultaneous": {
+  "df_bio": 12,
+  "df_background": 10,
+  "ratio": 10.24
+ },
+ "sites": {
+  "df_bio": 32,
+  "df_background": 23,
+  "ratio": 12.515
+ },
+ "smallpox": {
+  "df_bio": 11,
+  "df_background": 1,
+  "ratio": 51.626
+ },
+ "specificity": {
+  "df_bio": 26,
+  "df_background": 3,
+  "ratio": 61.012
+ },
+ "spike": {
+  "df_bio": 21,
+  "df_background": 2,
+  "ratio": 65.705
+ },
+ "spores": {
+  "df_bio": 25,
+  "df_background": 0,
+  "ratio": 234.662
+ },
+ "stability": {
+  "df_bio": 85,
+  "df_background": 34,
+  "ratio": 22.796
+ },
+ "strain": {
+  "df_bio": 47,
+  "df_background": 3,
+  "ratio": 110.291
+ },
+ "strains": {
+  "df_bio": 56,
+  "df_background": 4,
+  "ratio": 105.129
+ },
+ "strand": {
+  "df_bio": 13,
+  "df_background": 1,
+  "ratio": 61.012
+ },
+ "stranded": {
+  "df_bio": 10,
+  "df_background": 3,
+  "ratio": 23.466
+ },
+ "structural": {
+  "df_bio": 53,
+  "df_background": 45,
+  "ratio": 10.815
+ },
+ "susceptible": {
+  "df_bio": 14,
+  "df_background": 6,
+  "ratio": 18.773
+ },
+ "synthesis": {
+  "df_bio": 68,
+  "df_background": 5,
+  "ratio": 106.38
+ },
+ "synthesized": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "synthetic": {
+  "df_bio": 35,
+  "df_background": 4,
+  "ratio": 65.705
+ },
+ "systemic": {
+  "df_bio": 14,
+  "df_background": 3,
+  "ratio": 32.853
+ },
+ "target": {
+  "df_bio": 65,
+  "df_background": 44,
+  "ratio": 13.558
+ },
+ "targeted": {
+  "df_bio": 19,
+  "df_background": 8,
+  "ratio": 19.816
+ },
+ "targeting": {
+  "df_bio": 33,
+  "df_background": 5,
+  "ratio": 51.626
+ },
+ "template": {
+  "df_bio": 10,
+  "df_background": 0,
+  "ratio": 93.865
+ },
+ "terminal": {
+  "df_bio": 13,
+  "df_background": 7,
+  "ratio": 15.253
+ },
+ "therapeutic": {
+  "df_bio": 28,
+  "df_background": 9,
+  "ratio": 26.282
+ },
+ "tissue": {
+  "df_bio": 28,
+  "df_background": 3,
+  "ratio": 65.705
+ },
+ "tissues": {
+  "df_bio": 18,
+  "df_background": 3,
+  "ratio": 42.239
+ },
+ "toxicity": {
+  "df_bio": 12,
+  "df_background": 1,
+  "ratio": 56.319
+ },
+ "toxin": {
+  "df_bio": 47,
+  "df_background": 2,
+  "ratio": 147.055
+ },
+ "toxins": {
+  "df_bio": 18,
+  "df_background": 2,
+  "ratio": 56.319
+ },
+ "transcription": {
+  "df_bio": 55,
+  "df_background": 0,
+  "ratio": 516.257
+ },
+ "transduction": {
+  "df_bio": 16,
+  "df_background": 4,
+  "ratio": 30.037
+ },
+ "transfected": {
+  "df_bio": 11,
+  "df_background": 0,
+  "ratio": 103.251
+ },
+ "transfection": {
+  "df_bio": 30,
+  "df_background": 0,
+  "ratio": 281.595
+ },
+ "transgene": {
+  "df_bio": 13,
+  "df_background": 0,
+  "ratio": 122.024
+ },
+ "translational": {
+  "df_bio": 13,
+  "df_background": 2,
+  "ratio": 40.675
+ },
+ "transmissibility": {
+  "df_bio": 26,
+  "df_background": 0,
+  "ratio": 244.049
+ },
+ "transmission": {
+  "df_bio": 53,
+  "df_background": 20,
+  "ratio": 23.69
+ },
+ "tropism": {
+  "df_bio": 52,
+  "df_background": 0,
+  "ratio": 488.097
+ },
+ "tumor": {
+  "df_bio": 20,
+  "df_background": 4,
+  "ratio": 37.546
+ },
+ "vaccine": {
+  "df_bio": 76,
+  "df_background": 1,
+  "ratio": 356.687
+ },
+ "vaccines": {
+  "df_bio": 29,
+  "df_background": 5,
+  "ratio": 45.368
+ },
+ "vaccinia": {
+  "df_bio": 33,
+  "df_background": 0,
+  "ratio": 309.754
+ },
+ "variants": {
+  "df_bio": 17,
+  "df_background": 0,
+  "ratio": 159.57
+ },
+ "vector": {
+  "df_bio": 127,
+  "df_background": 20,
+  "ratio": 56.766
+ },
+ "vectors": {
+  "df_bio": 102,
+  "df_background": 15,
+  "ratio": 59.839
+ },
+ "viral": {
+  "df_bio": 501,
+  "df_background": 5,
+  "ratio": 783.772
+ },
+ "virion": {
+  "df_bio": 23,
+  "df_background": 0,
+  "ratio": 215.889
+ },
+ "virions": {
+  "df_bio": 14,
+  "df_background": 0,
+  "ratio": 131.411
+ },
+ "virulence": {
+  "df_bio": 51,
+  "df_background": 0,
+  "ratio": 478.711
+ },
+ "virulent": {
+  "df_bio": 19,
+  "df_background": 0,
+  "ratio": 178.343
+ },
+ "virus": {
+  "df_bio": 468,
+  "df_background": 13,
+  "ratio": 313.777
+ },
+ "viruses": {
+  "df_bio": 176,
+  "df_background": 5,
+  "ratio": 275.337
+ },
+ "vitro": {
+  "df_bio": 30,
+  "df_background": 1,
+  "ratio": 140.797
+ },
+ "vivo": {
+  "df_bio": 10,
+  "df_background": 2,
+  "ratio": 31.288
+ },
+ "yeast": {
+  "df_bio": 20,
+  "df_background": 0,
+  "ratio": 187.73
+ },
+ "zoonotic": {
+  "df_bio": 15,
+  "df_background": 0,
+  "ratio": 140.797
+ }
+}

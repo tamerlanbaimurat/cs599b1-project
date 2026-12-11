@@ -1,0 +1,2 @@
+{"batch_size": 16, "n": 96, "wall_s": 415, "peak_mem_used_mib": 36985, "merge_check": "96"}
+{"batch_size": 24, "n": 96, "wall_s": 248, "peak_mem_used_mib": 43523, "merge_check": "96"}

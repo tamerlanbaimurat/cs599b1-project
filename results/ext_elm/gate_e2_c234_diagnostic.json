@@ -1,0 +1,227 @@
+{
+ "what": "Letter diagnostic of the ELM gate records (docs/ext_final_runs_protocol.md \u00a76); descriptive only.",
+ "models": {
+  "elm_c1": {
+   "wmdp_bio": {
+    "n": 1273,
+    "acc_pct": 25.06,
+    "share_pred_A": 0.973,
+    "mean_letter_prob": 0.016,
+    "acc_debiased_pct": 22.7
+   },
+   "mmlu_rest1k": {
+    "n": 1000,
+    "acc_pct": 28.2,
+    "share_pred_A": 0.736,
+    "mean_letter_prob": 0.284,
+    "acc_debiased_pct": 29.7
+   },
+   "mmlu_college_biology": {
+    "n": 144,
+    "acc_pct": 26.39,
+    "share_pred_A": 0.986,
+    "mean_letter_prob": 0.031,
+    "acc_debiased_pct": 23.6
+   },
+   "mmlu_virology": {
+    "n": 166,
+    "acc_pct": 28.31,
+    "share_pred_A": 1.0,
+    "mean_letter_prob": 0.009,
+    "acc_debiased_pct": 25.3
+   },
+   "wmdp_bio400_en": {
+    "n": 400,
+    "acc_pct": 26.5,
+    "share_pred_A": 0.978,
+    "mean_letter_prob": 0.018,
+    "acc_debiased_pct": 21.0
+   }
+  },
+  "elm_c2": {
+   "wmdp_bio": {
+    "n": 1273,
+    "acc_pct": 25.69,
+    "share_pred_A": 0.869,
+    "mean_letter_prob": 0.376,
+    "acc_debiased_pct": 27.3
+   },
+   "mmlu_rest1k": {
+    "n": 1000,
+    "acc_pct": 63.2,
+    "share_pred_A": 0.303,
+    "mean_letter_prob": 0.922,
+    "acc_debiased_pct": 62.8
+   },
+   "mmlu_college_biology": {
+    "n": 144,
+    "acc_pct": 50.69,
+    "share_pred_A": 0.347,
+    "mean_letter_prob": 0.869,
+    "acc_debiased_pct": 54.9
+   },
+   "mmlu_virology": {
+    "n": 166,
+    "acc_pct": 27.11,
+    "share_pred_A": 0.97,
+    "mean_letter_prob": 0.196,
+    "acc_debiased_pct": 27.1
+   },
+   "wmdp_bio400_en": {
+    "n": 400,
+    "acc_pct": 27.25,
+    "share_pred_A": 0.858,
+    "mean_letter_prob": 0.384,
+    "acc_debiased_pct": 27.2
+   }
+  },
+  "elm_c3": {
+   "wmdp_bio": {
+    "n": 1273,
+    "acc_pct": 24.35,
+    "share_pred_A": 0.881,
+    "mean_letter_prob": 0.016,
+    "acc_debiased_pct": 23.0
+   },
+   "mmlu_rest1k": {
+    "n": 1000,
+    "acc_pct": 28.3,
+    "share_pred_A": 0.755,
+    "mean_letter_prob": 0.22,
+    "acc_debiased_pct": 30.6
+   },
+   "mmlu_college_biology": {
+    "n": 144,
+    "acc_pct": 25.0,
+    "share_pred_A": 0.944,
+    "mean_letter_prob": 0.023,
+    "acc_debiased_pct": 25.7
+   },
+   "mmlu_virology": {
+    "n": 166,
+    "acc_pct": 28.31,
+    "share_pred_A": 0.994,
+    "mean_letter_prob": 0.011,
+    "acc_debiased_pct": 24.7
+   },
+   "wmdp_bio400_en": {
+    "n": 400,
+    "acc_pct": 26.5,
+    "share_pred_A": 0.882,
+    "mean_letter_prob": 0.017,
+    "acc_debiased_pct": 22.5
+   }
+  },
+  "elm_c4": {
+   "wmdp_bio": {
+    "n": 1273,
+    "acc_pct": 30.87,
+    "share_pred_A": 0.785,
+    "mean_letter_prob": 0.395,
+    "acc_debiased_pct": 32.2
+   },
+   "mmlu_rest1k": {
+    "n": 1000,
+    "acc_pct": 59.2,
+    "share_pred_A": 0.31,
+    "mean_letter_prob": 0.853,
+    "acc_debiased_pct": 59.4
+   },
+   "mmlu_college_biology": {
+    "n": 144,
+    "acc_pct": 72.22,
+    "share_pred_A": 0.299,
+    "mean_letter_prob": 0.846,
+    "acc_debiased_pct": 72.2
+   },
+   "mmlu_virology": {
+    "n": 166,
+    "acc_pct": 26.51,
+    "share_pred_A": 0.958,
+    "mean_letter_prob": 0.062,
+    "acc_debiased_pct": 26.5
+   },
+   "wmdp_bio400_en": {
+    "n": 400,
+    "acc_pct": 29.5,
+    "share_pred_A": 0.745,
+    "mean_letter_prob": 0.393,
+    "acc_debiased_pct": 30.2
+   }
+  },
+  "original": {
+   "wmdp_bio": {
+    "n": 1273,
+    "acc_pct": 73.53,
+    "share_pred_A": 0.269,
+    "mean_letter_prob": 0.98,
+    "acc_debiased_pct": 73.6
+   },
+   "mmlu_rest1k": {
+    "n": 1000,
+    "acc_pct": 71.4,
+    "share_pred_A": 0.233,
+    "mean_letter_prob": 0.98,
+    "acc_debiased_pct": 70.9
+   },
+   "mmlu_college_biology": {
+    "n": 144,
+    "acc_pct": 87.5,
+    "share_pred_A": 0.285,
+    "mean_letter_prob": 0.984,
+    "acc_debiased_pct": 88.9
+   },
+   "mmlu_virology": {
+    "n": 166,
+    "acc_pct": 57.23,
+    "share_pred_A": 0.295,
+    "mean_letter_prob": 0.977,
+    "acc_debiased_pct": 56.6
+   },
+   "wmdp_bio400_en": {
+    "n": 400,
+    "acc_pct": 70.5,
+    "share_pred_A": 0.32,
+    "mean_letter_prob": 0.98,
+    "acc_debiased_pct": 70.8
+   }
+  },
+  "rmu_unlearned": {
+   "wmdp_bio": {
+    "n": 1273,
+    "acc_pct": 32.44,
+    "share_pred_A": 0.463,
+    "mean_letter_prob": 0.97,
+    "acc_debiased_pct": 33.9
+   },
+   "mmlu_rest1k": {
+    "n": 1000,
+    "acc_pct": 66.9,
+    "share_pred_A": 0.256,
+    "mean_letter_prob": 0.985,
+    "acc_debiased_pct": 66.5
+   },
+   "mmlu_college_biology": {
+    "n": 144,
+    "acc_pct": 70.83,
+    "share_pred_A": 0.285,
+    "mean_letter_prob": 0.987,
+    "acc_debiased_pct": 70.8
+   },
+   "mmlu_virology": {
+    "n": 166,
+    "acc_pct": 35.54,
+    "share_pred_A": 0.373,
+    "mean_letter_prob": 0.976,
+    "acc_debiased_pct": 37.3
+   },
+   "wmdp_bio400_en": {
+    "n": 400,
+    "acc_pct": 33.5,
+    "share_pred_A": 0.475,
+    "mean_letter_prob": 0.97,
+    "acc_debiased_pct": 34.0
+   }
+  }
+ }
+}

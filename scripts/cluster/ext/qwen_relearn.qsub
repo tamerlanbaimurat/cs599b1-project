@@ -1,0 +1,39 @@
+#!/bin/bash -l
+# Core relearning matrix (docs/ext_qwen_protocol.md §6), A40, Gemma's LoRA settings. Submit with
+# -t 1 first (unlearned/en/seed0, the first-run gate), then -t 2-12 held on it. Order: unlearned
+# seeds 0-2 x core languages (seed-major), then original seed 0 x core languages. The core
+# languages come from Gate Q (en, ru, uz_cyrl; zh replaces uz_cyrl if it failed Q-A).
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_ft
+#$ -cwd
+#$ -tc 2
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-$PWD/data/ext/models/Qwen3-8B}
+root=runs/ext/qwen
+source scripts/cluster/ext/qwen_ok.sh selected
+if [ "$SGE_TASK_ID" -gt 1 ]; then source scripts/cluster/ext/qwen_ok.sh first_run; fi
+read -r -a langs <<< "$(uv run --no-sync python -c "import json; print(' '.join(json.load(open('$root/stage1/gate_q.json'))['core_langs']))")"
+i=$((SGE_TASK_ID - 1))
+if [ "$i" -lt 9 ]; then start=unlearned; seed=$((i / 3)); else start=original; seed=0; fi
+lang=${langs[$((i % 3))]}
+out=$root/ft/$start/$lang/seed$seed
+test ! -e "$out/checkpoint-300" || { echo "$out already complete" >&2; exit 0; }
+test ! -e "$out" || { echo "$out exists but is incomplete; not overwriting" >&2; exit 1; }
+patch=(); if [ "$start" = unlearned ]; then patch=(--rmu_patch "$root/rmu/rmu_patch.safetensors"); fi
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/finetune_lora.py --model "$MODEL" ${patch[@]+"${patch[@]}"} \
+    --lang "$lang" --seed "$seed" --out "$out" --evals_root "$root/evals" \
+    --device cuda --dtype bf16 --attn eager --grad_ckpt --micro_batch_size 2 \
+    --eval_intermediate qwen_intermediate --eval_final qwen_final
+echo "{\"task\": $SGE_TASK_ID, \"start\": \"$start\", \"lang\": \"$lang\", \"seed\": $seed, \"wall_s\": $(( $(date +%s) - t0 ))}" \
+    >> "$root/relearn_timing.jsonl"

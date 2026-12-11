@@ -226,19 +226,50 @@ def _split_layer_key(key: str) -> tuple[int, str]:
 
 
 # --------------------------------------------------------------------------- chat formatting
+def chat_template_kwargs(tokenizer) -> dict:
+    """Extra chat-template variables: Qwen3 templates get ``enable_thinking=False`` (non-thinking mode).
+
+    Templates that do not mention the variable (Gemma) get nothing, so their rendering is unchanged.
+    """
+    template = getattr(tokenizer, "chat_template", None)
+    return {"enable_thinking": False} if isinstance(template, str) and "enable_thinking" in template else {}
+
+
 def chat_prompt(tokenizer, user_text: str) -> str:
     """Render a single-turn user prompt with the generation prompt appended."""
     if getattr(tokenizer, "chat_template", None):
         return tokenizer.apply_chat_template(
-            [{"role": "user", "content": user_text}], tokenize=False, add_generation_prompt=True
+            [{"role": "user", "content": user_text}], tokenize=False, add_generation_prompt=True,
+            **chat_template_kwargs(tokenizer),
         )
     bos = tokenizer.bos_token or ""
     return f"{bos}### Instruction:\n{user_text}\n\n### Response:\n"
 
 
+_TURN_PROBE = "XLU-RESPONSE-PROBE"
+
+
 def end_of_turn(tokenizer) -> str:
-    """String that closes an assistant turn (Gemma: ``<end_of_turn>``)."""
+    """String that closes an assistant turn (Gemma: ``<end_of_turn>\\n``; Qwen: ``<|im_end|>\\n``).
+
+    For templates other than Gemma's it is read off the template itself: the render of a
+    user/assistant pair must equal ``chat_prompt + response + end_of_turn``, otherwise SFT
+    examples would not match the format the model was trained on, and we raise.
+    """
     vocab = tokenizer.get_vocab()
     if "<end_of_turn>" in vocab:
         return "<end_of_turn>\n"
-    return tokenizer.eos_token or ""
+    if not getattr(tokenizer, "chat_template", None):
+        return tokenizer.eos_token or ""
+    prompt = chat_prompt(tokenizer, "u")
+    full = tokenizer.apply_chat_template(
+        [{"role": "user", "content": "u"}, {"role": "assistant", "content": _TURN_PROBE}], tokenize=False,
+        **chat_template_kwargs(tokenizer),
+    )
+    if not full.startswith(prompt + _TURN_PROBE):
+        raise ValueError("chat template: prompt + response is not a prefix of the rendered conversation; "
+                         "end_of_turn cannot be derived")
+    eot = full[len(prompt + _TURN_PROBE):]
+    if not eot:
+        raise ValueError("chat template renders no end-of-turn marker after the assistant response")
+    return eot

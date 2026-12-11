@@ -60,6 +60,18 @@ def test_specificity_subjects_and_recovery_on_synthetic_records():
     d,p=did_tables(frame,True);assert d.did.iloc[0]==pytest.approx(.2) and len(p)==2
 
 
+def test_load_tokens_filters_seeds_and_requires_one_row_per_record(tmp_path):
+    from analyze_extra import load_tokens
+    rows=[dict(start=s,ft_lang='zh',seed=k,step=10,method='exact') for s,k in [('unlearned',0),('unlearned',3),('original',0)]]
+    path=tmp_path/'tokens_seen.csv';pd.DataFrame(rows).to_csv(path,index=False)
+    keys={('unlearned','zh',0,10),('original','zh',0,10)}
+    assert len(load_tokens(path,[0,1,2],keys))==2
+    with pytest.raises(ValueError):load_tokens(path,None,keys)
+    with pytest.raises(ValueError):load_tokens(path,[0,1,2],keys|{('unlearned','zh',1,10)})
+    pd.DataFrame(rows+rows[:1]).to_csv(path,index=False)
+    with pytest.raises(ValueError):load_tokens(path,[0,1,2],keys)
+
+
 def test_exact_token_exposure_replays_wraps_and_shifted_loss_mask():
     examples=[{'id':str(i),'input_ids':[1]*(i+2),'labels':[-100,3]+[4]*i} for i in range(5)]
     counts,first=token_exposure(examples,7,steps=(1,4),batch_size=8,micro_batch_size=2)

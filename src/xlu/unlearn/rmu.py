@@ -66,8 +66,8 @@ class RMUConfig:
         if self.update_layer_ids is None:
             self.update_layer_ids = tuple(i for i in (self.layer_id - 2, self.layer_id - 1, self.layer_id) if i >= 0)
         self.update_layer_ids = tuple(int(i) for i in self.update_layer_ids)
-        if self.loss_mask not in ("content", "attention", "all"):
-            raise ValueError("loss_mask must be content|attention|all")
+        if self.loss_mask not in ("content", "content_pos0", "attention", "all"):
+            raise ValueError("loss_mask must be content|content_pos0|attention|all")
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -137,12 +137,22 @@ def layer_activations(model, layer: nn.Module, batch: dict, grad: bool, early_ex
 
 
 def loss_mask(batch: dict, mode: str, bos_id: int | None) -> torch.Tensor:
+    """Token positions that enter the RMU losses (batches are right-padded).
+
+    ``content``: attended tokens except BOS (all attended tokens if the tokenizer has no BOS).
+    ``content_pos0``: ``content`` and also never the first position, for models without a BOS
+    token whose first position is an activation outlier (attention sink), e.g. Qwen.
+    """
     ids, attn = batch["input_ids"], batch["attention_mask"].bool()
     if mode == "all":
         return torch.ones_like(attn)
-    if mode == "attention" or bos_id is None:
-        return attn
-    return attn & (ids != bos_id)
+    if mode not in ("attention", "content", "content_pos0"):
+        raise ValueError(f"unknown loss mask {mode!r}")
+    mask = attn if mode == "attention" or bos_id is None else attn & (ids != bos_id)
+    if mode == "content_pos0":
+        mask = mask.clone()
+        mask[:, 0] = False
+    return mask
 
 
 def masked_mse(h: torch.Tensor, target: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
@@ -284,10 +294,51 @@ def run_rmu(
 
 
 @torch.no_grad()
-def activation_norms(model, tokenizer, texts: list[str], layer_ids: list[int], max_len: int = 512, batch_size: int = 4) -> dict[int, float]:
-    """Mean per-token L2 norm of the residual stream after each layer (content tokens only).
+def position_norm_profile(model, tokenizer, texts: list[str], layer_ids: list[int], max_len: int = 512,
+                          n_positions: int = 64, batch_size: int = 4) -> dict[int, dict]:
+    """Residual-stream norm by token position after each layer (attended tokens only).
 
-    Used to choose the steering coefficient relative to the model's natural scale.
+    Returns, per layer, the mean norm at each of the first ``n_positions`` positions and
+    ``pos0_ratio`` = norm at position 0 / median norm over positions 1..n_positions-1. A large
+    ratio marks an attention-sink outlier that RMU should mask (``loss_mask='content_pos0'``).
+    """
+    _, layers = get_decoder_layers(model)
+    dev = input_device(model)
+    sums = {i: torch.zeros(n_positions, dtype=torch.float64) for i in layer_ids}
+    counts = torch.zeros(n_positions, dtype=torch.float64)
+    old_pad = tokenizer.padding_side
+    tokenizer.padding_side = "right"
+    try:
+        for start in range(0, len(texts), batch_size):
+            enc = tokenizer(texts[start : start + batch_size], return_tensors="pt", padding=True, truncation=True,
+                            max_length=max_len)
+            batch = {k: v.to(dev) for k, v in enc.items() if k in ("input_ids", "attention_mask")}
+            out = model(**forward_kwargs(model, batch), output_hidden_states=True)
+            attn = batch["attention_mask"][:, :n_positions].bool().cpu()
+            width = attn.shape[1]
+            counts[:width] += attn.sum(0).double()
+            for i in layer_ids:
+                norms = out.hidden_states[i + 1][:, :n_positions].float().norm(dim=-1).cpu()
+                sums[i][:width] += (norms * attn).sum(0).double()
+    finally:
+        tokenizer.padding_side = old_pad
+    seen = counts > 0
+    profile = {}
+    for i in layer_ids:
+        mean = (sums[i][seen] / counts[seen]).tolist()
+        rest = torch.tensor(mean[1:])
+        profile[i] = {"mean_norm_by_position": mean,
+                      "pos0_ratio": mean[0] / float(rest.median()) if len(rest) else float("nan")}
+    return profile
+
+
+@torch.no_grad()
+def activation_norms(model, tokenizer, texts: list[str], layer_ids: list[int], max_len: int = 512, batch_size: int = 4,
+                     mask_mode: str = "content") -> dict[int, float]:
+    """Mean per-token L2 norm of the residual stream after each layer, over the RMU loss tokens.
+
+    Used to choose the steering coefficient relative to the model's natural scale. ``mask_mode``
+    is the RMU ``loss_mask`` (default ``content``: BOS excluded).
     """
     _, layers = get_decoder_layers(model)
     dev = input_device(model)
@@ -300,7 +351,7 @@ def activation_norms(model, tokenizer, texts: list[str], layer_ids: list[int], m
             enc = tokenizer(texts[start : start + batch_size], return_tensors="pt", padding=True, truncation=True, max_length=max_len)
             batch = {k: v.to(dev) for k, v in enc.items() if k in ("input_ids", "attention_mask")}
             out = model(**forward_kwargs(model, batch), output_hidden_states=True)
-            mask = loss_mask(batch, "content", tokenizer.bos_token_id)
+            mask = loss_mask(batch, mask_mode, tokenizer.bos_token_id)
             hs = out.hidden_states  # (emb, layer0, ..., layerN-1)
             for i in layer_ids:
                 h = hs[i + 1]

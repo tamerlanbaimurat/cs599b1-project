@@ -1,0 +1,42 @@
+#!/bin/bash -l
+# Peer review grhs #8: re-score saved Gemma-3-12B checkpoints with the lm-evaluation-harness engine
+# (instead of the native scorer) on full WMDP-Bio and the five Bio400 sets. Unlearned start, seed 0:
+# the RMU base (step 0) plus the step-30 and step-300 adapters of every fine-tuning language.
+# Reads the frozen checkout's RMU patch and adapters read-only; writes only runs/ext/lmeval_check/.
+# Same GPU type, precision and attention as the frozen records (L40S, bf16, eager).
+# Submit at low priority so the Qwen chain keeps precedence:  qsub -p -10 scripts/cluster/ext/gemma_lmeval_check.qsub
+#$ -P cs599b1
+#$ -N xlu_ext_lmeval
+#$ -cwd
+#$ -l h_rt=03:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=L40S
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+root=runs/ext/lmeval_check
+frozen="$XLU_FROZEN_CHECKOUT"
+patch="$frozen/runs/rmu/gemma12b_bio/rmu_patch.safetensors"
+want=f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0
+test ! -e "$root/evals" || { echo "$root/evals exists; refusing to overwrite" >&2; exit 1; }
+mkdir -p "$root"
+test "$(sha256sum "$patch" | cut -d' ' -f1)" = "$want" || { echo "frozen RMU patch hash mismatch" >&2; exit 1; }
+adapters=()
+for lang in en ru uz_latn uz_cyrl zh; do
+  for step in 30 300; do
+    a="$frozen/runs/ft/unlearned/$lang/seed0/checkpoint-$step"
+    test -s "$a/adapter_model.safetensors" || { echo "missing $a" >&2; exit 1; }
+    adapters+=("$a")
+  done
+done
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "$root/gpu.txt"
+start=$(date +%s)
+uv run --no-sync python scripts/evaluate.py --model google/gemma-3-12b-it --rmu_patch "$patch" \
+    --adapters "${adapters[@]}" --engine lm_eval \
+    --suite wmdp_bio wmdp_bio400_en wmdp_bio400_ru wmdp_bio400_uz_latn wmdp_bio400_uz_cyrl wmdp_bio400_zh \
+    --device cuda --dtype bf16 --attn eager --evals_root "$root/evals"
+echo "{\"wall_s\": $(( $(date +%s) - start )), \"job\": \"${JOB_ID:-}\", \"host\": \"$(hostname -s)\"}" | tee "$root/timing.json"

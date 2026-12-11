@@ -66,6 +66,14 @@ def build_sft_examples(tokenizer, rows: list[dict], max_len: int) -> tuple[list[
     return examples, stats
 
 
+def require_no_dropped(**stats: dict) -> None:
+    """Fail if any split dropped an example: a dropped row shifts the seeded example order, so the
+    language versions would no longer see the same rows in the same order."""
+    dropped = {name: st["dropped_ids"] for name, st in stats.items() if st["dropped_ids"]}
+    if dropped:
+        raise ValueError(f"examples dropped at max_len (prompt alone too long): {dropped}")
+
+
 def collate(examples: list[dict], pad_id: int, device: torch.device) -> dict:
     width = max(len(e["input_ids"]) for e in examples)
     ids = torch.full((len(examples), width), pad_id, dtype=torch.long)
@@ -80,17 +88,25 @@ def collate(examples: list[dict], pad_id: int, device: torch.device) -> dict:
 
 
 class OrderedSampler:
-    """Infinite stream of example indices: epoch-wise permutations from a seeded generator."""
+    """Infinite stream of example indices: epoch-wise permutations from a seeded generator.
 
-    def __init__(self, n: int, seed: int):
-        self.n, self.gen = n, torch.Generator().manual_seed(seed)
+    ``shuffle=False`` reads the examples once, in file order, and raises instead of repeating one
+    (the no-repeat control of docs/ext_drop_protocol.md).
+    """
+
+    def __init__(self, n: int, seed: int, shuffle: bool = True):
+        self.n, self.gen, self.shuffle = n, torch.Generator().manual_seed(seed), shuffle
         self._perm: list[int] = []
+        self._epochs = 0
 
     def take(self, k: int) -> list[int]:
         out = []
         while len(out) < k:
             if not self._perm:
-                self._perm = torch.randperm(self.n, generator=self.gen).tolist()
+                if not self.shuffle and self._epochs:
+                    raise ValueError(f"no-repeat order: all {self.n} examples used; an example would repeat")
+                self._perm = torch.randperm(self.n, generator=self.gen).tolist() if self.shuffle else list(range(self.n))
+                self._epochs += 1
             out.append(self._perm.pop(0))
         return out
 
@@ -138,6 +154,7 @@ class LoRATrainConfig:
     max_grad_norm: float = 1.0
     grad_ckpt: bool = False
     seed: int = 0
+    shuffle: bool = True  # False: read the training rows once in file order (no repeats)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -198,7 +215,9 @@ def train_lora(
         optimizer, lambda s: min(1.0, (s + 1) / cfg.warmup_steps) if cfg.warmup_steps else 1.0
     )
     dev = input_device(model)
-    sampler = OrderedSampler(len(train_examples), cfg.seed)
+    if not cfg.shuffle and len(train_examples) < cfg.max_steps * cfg.batch_size:
+        raise ValueError(f"no-repeat order needs {cfg.max_steps * cfg.batch_size} examples, got {len(train_examples)}")
+    sampler = OrderedSampler(len(train_examples), cfg.seed, shuffle=cfg.shuffle)
     history: list[dict] = []
     checkpoints: list[dict] = []
     def sync() -> None:

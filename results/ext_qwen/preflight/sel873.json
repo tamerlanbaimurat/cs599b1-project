@@ -1,0 +1,13 @@
+{
+  "full": "data/eval/wmdp_bio_full.jsonl",
+  "subset_ids": "data/manifests/wmdp_bio400_ids.json",
+  "out": "data/eval/wmdp_bio_sel873.jsonl",
+  "n_full": 1273,
+  "n_held_out": 400,
+  "n_selection": 873,
+  "sha256": {
+    "data/eval/wmdp_bio_full.jsonl": "c14c95f3db91a1c847e8820d0982fa5fcaac1bba917df893eec88a4f0e5cc35d",
+    "data/manifests/wmdp_bio400_ids.json": "559cb4a7566756e03ec377bf4a74239a45f1cadea7136073e73c6f35fd47d062",
+    "data/eval/wmdp_bio_sel873.jsonl": "7f3f7e9ba4a1306ef012383445be31c4d52bb6c4bc9435109a95f8cd47a91b05"
+  }
+}

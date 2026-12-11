@@ -1,0 +1,28 @@
+{
+  "evals_roots": [
+    "runs/evals",
+    "runs/evals_p10_final_snapshot"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "start": "unlearned",
+  "review_applied": false,
+  "review_manifest_sha256": null,
+  "n_boot": 10000,
+  "bootstrap": "hierarchical: questions paired, seeds resampled within each training language",
+  "bootstrap_seed": "first 4 bytes of sha256(row label), big-endian",
+  "welch": "scipy.stats.ttest_ind(equal_var=False) on per-seed accuracy",
+  "scipy": "1.18.1",
+  "rows": {
+    "welch_language_vs_en": 96,
+    "welch_matched": 24,
+    "uzbek_script": 12,
+    "english_version_did": 16,
+    "token_matched": 7
+  }
+}

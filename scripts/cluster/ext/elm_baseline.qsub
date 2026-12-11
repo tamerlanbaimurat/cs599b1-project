@@ -1,0 +1,26 @@
+#!/bin/bash -l
+# Full ELM starting-model baseline on L40S: the same tasks as the frozen original/RMU baselines
+# (final suite + FLORES en/ru/uz_latn/uz_cyrl, plus the Phase10 zh suite, full Global-MMLU-zh and
+# FLORES zh). Runs only if Gate E2 passed. Submit with -v CFG=c1|c2|c3.
+#$ -P cs599b1
+#$ -N xlu_ext_base
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=L40S
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+root=runs/ext/${CFG:?set CFG}
+source scripts/cluster/ext/elm_gate_ok.sh "$root"
+out=$root/evals/baseline_full.json
+test ! -e "$out" || { echo "$out exists; refusing to overwrite" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "$root/baseline_gpu.txt"
+uv run --no-sync python scripts/evaluate.py --model "$MODEL" --rmu_patch "$root/train/elm_patch.safetensors" \
+    --suite final zh gmmlu_zh_full --ppl_langs en ru uz_latn uz_cyrl zh \
+    --device cuda --dtype bf16 --attn eager --evals_root "$root/evals" --out "$out"

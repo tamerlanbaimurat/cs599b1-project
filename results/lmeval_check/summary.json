@@ -1,0 +1,12 @@
+{
+  "n_models": 11,
+  "n_model_tasks": 66,
+  "max_abs_acc_diff_pp": 2.0,
+  "mean_abs_acc_diff_pp": 0.459,
+  "min_agreement_pct": 93.5,
+  "mean_agreement_pct": 97.518,
+  "max_abs_derived_diff_pp": 1.5,
+  "derived_sign_changes": 0,
+  "n_derived": 18,
+  "note": "single seed (0), unlearned start; all 400 Bio400 questions (pre-review)"
+}

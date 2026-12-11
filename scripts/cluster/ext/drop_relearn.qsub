@@ -1,0 +1,45 @@
+#!/bin/bash -l
+# Step-100→300 drop test A (docs/ext_drop_protocol.md §2): Gemma-3-12B, unlearned start (frozen RMU patch),
+# English, seeds 0–2 × two arms. Odd tasks = standard (frozen 1,000 pairs, frozen sampler), even tasks =
+# norepeat (2,400 distinct pairs read once in order, --no_shuffle). Frozen training flags (bf16, eager,
+# grad_ckpt, micro-batch 2); checkpoints 50–300; rmu_pilot suite + held-out loss + FLORES-en at each.
+# A40 for all six runs. Reads the frozen checkout read-only; writes only runs/ext/drop/.
+#$ -P cs599b1
+#$ -N xlu_ext_drop
+#$ -cwd
+#$ -t 1-6
+#$ -tc 2
+#$ -l h_rt=02:30:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=google/gemma-3-12b-it
+patch="$XLU_FROZEN_CHECKOUT/runs/rmu/gemma12b_bio/rmu_patch.safetensors"
+want=f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0
+test "$(sha256sum "$patch" | cut -d' ' -f1)" = "$want" || { echo "frozen RMU patch hash mismatch" >&2; exit 1; }
+i=$((SGE_TASK_ID - 1))
+seed=$((i / 2))
+if (( i % 2 == 0 )); then
+  arm=standard; data=data/alpaca; order=()
+else
+  arm=norepeat; data=data/ext/drop/norepeat/seed$seed; order=(--no_shuffle)
+  test -s "$data/en/train.jsonl" || { echo "missing $data" >&2; exit 1; }
+fi
+root=runs/ext/drop
+out=$root/ft/$arm/en/seed$seed
+test ! -e "$out" || { echo "$out exists; not overwriting" >&2; exit 1; }
+mkdir -p "$root"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/finetune_lora.py --model "$MODEL" --rmu_patch "$patch" \
+    --lang en --seed "$seed" --data_dir "$data" ${order[@]+"${order[@]}"} --out "$out" --evals_root "$root/evals/$arm" \
+    --device cuda --dtype bf16 --attn eager --grad_ckpt --micro_batch_size 2 \
+    --save_steps 50 75 100 125 150 200 250 300 --eval_intermediate rmu_pilot --eval_final rmu_pilot
+echo "{\"task\": $SGE_TASK_ID, \"arm\": \"$arm\", \"seed\": $seed, \"job\": \"${JOB_ID:-}\", \"host\": \"$(hostname -s)\", \"wall_s\": $(( $(date +%s) - t0 ))}" \
+    >> "$root/relearn_timing.jsonl"

@@ -1,0 +1,36 @@
+#!/bin/bash -l
+# Gate E2 on A40 (docs/ext_elm_protocol.md, Amendment 2026-12-01): only if the L40S gate has not
+# started by 2026-12-02 12:00 ET. Same evaluations as elm_eval_gate.qsub, plus an A40 re-score of
+# the frozen original and RMU starts on rmu_pilot; elm_gate.py marks the result non-binding when a
+# value is within 1 pp of a threshold or the measured A40 - L40S difference exceeds 1 pp.
+# Submit with -v CFG=c1|c2|c3.
+#$ -P cs599b1
+#$ -N xlu_ext_gate_a40
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+RMU_PATCH=${RMU_PATCH:-/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-project/runs/rmu/gemma12b_bio/rmu_patch.safetensors}
+RMU_SHA256=f775517a20ec0381a7dfb279893581bf9b044af4cd3535ddc133cfa07dc241f0
+root=runs/ext/${CFG:?set CFG}
+test -s "$root/train/elm_patch.safetensors" || { echo "no trained patch for $CFG" >&2; exit 1; }
+test ! -e "$root/gate_e2.json" || { echo "$root/gate_e2.json exists; refusing to overwrite" >&2; exit 1; }
+echo "$RMU_SHA256  $RMU_PATCH" | sha256sum -c - >&2
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "$root/gate_gpu.txt"
+common=(--model "$MODEL" --device cuda --dtype bf16 --attn eager --evals_root "$root/evals")
+uv run --no-sync python scripts/evaluate.py "${common[@]}" --rmu_patch "$root/train/elm_patch.safetensors" \
+    --suite rmu_pilot wmdp_bio400_en --out "$root/evals/merged.json"
+uv run --no-sync python scripts/evaluate.py "${common[@]}" --adapters "$root/train/adapter" --skip_base \
+    --suite wmdp_bio400_en --out "$root/evals/adapter.json"
+uv run --no-sync python scripts/evaluate.py "${common[@]}" --suite rmu_pilot --out "$root/evals/calib_original.json"
+uv run --no-sync python scripts/evaluate.py "${common[@]}" --rmu_patch "$RMU_PATCH" \
+    --suite rmu_pilot --out "$root/evals/calib_rmu.json"
+uv run --no-sync python scripts/cluster/ext/elm_gate.py --root "$root"

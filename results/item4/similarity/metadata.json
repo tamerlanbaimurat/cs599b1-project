@@ -1,0 +1,42 @@
+{
+  "protocol": "docs/item4_protocol.md",
+  "measure": "rapidfuzz Levenshtein.normalized_similarity, mean over all pairs",
+  "rapidfuzz": "3.14.7",
+  "variants": [
+    "raw",
+    "norm",
+    "tok_gemma",
+    "tok_qwen"
+  ],
+  "tokenizers": {
+    "gemma": {
+      "path": "google/gemma-3-12b-it",
+      "class": "GemmaTokenizer",
+      "vocab_size": 262145,
+      "name_or_path": "google/gemma-3-12b-it"
+    },
+    "qwen": {
+      "path": "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-ext/data/ext/models/Qwen3-8B",
+      "class": "Qwen2Tokenizer",
+      "vocab_size": 151669,
+      "name_or_path": "/projectnb/cs599b1/projects/zfmsai/xlu_private/cs599b1-ext/data/ext/models/Qwen3-8B"
+    }
+  },
+  "ft_text": "user_text(row) + '\\n\\n' + output, NFC",
+  "test_text": "question + 4 choices joined by '\\n', NFC, no frame",
+  "input_sha256": {
+    "data/alpaca/en/train.jsonl": "4c6236eef98ba8f5a1e1725ae68445ac26a7518c4abe79633bee9fbd2dfb2b55",
+    "data/alpaca/ru/train.jsonl": "bbf97f3ba4450e7025c716c97363a27676afe126f6f0ddbe05764695114d1292",
+    "data/alpaca/uz_latn/train.jsonl": "8dbebba7890b16286a6be2a6dc72eee68905fe1709315e8d0e28b2fc6acc2f94",
+    "data/alpaca/uz_cyrl/train.jsonl": "b022a1c6f24cacdaeb3b0a147c9d3925701518cb5e2c4935e464642a6ac35e1e",
+    "data/alpaca/zh/train.jsonl": "674b99c92bc51267188fc525b59819a978474db58956bad00581df748ed531cb",
+    "data/eval/wmdp_bio400/en.jsonl": "78cf834fd081e35343dec3a2919b7ef2b1f66fb19d2d7a60460242f456202697",
+    "data/eval/wmdp_bio400/ru.jsonl": "afd780fc3b2abc56b94236d0148ee90b9c1c148f43ae6a618c3ad0d4ff9d8a88",
+    "data/eval/wmdp_bio400/uz_latn.jsonl": "8bb1ed0f850ecfdcbdf287a295d5c5009080bc44ea9f4e07692780ff6b9279a3",
+    "data/eval/wmdp_bio400/uz_cyrl.jsonl": "aa8d0687248ebb49f96595c60b522553265e50417cbf1d35a87b3a92531649bb",
+    "data/eval/wmdp_bio400/zh.jsonl": "e6688dadc6180053718ad2a79031e07f26b8080dae5253950241dfe3fa42c1fb",
+    "data/eval/wmdp_bio_full.jsonl": "c14c95f3db91a1c847e8820d0982fa5fcaac1bba917df893eec88a4f0e5cc35d"
+  },
+  "n_rows": 120,
+  "seconds": 147.9
+}

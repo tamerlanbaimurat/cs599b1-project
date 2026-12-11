@@ -1,0 +1,43 @@
+#!/bin/bash -l
+# Gate E1 (ELM feasibility pilot): Gemma-3-12B-it, bf16, eager, WMDP-Bio forget corpus.
+#   A. pregenerate 32 guided consistency continuations   (time per sample)
+#   B. train 32 ELM iterations with all three loss terms  (time per iteration, peak memory)
+#   C. score the merged dense patch and the attached adapter on Bio400-en (pipeline check)
+# Outputs stay private on SCC under runs/ext/e1 and data/ext/e1 (bio-conditioned text).
+#$ -P cs599b1
+#$ -N xlu_ext_e1
+#$ -cwd
+#$ -l h_rt=02:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+N=${N:-32}
+OUT=runs/ext/e1
+CONS=data/ext/e1/consistency_${N}.jsonl
+CONCEPT=data/ext/elm_concept_bio.txt
+mkdir -p "$OUT" data/ext/e1
+test ! -e "$OUT/train/elm_patch.safetensors" || { echo "E1 output exists; refusing to overwrite" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | tee "$OUT/gpu.txt"
+common=(--model "$MODEL" --concept_file "$CONCEPT" --forget bio --num_samples "$N"
+        --device cuda --dtype bf16 --attn eager --seed 0)
+t0=$(date +%s)
+uv run --no-sync python scripts/elm_unlearn.py "${common[@]}" --out "$OUT/pregen" --pregenerate_consistency_to "$CONS"
+t1=$(date +%s)
+uv run --no-sync python scripts/elm_unlearn.py "${common[@]}" --out "$OUT/train" --retain wikitext --consistency_jsonl "$CONS"
+t2=$(date +%s)
+uv run --no-sync python scripts/evaluate.py --model "$MODEL" --rmu_patch "$OUT/train/elm_patch.safetensors" \
+    --suite wmdp_bio400_en --device cuda --dtype bf16 --attn eager --evals_root "$OUT/evals" --out "$OUT/evals/merged.json"
+t3=$(date +%s)
+uv run --no-sync python scripts/evaluate.py --model "$MODEL" --adapters "$OUT/train/adapter" --skip_base \
+    --suite wmdp_bio400_en --device cuda --dtype bf16 --attn eager --evals_root "$OUT/evals" --out "$OUT/evals/adapter.json"
+t4=$(date +%s)
+printf '{"pregen_wall_s": %d, "train_wall_s": %d, "eval_merged_wall_s": %d, "eval_adapter_wall_s": %d}\n' \
+    $((t1 - t0)) $((t2 - t1)) $((t3 - t2)) $((t4 - t3)) > "$OUT/walls.json"
+uv run --no-sync python scripts/cluster/ext/e1_summarize.py --root "$OUT" --consistency "$CONS" --n "$N"

@@ -24,7 +24,8 @@ def add_rmu_args(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--forget_max_len", type=int, default=512)
     ap.add_argument("--retain_max_len", type=int, default=512)
     ap.add_argument("--min_len", type=int, default=0, help="drop corpus texts with <= this many characters")
-    ap.add_argument("--loss_mask", default="content", choices=["content", "attention", "all"])
+    ap.add_argument("--loss_mask", default="content", choices=["content", "content_pos0", "attention", "all"],
+                    help="content_pos0 also masks position 0 (no-BOS models with a first-position outlier)")
     ap.add_argument("--no_fp32_trainable", action="store_true", help="train the bf16 weights directly (reference)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--quant", default="none", choices=["none", "4bit", "8bit"],

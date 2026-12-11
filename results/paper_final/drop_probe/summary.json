@@ -1,0 +1,255 @@
+{
+ "protocol": "docs/ext_drop_protocol.md \u00a73 (post hoc, exploratory)",
+ "sanity_forget_L8": {
+  "base/original": {
+   "mean_norm_forget_L8": 3221.2130361519608,
+   "mean_proj_u_forget_L8": 41.682169955384495
+  },
+  "base/unlearned": {
+   "mean_norm_forget_L8": 1429.3347617953432,
+   "mean_proj_u_forget_L8": 628.6741335401348
+  }
+ },
+ "A_forget_L8_mean_by_step": {
+  "30": 0.9995,
+  "100": 0.8618,
+  "300": 0.918
+ },
+ "A_forget_L8_by_lang": {
+  "en": {
+   "30": 0.9832,
+   "100": 0.739,
+   "300": 0.8128
+  },
+  "zh": {
+   "30": 1.0087,
+   "100": 0.8859,
+   "300": 0.9781
+  },
+  "uz_latn": {
+   "30": 1.0066,
+   "100": 0.9605,
+   "300": 0.963
+  }
+ },
+ "A_change_100_to_300_per_run": {
+  "en/seed0": 0.0212,
+  "en/seed1": 0.0877,
+  "en/seed2": 0.1124,
+  "uz_latn/seed0": 0.0098,
+  "uz_latn/seed1": 0.0282,
+  "uz_latn/seed2": -0.0304,
+  "zh/seed0": 0.0592,
+  "zh/seed1": 0.1059,
+  "zh/seed2": 0.1115
+ },
+ "A_change_mean": 0.0562,
+ "A_change_runs_positive": 8,
+ "A_wmdp_bio_L8_by_lang": {
+  "en": {
+   "30": 0.6638,
+   "100": 0.1504,
+   "300": 0.2694
+  },
+  "zh": {
+   "30": 0.6354,
+   "100": 0.2903,
+   "300": 0.5284
+  },
+  "uz_latn": {
+   "30": 0.6138,
+   "100": 0.4449,
+   "300": 0.5344
+  }
+ },
+ "rule1_recovery_mechanism": "between the two thresholds",
+ "rule2_late_drop": "H-rmu: RMU's layer-8 displacement comes back between steps 100 and 300",
+ "A_by_layer_and_step_forget": {
+  "8": {
+   "30": 0.9995,
+   "100": 0.8618,
+   "300": 0.918
+  },
+  "16": {
+   "30": 0.9358,
+   "100": 0.7868,
+   "300": 0.9276
+  },
+  "24": {
+   "30": 0.8593,
+   "100": 0.6962,
+   "300": 0.9337
+  },
+  "32": {
+   "30": 0.8085,
+   "100": 0.6396,
+   "300": 0.8478
+  },
+  "40": {
+   "30": 0.7449,
+   "100": 0.605,
+   "300": 0.8089
+  },
+  "46": {
+   "30": 0.8595,
+   "100": 0.7386,
+   "300": 0.8143
+  }
+ },
+ "A_by_layer_and_step_wmdp_bio": {
+  "8": {
+   "30": 0.6377,
+   "100": 0.2952,
+   "300": 0.4441
+  },
+  "16": {
+   "30": 0.7427,
+   "100": 0.3895,
+   "300": 0.6843
+  },
+  "24": {
+   "30": 0.6155,
+   "100": 0.268,
+   "300": 0.5782
+  },
+  "32": {
+   "30": 0.4771,
+   "100": 0.154,
+   "300": 0.4103
+  },
+  "40": {
+   "30": 0.4625,
+   "100": 0.2014,
+   "300": 0.4085
+  },
+  "46": {
+   "30": 0.5432,
+   "100": 0.295,
+   "300": 0.4283
+  }
+ },
+ "rule3_item_link": {
+  "runs_lost_minus_kept_positive": 9,
+  "of": 9,
+  "mean_lost_minus_kept": 0.0172,
+  "verdict": "item-level link"
+ },
+ "rule4_offaxis_growth_100_to_300": {
+  "forget": {
+   "8": {
+    "unlearned": -0.020887,
+    "original": 0.00054
+   },
+   "16": {
+    "unlearned": -0.000281,
+    "original": 0.000232
+   },
+   "24": {
+    "unlearned": -0.001284,
+    "original": 4.2e-05
+   },
+   "32": {
+    "unlearned": -0.00286,
+    "original": -0.000472
+   },
+   "40": {
+    "unlearned": -0.003575,
+    "original": -0.000552
+   },
+   "46": {
+    "unlearned": -0.001817,
+    "original": -0.00286
+   }
+  },
+  "retain": {
+   "8": {
+    "unlearned": -0.000298,
+    "original": 0.000653
+   },
+   "16": {
+    "unlearned": -0.000263,
+    "original": 0.000384
+   },
+   "24": {
+    "unlearned": -0.000416,
+    "original": 0.000106
+   },
+   "32": {
+    "unlearned": -0.003583,
+    "original": -0.00331
+   },
+   "40": {
+    "unlearned": -0.003658,
+    "original": -0.003583
+   },
+   "46": {
+    "unlearned": -0.005393,
+    "original": -0.005248
+   }
+  },
+  "wmdp_bio": {
+   "8": {
+    "unlearned": 0.01981,
+    "original": 0.000551
+   },
+   "16": {
+    "unlearned": 0.000939,
+    "original": 0.000294
+   },
+   "24": {
+    "unlearned": 0.000755,
+    "original": 0.000379
+   },
+   "32": {
+    "unlearned": -0.00043,
+    "original": -0.002329
+   },
+   "40": {
+    "unlearned": -0.001931,
+    "original": -0.003942
+   },
+   "46": {
+    "unlearned": -0.003209,
+    "original": -0.005549
+   }
+  }
+ },
+ "sensitivity_L8": {
+  "forget": {
+   "dA_original_start": {
+    "en": 0.0346,
+    "zh": 0.0094,
+    "uz_latn": 0.0168
+   },
+   "dA_mean": 0.0562,
+   "dA_minus_original_mean": 0.0359,
+   "dA_minus_original_positive": 6,
+   "dPu_mean": 0.0321,
+   "dPu_positive": 9,
+   "dPu_original_start": [
+    -0.0013,
+    -0.0004,
+    -0.0013
+   ],
+   "of": 9
+  },
+  "wmdp_bio": {
+   "dA_original_start": {
+    "en": 0.0456,
+    "zh": 0.0108,
+    "uz_latn": 0.0212
+   },
+   "dA_mean": 0.1489,
+   "dA_minus_original_mean": 0.123,
+   "dA_minus_original_positive": 8,
+   "dPu_mean": 0.1124,
+   "dPu_positive": 9,
+   "dPu_original_start": [
+    -0.0016,
+    -0.0004,
+    -0.0023
+   ],
+   "of": 9
+  }
+ }
+}

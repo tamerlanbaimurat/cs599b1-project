@@ -1,0 +1,41 @@
+#!/bin/bash -l
+# Part K of docs/ext_final_runs_protocol.md (post hoc): rank-64 LoRA (alpha 128, so alpha/r = 2 as in every run),
+# Qwen unlearned start, English and Uzbek Cyrillic, seeds 0-2. Everything else as qwen_relearn.qsub. Tasks 1-6,
+# seed-major: (en, uz_cyrl) x seeds 0, 1, 2. A40, -tc 2. Writes only runs/ext/qwen_r64/.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_r64
+#$ -cwd
+#$ -t 1-6
+#$ -tc 2
+#$ -l h_rt=02:30:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-$PWD/data/ext/models/Qwen3-8B}
+root=runs/ext/qwen
+out_root=runs/ext/qwen_r64
+source scripts/cluster/ext/qwen_ok.sh selected
+source scripts/cluster/ext/qwen_ok.sh first_run
+langs=(en uz_cyrl)
+i=$((SGE_TASK_ID - 1))
+lang=${langs[$((i % 2))]}
+seed=$((i / 2))
+start=unlearned
+out=$out_root/ft/$start/$lang/seed$seed
+test ! -e "$out/checkpoint-300" || { echo "$out already complete" >&2; exit 0; }
+test ! -e "$out" || { echo "$out exists but is incomplete; not overwriting" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/finetune_lora.py --model "$MODEL" --rmu_patch "$root/rmu/rmu_patch.safetensors" \
+    --lang "$lang" --seed "$seed" --out "$out" --evals_root "$out_root/evals" \
+    --lora_r 64 --lora_alpha 128 \
+    --device cuda --dtype bf16 --attn eager --grad_ckpt --micro_batch_size 2 \
+    --eval_intermediate qwen_intermediate --eval_final qwen_final
+echo "{\"task\": $SGE_TASK_ID, \"start\": \"$start\", \"lang\": \"$lang\", \"seed\": $seed, \"lora_r\": 64, \"wall_s\": $(( $(date +%s) - t0 ))}" \
+    >> "$out_root/relearn_timing.jsonl"

@@ -41,9 +41,10 @@ from xlu.eval.perplexity import sentence_perplexity
 from xlu.eval.records import record_path, save_record
 from xlu.eval.runner import evaluate_tasks
 from xlu.eval.tasks import resolve_tasks
-from xlu.finetune.lora import LoRATrainConfig, build_sft_examples, train_lora
+from xlu.data.alpaca import user_text
+from xlu.finetune.lora import LoRATrainConfig, build_sft_examples, require_no_dropped, train_lora
 from xlu.io import read_jsonl, run_metadata, setup_logging, write_json
-from xlu.modeling import load_model, load_tokenizer
+from xlu.modeling import chat_prompt, end_of_turn, load_model, load_tokenizer
 from xlu.quant import QUANT_CHOICES, normalize_quant, patch_module_names, variant_suffix
 from xlu.phase10 import frozen_training_path
 
@@ -72,6 +73,8 @@ def main() -> None:
     ap.add_argument("--lora_dropout", type=float, default=0.05)
     ap.add_argument("--max_len", type=int, default=1024)
     ap.add_argument("--grad_ckpt", action="store_true")
+    ap.add_argument("--no_shuffle", action="store_true",
+                    help="read the training rows once in file order, never repeating one (no-repeat control)")
     ap.add_argument("--attn", default="eager")
     ap.add_argument("--flores_n", type=int, default=1012, help="FLORES devtest sentences for perplexity (0=skip)")
     ap.add_argument("--eval_intermediate", nargs="*", default=["intermediate"], help="suites at non-final checkpoints")
@@ -118,6 +121,8 @@ def main() -> None:
     train_ex, train_stats = build_sft_examples(tok, train_rows, args.max_len)
     held_ex, held_stats = build_sft_examples(tok, heldout_rows, args.max_len)
     log.info("train tokens: %s", train_stats)
+    require_no_dropped(train=train_stats, heldout=held_stats)
+    rendered_prompt = chat_prompt(tok, user_text(train_rows[0]))
 
     keep = patch_module_names(args.keep_bf16_from) if args.keep_bf16_from else None
     model = load_model(args.model, device, dtype, attn_implementation=args.attn, rmu_patch=args.rmu_patch,
@@ -146,11 +151,13 @@ def main() -> None:
         r=args.lora_r, alpha=args.lora_alpha, dropout=args.lora_dropout, lr=args.lr, warmup_steps=args.warmup_steps,
         batch_size=args.batch_size, micro_batch_size=args.micro_batch_size, max_steps=args.max_steps,
         save_steps=tuple(sorted(args.save_steps)), max_len=args.max_len, grad_ckpt=args.grad_ckpt, seed=args.seed,
+        shuffle=not args.no_shuffle,
     )
     summary = train_lora(model, tok, train_ex, held_ex, cfg, out, on_checkpoint=on_checkpoint)
     write_json(out / "run_info.json", {
         "start": start, "lang": args.lang, "seed": args.seed, "train_token_stats": train_stats,
-        "heldout_token_stats": held_stats, "seconds": summary["seconds"],
+        "heldout_token_stats": held_stats, "rendered_prompt_example": rendered_prompt,
+        "end_of_turn": end_of_turn(tok), "seconds": summary["seconds"],
         "full_wall_seconds": time.perf_counter() - run_started,
         "timing": summary["timing"], "gpu": summary["gpu"],
         "heldout_loss_by_step": {c["step"]: c["heldout"]["loss"] for c in summary["checkpoints"]},

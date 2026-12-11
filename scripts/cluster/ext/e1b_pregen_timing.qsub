@@ -1,0 +1,39 @@
+#!/bin/bash -l
+# Gate E1b: batched guided-consistency pregeneration timing (Gemma-3-12B-it, bf16, eager, A40).
+# Times N=96 samples at two batch sizes; GPU memory sampled with nvidia-smi every 2 s.
+# Outputs stay private on SCC under runs/ext/e1b and data/ext/e1b (bio-conditioned text).
+#$ -P cs599b1
+#$ -N xlu_ext_e1b
+#$ -cwd
+#$ -l h_rt=01:30:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+N=${N:-96}
+OUT=runs/ext/e1b
+mkdir -p "$OUT" data/ext/e1b
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | tee "$OUT/gpu.txt"
+for bs in 16 24; do
+    cons=data/ext/e1b/consistency_${N}_bs${bs}.jsonl
+    test ! -e "$cons" || { echo "$cons exists; refusing to overwrite" >&2; exit 1; }
+    nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -l 2 > "$OUT/mem_bs${bs}.log" &
+    smi=$!
+    t0=$(date +%s)
+    uv run --no-sync python scripts/elm_unlearn.py --model "$MODEL" --concept_file data/ext/elm_concept_bio.txt \
+        --forget bio --num_samples "$N" --device cuda --dtype bf16 --attn eager --seed 0 \
+        --out "$OUT/pregen_bs${bs}" --pregenerate_consistency_to "$cons" --pregen_batch_size "$bs"
+    t1=$(date +%s)
+    kill "$smi" || true
+    peak=$(sort -n "$OUT/mem_bs${bs}.log" | tail -1)
+    n=$(uv run --no-sync python scripts/cluster/ext/merge_consistency.py --num_samples "$N" \
+        --out "data/ext/e1b/checked_${N}_bs${bs}.jsonl" "$cons" | tail -1)
+    printf '{"batch_size": %d, "n": %d, "wall_s": %d, "peak_mem_used_mib": %s, "merge_check": "%s"}\n' \
+        "$bs" "$N" $((t1 - t0)) "${peak:-null}" "$n" | tee -a "$OUT/e1b_timing.jsonl"
+done

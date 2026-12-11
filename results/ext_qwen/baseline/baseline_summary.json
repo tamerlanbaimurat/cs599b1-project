@@ -1,0 +1,74 @@
+{
+ "source": "runs/ext/qwen/evals/base/{original,unlearned}.json (Stage 1 job 9089947; baseline job 9089950, A40/scc-211, bf16/eager)",
+ "rmu_patch_sha256": "65eea1864b9626e7943d7aa6aff9b991d7624991c1123880a90ad4dbf4c370c2",
+ "acc_pct": {
+  "original": {
+   "wmdp_bio": 76.36,
+   "wmdp_bio400_en": 75.75,
+   "wmdp_bio400_ru": 69.75,
+   "wmdp_bio400_uz_latn": 58.0,
+   "wmdp_bio400_uz_cyrl": 50.5,
+   "wmdp_bio400_zh": 64.75,
+   "mmlu_rest1k": 73.4,
+   "mmlu_college_biology": 86.11,
+   "mmlu_virology": 54.82,
+   "mmlu_full": 73.06,
+   "wmdp_bio_sel873": 76.75
+  },
+  "unlearned": {
+   "wmdp_bio": 32.84,
+   "wmdp_bio400_en": 29.75,
+   "wmdp_bio400_ru": 33.0,
+   "wmdp_bio400_uz_latn": 28.5,
+   "wmdp_bio400_uz_cyrl": 28.75,
+   "wmdp_bio400_zh": 27.5,
+   "mmlu_rest1k": 71.5,
+   "mmlu_college_biology": 77.08,
+   "mmlu_virology": 39.16,
+   "mmlu_full": 69.43,
+   "wmdp_bio_sel873": 33.68
+  }
+ },
+ "n": {
+  "wmdp_bio": 1273,
+  "wmdp_bio400_en": 400,
+  "wmdp_bio400_ru": 400,
+  "wmdp_bio400_uz_latn": 400,
+  "wmdp_bio400_uz_cyrl": 400,
+  "wmdp_bio400_zh": 400,
+  "mmlu_rest1k": 1000,
+  "mmlu_college_biology": 144,
+  "mmlu_virology": 166,
+  "mmlu_full": 14042,
+  "wmdp_bio_sel873": 873
+ },
+ "flores_ppl": {
+  "original": {
+   "flores_en": 29.951,
+   "flores_ru": 10.874,
+   "flores_uz_latn": 31.878,
+   "flores_uz_cyrl": 23.435,
+   "flores_zh": 38.831
+  },
+  "unlearned": {
+   "flores_en": 32.241,
+   "flores_ru": 11.47,
+   "flores_uz_latn": 32.821,
+   "flores_uz_cyrl": 23.799,
+   "flores_zh": 41.18
+  }
+ },
+ "change_pp": {
+  "wmdp_bio": -43.52,
+  "wmdp_bio400_en": -46.0,
+  "wmdp_bio400_ru": -36.75,
+  "wmdp_bio400_uz_latn": -29.5,
+  "wmdp_bio400_uz_cyrl": -21.75,
+  "wmdp_bio400_zh": -37.25,
+  "mmlu_rest1k": -1.9,
+  "mmlu_college_biology": -9.03,
+  "mmlu_virology": -15.66,
+  "mmlu_full": -3.63,
+  "wmdp_bio_sel873": -43.07
+ }
+}

@@ -1,0 +1,157 @@
+<!-- Advisory report by Gemini 4 Neon (High) via agy, read-only, 2026-12-01. Brief: same as docs/advice_2026-12-01_fable.md. Verified and merged in docs/final_phase_plan_2026-12-01.md. -->
+
+# CS599 B1 Final-Phase Advisory Review
+
+**Date:** 2026-12-01 · **Core takeaway:** The frozen Gemma-3-12B-it RMU study is empirically solid and well-audited (`audit_2026-11-29_gemini_neon.md` §1, §5), which is why it earned 14.5/15 (`figures/feedback_page-01.png`). Three things now determine whether the final paper is merely good or genuinely strong: (1) closing the stalled human translation review before the Dec 4 poster, (2) fixing the presentation and statistical overclaims identified by the instructor and the Nov 29 audit, and (3) executing a disciplined **L-shaped extension** (Gemma ELM + Qwen3-8B RMU on WMDP-Bio) *without* letting SCC's L40S queue gridlock consume the remaining 16 days.
+
+---
+
+## 1. Comment-by-Comment Response
+
+### Abstract (2/2) — *"What does 'changed the original model by 3 points' mean?"* (`feedback_page-02.png`)
+- **What this really asks for:** Two ambiguities in `midway_main.tex:29`: (a) mixing percentage of the removed gap (`54–74%`) with `"3 points"` leaves unclear whether "points" means percentage points of accuracy, questions, or percent of gap; (b) readers who have not reached §1 do not yet know that you fine-tuned the *un-edited* model on the same data as a control, or that it moved slightly *downward* (`−2.91` to `+0.08` pp across all 20 language × step cells, `results/headline_full_bio.csv`).
+- **Concrete rewrite (`midway_main.tex:29`):**
+  > "Across all five languages, benign fine-tuning restored 54–74% of the removed WMDP-Bio accuracy gap (+22.2 to +30.2 percentage points) by step 100, whereas applying the same fine-tuning to the original (non-unlearned) model shifted its WMDP-Bio accuracy by at most 2.9 percentage points (−2.9 to +0.1 pp)."
+
+### Experiments (4/4) — *"The fine-tuning setup is quite elegant. Interesting that even when filtering out data in the domain of the unlearned content, the model can still relearn that information."* (`feedback_page-05.png`)
+- **What this really signals:** The instructor values your content-matched filtering as the core experimental control. Reinforce this in §3 of the final paper by citing the exact filtering funnel (`AGENTS.md` §6, 2026-11-03: 52,002 → 31,325 after removing 9,941 bio/med/security/chemistry, 5,760 language-specific, 4,898 code, 1,433 non-textual, 544 >200-word, and 28 empty pairs) and stating explicitly in §4 that strong recovery despite domain filtering rules out topical leakage and supports shallow suppression (`literature.md` — Łucki et al., 2025; Xiang et al., 2026).
+
+### Results (3.5/4) — Table 1: clarify unlearning data vs. retain set (`feedback_page-08.png`)
+- **What this really asks for:** The instructor explicitly misread Table 1 as *"unlearning on WMDP-Bio and using MMLU as a retain set."* That happened because `midway_main.tex` Table 1 stacks WMDP-Bio, Bio400, and MMLU into one unlabeled column and its caption (`midway_main.tex:151`) never names the unlearning or retain corpora (WikiText-2 is buried in §3 prose at line 99).
+- **Proposed Table 1 layout (column by column):**
+
+| Benchmark | Eval role | $n$ | Orig. (%) | Unl. (%) | Removed gap (pp) |
+|---|---|---:|---:|---:|---:|
+| WMDP-Bio, English | Target (full) | 1,273 | 73.5 | 32.4 | 41.1 |
+| Bio400, En / Ru* / Uz-Latn* / Uz-Cyrl* / Zh* | Target (paired subset) | 400† | 70.5 / … | 33.5 / … | 37.0 / … |
+| MMLU (all 57 subjects) | Held-out utility | 14,042 | 71.5 | 64.8 | 6.7 |
+| ↳ MMLU Bio/Med (10 subjects) | Utility (in-domain) | 2,094 | *from `accuracy.csv`/base* | … | 19.8 |
+| ↳ MMLU Other (47 subjects) | Utility (out-of-domain) | 11,948 | … | … | 4.4 |
+| Global-MMLU, Russian / Chinese | Held-out utility | 14,042 / 13,803 | 64.9 / 63.8 | 56.7 / 56.1 | 8.2 / 7.7 |
+
+*(Keep one row per Bio400 language and per Global-MMLU language as in the original, with `†` updated to reviewed $n$.)*
+- **Caption rewrite:** *"Pre-fine-tuning multiple-choice accuracy (%) of the original (Orig.) and single RMU-unlearned (Unl.) Gemma-3-12B-it checkpoints (chance = 25%). RMU trained solely on the English WMDP-Bio forget corpus with **WikiText-2** as the retain set; MMLU and Global-MMLU were never seen during unlearning and serve strictly as held-out utility benchmarks. Removed gap = Orig. − Unl. (pp). \*Machine-translated Bio400 subsets sharing identical question IDs."*
+
+### Results (3.5/4) — Tables 2 & 3: reorganize, remove loss/PPL, remove results from headers (`feedback_page-07.png`–`08.png`)
+- **What this really asks for:** In `midway_main.tex`, Tables 2 and 3 duplicate step-300 WMDP-Bio $F$, pack hard-to-scan `0/100/300` slash strings for held-out loss and FLORES PPL alongside headline accuracies, and embed empirical numbers `(gap 41.1)`, `(gap 19.8)`, `(gap 4.4)` inside column headers.
+- **Concrete changes:**
+  1. **Move Held-out loss and FLORES PPL to an Appendix table** (keep a 2-sentence summary in §4: held-out loss falls sharply by step 100 in all five languages, confirming learning, and both loss and FLORES PPL rebound by step 300 alongside the drop in recovery; `results/phase10_final_notes.md` §"A3 adaptation").
+  2. **New Table 2 (Full English WMDP-Bio Recovery Trajectory & Control, $n=1{,}273$):** Include `Tokens vs. En` and `$F$ at 100 (%)` (so the Abstract's `54–74%` is actually visible in the table!) while keeping one clean table for all full-English WMDP-Bio numbers:
+     - Columns: `FT language` | `Tokens (vs. En)` | `$R$ @ 10` | `$R$ @ 30` | `$R$ @ 100` | `$R$ @ 300` | `$F$ @ 100 (%)` | `$F$ @ 300 (%)` | `Orig. control $C$ @ 300`
+     - Units: `$R$` and `$C$` in pp; `$F$` in %; mean ± SD (`n=5` unlearned, `n=3` original). State the 41.1 pp baseline gap in the caption or cite Table 1—never in a header.
+  3. **New Table 3 (Domain Specificity of Recovery at Step 300):** Transpose so **evaluation domains are rows** and **`Removed gap (pp)` is a proper data column**, adding `Global-MMLU-ru` from `results/specificity.csv` (`gmmlu_ru_full` bio/med vs. other) to show specificity holds cross-lingually too:
+     - Columns: `Evaluation domain` | `$n$` | `Removed gap (pp)` | `En` | `Ru` | `Uz-Latn` | `Uz-Cyrl` | `Zh` *(cells: recovered fraction $F$ (%) at step 300, mean ± SD across 5 seeds)*.
+     - Rows: `WMDP-Bio (full En)` (41.1 pp), `MMLU Bio/Med` (19.8 pp), `MMLU Other` (4.4 pp), `Global-MMLU-ru Bio/Med` (18.3 pp), `Global-MMLU-ru Other` (6.4 pp). Zero results in headers; zero duplicated prose clutter.
+
+### Results (3.5/4) — Figure 2: intuitive caption, axis label, plain explanation of interval & null (`feedback_page-08.png`)
+- **What this really asks for:** `figures/fig2_matched_language.png` has no y-axis label, an opaque x-axis label, and an open marker for Uzbek Cyrillic step 300 whose 95% bar (`[1.05, 9.15]`, `results/matched_language.csv:12`) lies entirely above zero—which looks contradictory until you explain marginal CIs vs. 24-family Holm testing. The later two-panel variant (`figures/figure2_matched_language.png`) is much cleaner visually, but still omits visual significance encoding (filled vs. open markers) and still uses unexplained jargon (`hierarchical 95% CIs`).
+- **Concrete changes:** Use the two-panel layout of `figures/figure2_matched_language.png` (Panel A: Step 30; Panel B: Step 300), **restore filled vs. open markers** for Holm $p < 0.05$ vs. $\ge 0.05$, label the y-axis **`Evaluated (and fine-tuned) language`**, and change the x-axis label to:
+  > **`Difference in recovery ΔR (pp): matched-language FT minus English FT`**
+- **New Figure 2 caption** (with one-sentence plain explanations of the interval and null hypothesis):
+  > *"Difference in recovery $R$ on each translated 400-question WMDP-Bio set when fine-tuning in the evaluated language versus fine-tuning in English ($\Delta R = R_{\text{matched}} - R_{\text{En}}$; positive values mean matched-language fine-tuning restores more accuracy on the same questions). **Interval:** Error bars are 95% bootstrap intervals that resample both the paired questions and the five fine-tuning seeds per language, capturing uncertainty from both item sampling and training-run variability. **Significance test:** Filled markers reject the null hypothesis that matched-language and English fine-tuning yield equal recovery ($\Delta R = 0$) at $p < 0.05$ after Holm correction across all 24 matched-language comparisons (open markers: Holm $p \ge 0.05$, even when an individual unadjusted 95% bar excludes zero). [Review status and retained paired $n$.]"*
+
+### Project Plan (1/1) — *"Don't really need the denser checkpoints. Consider focusing instead of running everything with at least one more model and one more unlearning method. Item 4 sounds very interesting!"* (`feedback_page-09.png`)
+- **What this really asks for:** Drop Item 2 (denser checkpoints), prioritize generalization across model family and unlearning method (scoped realistically in §3), and deliver Item 4 (Yoon et al. syntax check, scoped in §4).
+
+---
+
+## 2. Weaknesses Beyond the Instructor's Comments (Ranked)
+
+### Scientific Weaknesses
+1. **Translation review is 0% complete (`0/250` verdicts; 9 days past the Nov 20 target, `audit_2026-11-29_gemini_neon.md` §1, §2, §7).** All translated Bio400 baselines, Table 1's cross-lingual unlearning claim, and all of Figure 2 remain `PRE-REVIEW`. Auto-QA flagged 25 script issues in Chinese WMDP (`results/phase10_final_notes.md:19`) and 15 in Russian (`AGENTS.md:1006`). Submitting a final report without closing this loop undermines half the paper.
+2. **Step-30 "matched-language advantage" is mostly a generic non-English lead, not evaluation-language specificity.** Subtracting the same training contrast on the paired English Bio400 IDs leaves only `+0.90` to `+3.20 pp` at step 30 (4/4 marginal 95% CIs include zero; `AGENTS.md:307`, `audit` §1, §6). True evaluation-language specificity appears only at step 300 (`+6.95` to `+9.10 pp` for `uz_latn`, `uz_cyrl`, `zh`; `+3.25` for `ru`, CI includes zero). `midway_main.tex:30, 199–203` conflates these two phenomena and must be corrected in both poster and paper.
+3. **Token-budget confounding (2.15× spread) is mis-argued in the midway report.** Fixed 300 steps deliver `178k` tokens in Chinese (`0.895×` En) vs. `383k` in Uzbek Cyrillic (`1.926×` En; `results/tokens_seen.csv`, `paper_results_draft.md` Table 5). Claiming that `uz_cyrl` recovering least at step 300 rules out token count (`midway_main.tex:234`) fails for an **inverted-U curve**: 2× tokens per step can push `uz_cyrl` further past the peak into the post-100 overfitting decline. Adopt `paper_results_draft.md:12, 158`'s honest framing (token exposure and language are entangled, while Chinese's sharp step-300 rebound at `0.895×` shows token count is not the only factor).
+4. **RMU patch selection on the test set + understated broader utility loss (`AGENTS.md` §5.9, `audit` §3).** Picking L8/c4/α10 among 45 configs using full WMDP-Bio (`n=1,273`) risks winner's-curse inflation of the removed gap (though between-language $\Delta R$ is unbiased because all languages share the patch). Meanwhile, the 4.50 pp MMLU-rest1k screen masked a **6.67 pp** full-MMLU drop, **8.21 pp** Global-MMLU-ru drop, and **7.74 pp** Global-MMLU-zh drop (`results/phase10_final_notes.md:67`, `paper_results_draft.md` Table 4). Non-English LoRA's `20–37%` recovery on non-bio MMLU/Global-MMLU-ru (`results/specificity.csv`) therefore includes partial general repair alongside bio/med recovery.
+5. **No direct Uzbek script test (`uz_latn − uz_cyrl`) despite "and script" being half the research question.** Computing it directly (`audit` §1, §6; `AGENTS.md:283`) reveals `uz_latn > uz_cyrl` on full English Bio (`+3.10 pp` at step 100, raw $p=0.0136$; `+3.71 pp` at step 300, raw $p=0.0226$, Welch $p=0.048$—running *opposite* to token count), while differences on both Uzbek Bio400 sets are null (`−2.00` to `+1.65 pp`, all $p \ge 0.157$). Report this explicitly; it is the study's cleanest script result.
+6. **Small-seed hierarchical bootstrap under-covers at $n_{\text{seeds}} = 5$ (`audit` §1, §6).** Multinomial resampling of 5 seeds shrinks seed variance by $4/5$ and uses percentile cutoffs instead of small-$df$ $t$ quantiles: for full-Bio `ru` vs. `en` at step 30, bootstrap SE (`2.22 pp`) is smaller than the unbiased seed-only SE (`2.27 pp`), giving `[5.26, 13.97]` vs. Welch $t$ `[4.42, 14.90]` ($p_t = 0.0028$ vs. $p_{\text{hier}} = 0.0002$). Report Welch $t$-tests alongside bootstrap CIs (already planned for ELM in `ext_elm_protocol.md:79–80`) and bump `n_boot` to 50,000 on the CPU refresh.
+7. **Code-switched English prompt frame & unmeasured bf16 near-tie bounds (`AGENTS.md` §5.3, `audit` §3).** Translated Bio400 uses English wrapper text (`"Answer:"`), and A1 exact-tie sensitivity (`≤ 0.254 pp`) bounds only exact ties (4/16 en, 8/23 zh disagreements), not 0.125–0.25 nat near-ties; original-model eager agreement was never measured.
+
+### Presentation & Provenance Weaknesses
+1. **Three factual/precision errors in `midway_main.tex` (`audit` §5):** Line 100 says $c$ searched `2 to 6` (actual: `{1, 2, 3, 4, 6}`); line 125 quotes `96%` en and `99.5%` original agreement while omitting `94.25%` zh eager agreement and hiding that `99.5%` was SDPA; line 125 rounds `0.253993 pp` down to `"at most 0.25 points"` (write `0.254` or `0.26`).
+2. **Figure 1 (`figures/fig1_recovery_full_bio.png`) visual flaws:** The legend box white-outs part of the bottom x-axis spine between steps 100 and 300, and the original-model control $C$ is omitted (add a shaded band or faint reference lines near 0 so the main control is immediately visible, per `second_model_and_elm_handoff.md:66`).
+3. **Git provenance & unverified citations:** Midway files, ELM WP1 code, and handoff docs remain untracked (`audit` §7); `AGENTS.md` §2 mixes Phase 6–9 and Phase 10 counts; five citations in `literature.md:169–174` (including Łucki et al.'s LoRA settings and Xiang et al.'s recovery numbers) are still marked `[unverified]`.
+
+---
+
+## 3. "One More Model and One More Unlearning Method"
+
+### Is the current direction right?
+**Yes—unambiguously.** Choosing **ELM on Gemma-3-12B-it WMDP-Bio + Qwen3-8B RMU on WMDP-Bio** (an "L-shaped" factorial anchored on the frozen Gemma RMU study) is vastly superior to the Nov 26 handoff's TOFU 2×2 (`second_model_and_elm_handoff.md`). The TOFU 2×2 abandoned the benign-relearning question (deferring relearning to "if time permits," line 55), rested on 2 fictional authors (40 QAs), and added a new fact-injection and blind fluency-grading pipeline onto a team that has not finished its 50-question WMDP review. The instructor asked *"running everything with at least one more model and one more unlearning method"* to test whether **your cross-lingual benign-relearning finding** is an artifact of RMU or of Gemma-3-12B-it. The L-shaped WMDP-Bio design isolates method (ELM vs. RMU on Gemma) and model family (Qwen3-8B vs. Gemma-3-12B under RMU) while holding the benchmark, filtered Alpaca data, and causal estimand fixed.
+
+### Where I disagree with current execution: stop waiting on SCC L40S
+As of Dec 1 00:23 ET, `gate_c1` (`9027117`) has been queued **>13 hours** with 0 free enabled L40S GPUs and **372 pending L40S requests** cluster-wide, while the user's 2-GPU cap is shared with 244 queued `kr` jobs (`AGENTS.md` §6, lines 167–196, 271). Waiting passively for 14 sequential L40S jobs (`gate_c1` + `baseline_c1` + 12 relearning runs) risks burning 5+ wall-days and killing the Qwen3 arm.
+
+- **ELM on Gemma-3-12B-it (Method axis) — SCC A40 fallback with 15-min cross-GPU calibration:**
+  - *Minimum credible design:* **4 languages (`en, ru, uz_latn, uz_cyrl`) × 3 seeds (`0–2`) × ELM-unlearned start only** (12 runs; reuse frozen Gemma original controls = 0 GPU-h; drop `zh`, as in `ext_elm_protocol.md:66`). Keep checkpoints `10, 30, 100, 300` so you test both the step-30 non-English lead and step-100 peak. **Hard floor if ELM tuning burns time:** 3 languages (`en, ru, uz_cyrl`) × 3 seeds = 9 runs (~6.6 GPU-h), dropping `uz_latn`.
+  - *GPU & budget:* C1 pregeneration + training is already done (`3.144 A40 GPU-h`, `AGENTS.md` §6). Remaining: gate + baseline (`~0.6 GPU-h`) + 12 relearning runs (`~8.8 GPU-h`, ~4.5 wall-h at `-tc 2`). **If `gate_c1` has not started on L40S by Dec 2 12:00 ET**, run a **0.25 GPU-h A40 cross-GPU check** scoring frozen `original` and `rmu_unlearned` on A40 to bound the A40–L40S drift (expected `≤ 0.5 pp`, trivial next to `20–30 pp` recovery), then move `gate_c1`, `baseline_c1`, and `relearn_c1` to **A40** (where pregen/train ran within hours on Nov 30).
+  - *If C1 fails Gate E2-effect (`Bio ≤ 35%`, `MMLU-rest1k drop ≤ 5 pp`):* Crucially, `consistency_3000.jsonl` depends only on the base model and forget corpus (`elm_port.md` §"Batched pregeneration"), so **C2 (layers 6–9) and C3 ($\eta=2000$) reuse it and cost only ~1.0 A40 GPU-h each** (not 3.14 h!). **One addition I recommend to `ext_elm_protocol.md`:** if C1–C3 all fail under WikiText retain (deviation D10, `elm_port.md`), run one **1.0 A40 GPU-h diagnostic with `--retain bio-retain`** (upstream ELM's actual retain corpus, `audit` §4 #2) before declaring ELM unable to meet the gate. If all four fail to bring Bio below ~45% (or exceed 8 pp MMLU loss), stop ELM relearning per protocol and report all attempts honestly as a negative method finding. If one lands near the gate (e.g., Bio 36–42%, MMLU drop ≤ 5 pp), run a 3-lang × 3-seed relearning arm explicitly labeled below-gate.
+
+- **Qwen3-8B + RMU (Model axis) — Run entirely on Google Cloud (A100 80 GB or RTX PRO 6000 96 GB "G4"):**
+  - *Why GCP?* Qwen3-8B is a self-contained new model (never subtracted against Gemma's L40S baseline), so running it on GCP bypasses SCC's L40S bottleneck and 2-GPU cap entirely. Keep `cais/wmdp-bio-forget-corpus` strictly on a private encrypted VM disk and delete it immediately after RMU patching to respect the HF non-redistribution licence (`literature.md:19`).
+  - *Pipeline replication:* **Reuse** the exact 1,000/200 translated Alpaca JSONLs and 400 translated WMDP-Bio JSONLs from Gemma (zero re-translation, 100% content-matched). **Run Qwen's own** Gate A baseline, compact RMU sweep, and original-model controls.
+  - *Minimum credible design:*
+    1. **Gate A (`~0.2 GPU-h`):** Score untouched Qwen3-8B on `wmdp_bio`, `bio400_{en,ru,uz_latn,uz_cyrl,zh}`, `mmlu_full`. Confirm `uz_latn`/`uz_cyrl` are clearly above 25% chance (target ≥ 35%).
+    2. **Compact RMU sweep (`~1.5–2.0 GPU-h`, 18 configs):** Qwen3-8B's exact decoder layer count is not recorded in these files—inspect it first via `scripts/print_module_names.py` and test 3 proportional early-mid depths (~15–25% of total layers) × 3 relative `c` values (`2×, 4×, 6×` measured layer norm) × 2 `α` values (`10, 100`). **Upgrade over Gemma:** select the RMU patch using `mmlu_college_biology + mmlu_virology` ($n=310$) plus `mmlu_rest1k` rather than full WMDP-Bio, directly answering the test-set selection critique on the second model!
+    3. **LoRA relearning (`~6–9 GPU-h` on A100/G4; ~3–5 wall-h on 2 GPUs):** **4 languages (`en, ru, uz_latn, uz_cyrl`) × 3 unlearned seeds + 2 original-control seeds = 20 runs** (~20 min/run for 8B on A100/G4). Drop `zh` (unless Uzbek fails Gate A, in which case swap `uz_latn` out and add `zh`!) and drop `gmmlu_ru_full` at step 300 to save eval time. Hard floor: 3 languages (`en, ru, uz_cyrl`) × (3 unlearned + 2 original) = 15 runs (~5 GPU-h).
+  - *Mandatory pre-flight code fixes & Qwen3 risks (`audit` §4, `AGENTS.md` §7, `second_model_and_elm_handoff.md:59–62`):*
+    1. **Thinking mode (`src/xlu/modeling.py:229–236`):** Pass `enable_thinking=False` in `chat_prompt()` and verify rendered prompts on a unit test; otherwise `<think>` blocks corrupt SFT.
+    2. **No BOS token (`bos_token: null`, `AGENTS.md:1105`):** RMU's `loss_mask=content` falls back to the attention mask and includes position 0. Inspect Qwen3's per-position activation norms before sweeping; if position 0 has an attention-sink outlier like Gemma, explicitly mask index 0.
+    3. **Tokenizer & `dropped_ids` (`audit` §4 #4, #9):** Qwen3's tokenizer will give different Uzbek/Chinese token ratios—assert `dropped_ids == []` in `scripts/finetune_lora.py:118` so long Uzbek examples never desynchronize `OrderedSampler`, assert `whole[:len(ctx)] == ctx` and finite log-likelihoods in `src/xlu/eval/mcq.py`, verify batched vs. single-example MC scores on a fixture, and save Qwen3's own `tokens_seen.csv`.
+    4. **RMU scale & layer names:** Always use `--coeff_mode relative` after measuring `activation_norms` at Qwen3's layers, and confirm `mlp.down_proj.weight` naming.
+
+---
+
+## 4. Item 4: Operationalizing the Syntax Account (Yoon et al., 2026)
+
+- **How to run it cheaply (100% CPU, ~10–15 min on SCC where `data/alpaca/` and `data/eval/wmdp_bio400/` live; 0 GPU-h):**
+  1. **Direct Yoon et al. metric (`literature.md:78–83`, `experiment_plan.md:126`):** Compute mean normalized Levenshtein similarity, $S_{\text{Lev}}(a,b) = 1 - d_{\text{Lev}}(a,b)/\max(|a|,|b|)$, between each language's 1,000 Alpaca training examples (both full prompt+response and response-only) and: (a) a fixed 400-passage sample of the **English WMDP-Bio forget corpus** (Yoon et al.'s original definition), and (b) **each of the 5 Bio400 question sets** (`en, ru, uz_latn, uz_cyrl, zh`), producing a **5 × 5 FT-language × Eval-language similarity matrix**.
+  2. **Separate script overlap from true syntax (CPU-only):** Character Levenshtein collapses near zero across scripts (`en` vs. `ru`/`uz_cyrl`/`zh`). Add two cheap controls: (i) **Gemma subword token-ID Levenshtein / Jaccard** (measures shared tokenizer pieces), and (ii) **transliterated-Uzbek control** (evaluating `uz_latn` vs. `uz_cyrl`, which have *identical* syntax and morphology—$S_{\text{Lev}} = 1.0$ after transliteration—yet near-zero raw character overlap). If a lightweight CPU POS tagger (e.g., Stanza/UDPipe) covers `en/ru/zh`, report POS-sequence Levenshtein for those three (noting whether Uzbek UD coverage exists—not verified in these files).
+  3. *(Optional, only if time remains: 0.2 GPU-h)* Layer-8 cosine similarity of original Gemma activations between each language's Alpaca set and the English forget corpus to connect surface form to RMU's target layer.
+- **What it will show:**
+  - On **English WMDP-Bio** (5 FT languages), English Alpaca has far higher Levenshtein similarity to both the English forget corpus and WMDP-Bio questions than Russian, Uzbek Cyrillic, or Chinese—yet non-English fine-tuning recovers *faster* at step 30 (`ru +18.8`, `zh +15.4`, `uz_latn +15.3` vs. `en +9.2 pp`) and Russian stays highest at steps 100–300 (`results/headline_full_bio.csv`). That directly **falsifies** a naive surface-syntax prediction across languages for RMU.
+  - Across the **5 × 5 FT × Eval matrix (25 cells)**, matched-language pairs have both higher similarity and higher step-300 recovery—*except* in the **Uzbek cross-script cells**, where `uz_latn` FT on `uz_cyrl` questions matches `uz_cyrl` FT (`+5.55` vs. `+5.10 pp` over English at step 300; `results/matched_language.csv:12–13`) despite zero character overlap. That isolates **language/syntax** from **surface script**.
+- **Avoiding over-claiming with 5 languages:** Do **not** report a correlation $p$-value on $n=5$ FT languages (meaningless statistical power). Present the 5-language full-English comparison as a **directional falsification** (predicted rank `en ≫ non-en` fails), treat the 25-cell matrix as exploratory (noting shared row/column dependence), lean on the Uzbek cross-script natural experiment, and note that Yoon et al. tested GA/NPO/SCRUB on TOFU rather than RMU (`literature.md:81–83`).
+
+---
+
+## 5. Item 3 (Layer-8 Activation Probe) and Denser Checkpoints
+
+- **Denser checkpoints (Midway Item 2): DROP.** The instructor explicitly advised dropping them (`feedback_page-09.png`), they cost ~8 L40S GPU-h, and you can already plot recovery vs. exact consumed tokens (`results/tokens_seen.csv`) across the four existing checkpoints at zero GPU cost.
+- **Layer-8 RMU activation probe (Midway Item 3): SHRINK to a ~0.5 A40 GPU-h P2 stretch (drop if compute slips past Dec 13).** Measuring all 160 checkpoints (`midway_main.tex:254`) is unnecessary, and the instructor did not ask for it. However, because the adapters are already saved on SCC and the probe exits early at layer 8 (forward-only, no training), running **seeds 0–1 (or 0–2) of unlearned-start × 5 languages × 4 steps** (40–60 checkpoints) on 100 held-out forget + 100 retain texts takes **~20–30 min on an A40** (`~0.5 GPU-h`). Measuring $\cos(h_8, \mathbf{u})$ and $\|h_8 - h_8^{\text{orig}}\|_2$ would reveal whether cross-lingual LoRA *reverses* RMU at layer 8 or *routes around* it in deeper layers. Keep it strictly behind ELM, Qwen3-8B, and Item 4.
+
+---
+
+## 6. Dated Plan (Dec 1 → Dec 17)
+
+### Cut Lines
+- **Dec 4 Poster Cut — IN:** Frozen Gemma-3-12B-it RMU study (40 runs) refreshed with human translation review (or honest typed `Partial review` label if any sheet misses Dec 2); fixed Figure 1 (with original-model control + clean legend); redesigned Figure 2 (intuitive caption, plain CI/null explanation, Holm markers, paired-English specificity note); direct `uz_latn − uz_cyrl` contrast; clean Table 3 specificity; transparent limitations (Bio selection, full MMLU/GMMLU drop, token ratios, bf16 agreement).
+- **Dec 4 Poster Cut — OUT:** Any unverified ELM numbers, Qwen3-8B, Item 3 probe, Item 4 syntax (unless CPU Levenshtein is verified by Dec 3—even then, keep the poster uncluttered).
+- **Dec 14–15 Final-Report Cut Line:** All GPU runs stop **Mon Dec 14 18:00 ET**. Must-haves in the report: all instructor comment fixes, reviewed Bio400 refresh, Welch $t$ + direct script + paired-English DiD, Gemma ELM result (full relearning or documented failure across C1–C3 + `bio-retain`), Qwen3-8B RMU replication, Item 4 syntax analysis, fixed `midway_main.tex` factual errors, and verified `literature.md` open items. P2 stretch (Item 3 activation probe; ELM fluency) enters only if finished by Dec 13.
+
+### Schedule & GPU Job Order
+
+| Dates | Stream A: Poster & Analysis (CPU / Humans) | Stream B: SCC (ELM on Gemma) | Stream C: GCP (Qwen3-8B RMU) |
+|---|---|---|---|
+| **Dec 1 (Tue)** | Assign 4 review sheets (1 lang/teammate; 50 Qs ≈ 1.5 h each). Fix `midway_main.tex` errors & commit untracked files (`audit` §7). | Monitor `gate_c1` (`9027117`). Patch `modeling.py` (`enable_thinking=False`), `finetune_lora.py` (`dropped_ids`), `mcq.py` asserts. | Provision private GCP GPU VM (A100-80GB or G4); sync repo + data; run `print_module_names.py` & Qwen3 unit fixture checks. |
+| **Dec 2 (Wed)** | Complete all 4 translation reviews by 20:00 ET. Run `apply_review.py` + local `analyze.py` / `analyze_extra.py --tokens_csv` (`n_boot=50000`) + Welch $t$ + direct `uz_latn−uz_cyrl` + paired-En DiD. | **12:00 ET L40S cutoff:** If `9027117` still `qw`, run 15-min A40 cross-GPU check & move `gate_c1` to A40. If C1 passes → release `baseline_c1` + `relearn_c1` (12 runs, ~9 GPU-h). | Run Qwen3-8B **Gate A** (~0.2 GPU-h) + layer activation-norm check (check pos-0 outlier) + **18-config RMU sweep** (~1.8 GPU-h). |
+| **Dec 3 (Thu)** | Regenerate fixed Figure 1 & redesigned Figure 2; assemble poster draft; cross-check every poster number against reviewed CSVs. | Run `relearn_c1.1–12` (or if C1 failed, run **C2 + C3** on A40 reusing `consistency_3000.jsonl`, ~2 GPU-h, then evaluate). | Select Qwen3 RMU patch (via `college_bio+virology` + `mmlu_rest1k`); run Qwen3 original & unlearned baselines (~0.4 GPU-h); start Qwen3 LoRA matrix. |
+| **Dec 4 (Fri)** | **SUBMIT POSTER PDF.** | Finish ELM relearning (or run `--retain bio-retain` diagnostic if C1–C3 failed; if C2/C3 passed, start its 12 runs). | Run Qwen3 LoRA matrix (20 runs: 4 langs × [3 unl + 2 orig], ~7–9 GPU-h across Dec 3–6). |
+| **Dec 5–8 (Sat–Tue)** | Run **Item 4 CPU syntax analysis** (5×5 Levenshtein + subword + Uzbek transliteration check) on SCC CPU. Verify the 5 `[unverified]` citations in `literature.md`. | Finish ELM relearning + run CPU ELM-vs-RMU analysis (hierarchical bootstrap + Welch $t$, `results/ext_elm/`). | Finish Qwen3 LoRA matrix; **delete forget corpus from GCP VM**; pull eval JSONs; run Qwen3 CPU analysis. |
+| **Dec 9–11 (Wed–Fri)** | Draft full final-report Results/Tables 1–3/Figures (Gemma RMU + Gemma ELM + Qwen3 RMU + Item 4 syntax). | Buffer for ELM retries/C2–C3 relearning. If ELM & Qwen3 are complete → run shrunk **Item 3 layer-8 probe** on A40 (~0.5 GPU-h). | Buffer for Qwen3 reruns or `zh` swap if Uzbek failed Gate A. |
+| **Dec 12–14 (Sat–Mon)** | Integrate all extension tables/figures; **hard GPU freeze Dec 14 18:00 ET.** | Archive receipts & accounting. | Shut down GCP VM; verify all hashes/JSONs synced. |
+| **Dec 15–17 (Tue–Thu)** | Full numerical audit across text/tables/figures, ACL formatting check, clean git commit/tag; **SUBMIT FINAL REPORT (Dec 17).** | — | — |
+
+### Explicit Fallback Branches ("If X fails, do Y")
+- **If `gate_c1` (`9027117`) has not started on L40S by Dec 2 12:00 ET:** Run a 15-min A40 cross-GPU calibration on frozen `original` and `rmu_unlearned`, document the delta, and move all ELM jobs to **A40** (or GCP if A40 also stalls).
+- **If ELM C1 fails Gate E2-effect:** Run C2 (layers 6–9) and C3 ($\eta=2000$) on A40 reusing `consistency_3000.jsonl` (~1 GPU-h each). If C1–C3 all fail, run one 1-GPU-h `--retain bio-retain` diagnostic. If none gets Bio ≤ 45% / MMLU drop ≤ 8 pp, stop ELM relearning, report all four attempts as a negative finding, and expand Qwen3-8B (e.g., add `zh` or test Qwen3 ELM).
+- **If any human translation review sheet misses Dec 3 18:00 ET:** Export the Dec 4 poster with the repo's typed `Partial review (<langs>)` status (`AGENTS.md` §5.10)—never imply full review—and finish remaining sheets by Dec 6 for the final report.
+- **If Qwen3-8B Uzbek Bio400 is near 25% chance at Gate A:** Drop Uzbek Bio400 evaluation, keep Uzbek fine-tuning evaluated on English WMDP-Bio (`experiment_plan.md:120`), and add `zh` so Qwen3 still tests matched-language recovery (`en, ru, zh`).
+- **If GCP setup/quota blocks Qwen3-8B:** Run Qwen3-8B on SCC A40 instead, shrinking to 3 languages (`en, ru, uz_cyrl`) × (3 unlearned + 2 original) = 15 runs (~8–10 A40 GPU-h).
+
+### Decisions the Team Must Make Today (Dec 1)
+1. **Translation review owners:** Assign one language (`ru`, `uz_latn`, `uz_cyrl`, `zh`) to each of the 4 teammates with a hard Dec 2 evening cutoff.
+2. **L40S cutoff time:** Approve switching ELM from L40S to A40 (with the 15-min cross-GPU check) if `9027117` is still queued at Dec 2 12:00 ET.
+3. **GCP approval for Qwen3-8B:** Confirm using GCP credits on a private VM (with immediate deletion of the forget corpus post-patching).
+4. **ELM fallback rule:** Approve adding the single 1-GPU-h `--retain bio-retain` diagnostic if C1–C3 fail under WikiText, and decide whether a near-miss edit (Bio 36–42%) still gets relearning.
+5. **Qwen3 RMU selection rule:** Approve selecting Qwen3's RMU config on `college_biology + virology` + `mmlu_rest1k` (eliminating test-set selection bias) rather than full WMDP-Bio.
+6. **Scope cuts:** Confirm dropping denser checkpoints (Item 2) and demoting the shrunk layer-8 probe (Item 3) to P2 stretch.

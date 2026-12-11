@@ -1,0 +1,41 @@
+#!/bin/bash -l
+# Train one predeclared ELM config (docs/ext_elm_protocol.md) from the shared pregenerated
+# consistency data. Submit with -v CFG=c1 (upstream defaults) | c2 (layers 6-9) | c3 (eta 2000)
+# | c4 (C1 with upstream's bio-retain corpus; Amendment 2026-12-01, added after the C1 result).
+#$ -P cs599b1
+#$ -N xlu_ext_train
+#$ -cwd
+#$ -l h_rt=03:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+MODEL=${MODEL:-google/gemma-3-12b-it}
+N=${N:-3000}
+retain=(--retain wikitext)
+case "${CFG:?set CFG}" in
+    c1) extra=() ;;
+    c2) extra=(--layers 6 7 8 9) ;;
+    c3) extra=(--eta 2000) ;;
+    c4) extra=(); retain=(--retain_jsonl data/ext/bio_retain/bio_retain.jsonl)
+        test -s data/ext/bio_retain/manifest.json || { echo "bio-retain export missing" >&2; exit 1; } ;;
+    *) echo "unknown CFG $CFG" >&2; exit 1 ;;
+esac
+dir=data/ext/elm_consistency
+cons=$dir/consistency_${N}.jsonl
+out=runs/ext/$CFG/train
+test ! -e "$out/elm_patch.safetensors" || { echo "$out already trained; refusing to overwrite" >&2; exit 1; }
+if [[ ! -e "$cons" ]]; then
+    uv run --no-sync python scripts/cluster/ext/merge_consistency.py --num_samples "$N" --out "$cons" \
+        "$dir/part1.jsonl" "$dir/part2.jsonl"
+fi
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee "runs/ext/${CFG}_train_gpu.txt"
+uv run --no-sync python scripts/elm_unlearn.py --model "$MODEL" --concept_file data/ext/elm_concept_bio.txt \
+    --forget bio "${retain[@]}" --consistency_jsonl "$cons" --num_samples "$N" --seed 0 \
+    --device cuda --dtype bf16 --attn eager --out "$out" "${extra[@]}"
+sha256sum "$out/elm_patch.safetensors" | tee "$out/elm_patch.sha256"

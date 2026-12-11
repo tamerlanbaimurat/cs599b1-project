@@ -1,0 +1,27 @@
+{
+  "protocol": "docs/item4_protocol.md",
+  "similarity": "results/item4/similarity/similarity.csv",
+  "gemma_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "qwen_seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_boot": 10000,
+  "review_applied": false,
+  "rows": {
+    "column_ranks": 18,
+    "column_ranks_qwen_zh": 9,
+    "residual_corr": 9,
+    "residual_cells": 225,
+    "uzbek_cells": 36,
+    "uzbek_cross_gain": 12,
+    "script_effect": 12
+  }
+}

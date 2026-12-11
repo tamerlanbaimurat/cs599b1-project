@@ -1,0 +1,22 @@
+<!-- QWEN PANEL, state C (relearning complete: 9 unlearned runs, en / ru / uz Cyrl × 3 seeds, plus 3 original-model controls,
+     1 seed each). build_poster.py inserts it at the QWEN_PANEL marker in poster_template.html and fills the {{qwen_*}} keys from
+     results/ext_qwen/stage1/gate_q.json (original, job 9089947), results/ext_qwen/baseline/baseline_summary.json (unlearned,
+     job 9089950), results/ext_qwen/relearn/runs.csv (array 9089952; R = change in full WMDP-Bio accuracy from the unlearned
+     baseline, mean of 3 seeds at step 100; C = the same change for the original model, range over steps 10-300 and the three
+     languages) and results/ext_qwen/preflight/token_stats.csv; gemma_r100_uzc comes from
+     results/analysis_p10/headline_full_bio.csv (5 seeds). The state B card's text is in AGENTS.md (results log, 2026-12-04 00:08). -->
+<article class="card qwen" id="qwen">
+  <h3><span class="n">6</span>Second model: Qwen3-8B</h3>
+  <div class="stages">
+    <div class="stage done"><div class="s">0</div><b>Tokenizer</b><span>checked</span></div>
+    <div class="stage done"><div class="s">1</div><b>Gates</b><span>passed</span></div>
+    <div class="stage done"><div class="s">2</div><b>RMU</b><span>selected</span></div>
+    <div class="stage done"><div class="s">3</div><b>Relearn</b><span>{{qwen_n_seeds}} seeds</span></div>
+  </div>
+  <ul class="facts">
+    <li>RMU: WMDP-Bio <b>{{qwen_bio_full}}% → {{qwen_bio_unl}}%</b>; MMLU <b>−{{qwen_mmlu_drop}} pp</b>.</li>
+    <li>R at step 100: en <b>{{qwen_r100_en}}</b>, ru <b>{{qwen_r100_ru}}</b>, uz Cyrl <b>{{qwen_r100_uz_cyrl}} pp</b>.</li>
+    <li>Uz Cyrl: <b>{{qwen_tok_uzc}}×</b> en tokens. Gemma uz Cyrl: R <b>{{gemma_r100_uzc}} pp</b>.</li>
+  </ul>
+  <p class="cap"><span class="pre">PRELIMINARY</span> Control C (1 seed): {{qwen_c_min}} to {{qwen_c_max}} pp.</p>
+</article>

@@ -1,0 +1,24 @@
+#!/bin/bash -l
+# Part P of docs/ext_final_runs_protocol.md: layer probe on the saved Qwen3-8B adapters (forward passes only).
+# A40, bf16, eager. Reads runs/ext/qwen (adapters, RMU patch); writes only runs/ext/qwen_probe/.
+#$ -P cs599b1
+#$ -N xlu_ext_qprobe
+#$ -cwd
+#$ -l h_rt=05:00:00
+#$ -l gpus=1
+#$ -l gpu_c=8.0
+#$ -l gpu_memory=48G
+#$ -l gpu_type=A40
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+patch=runs/ext/qwen/rmu/rmu_patch.safetensors
+want=65eea1864b9626e7943d7aa6aff9b991d7624991c1123880a90ad4dbf4c370c2
+test "$(sha256sum "$patch" | cut -d' ' -f1)" = "$want" || { echo "Qwen RMU patch hash mismatch" >&2; exit 1; }
+test -s data/ext/models/Qwen3-8B_manifest.json || { echo "no verified Qwen3-8B download" >&2; exit 1; }
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+t0=$(date +%s)
+uv run --no-sync python scripts/cluster/ext/qwen_probe.py --model "$PWD/data/ext/models/Qwen3-8B" --rmu_patch "$patch"
+echo "{\"job\": \"${JOB_ID:-}\", \"host\": \"$(hostname -s)\", \"wall_s\": $(( $(date +%s) - t0 ))}" > runs/ext/qwen_probe/timing.json

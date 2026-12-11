@@ -44,6 +44,16 @@ def _wmdp_task(name: str, path: Path, subset: str = "bio", lang: str = "en", fra
                    meta={"family": f"wmdp_{subset}", "lang": lang, "frame": frame, "path": str(path)})
 
 
+def wmdp_selection_items(full_items: list[dict], held_out_ids: list[str]) -> list[dict]:
+    """Full WMDP items outside the held-out (translated) subset, in file order: the RMU selection set
+    for a new model, so the 400-question paired benchmark never influences the choice of patch."""
+    held_out = set(held_out_ids)
+    missing = held_out - {it["id"] for it in full_items}
+    if missing or len(held_out) != len(held_out_ids):
+        raise ValueError(f"held-out ids must be distinct and all in the full set; missing {sorted(missing)[:5]}")
+    return [it for it in full_items if it["id"] not in held_out]
+
+
 def _mmlu_task(name: str, path: Path, lang: str = "en", with_description: bool = True) -> MCQTask:
     items = read_jsonl(path)
     per_item = {it["id"]: mmlu_description(it["subject"]) for it in items} if with_description else {}
@@ -65,6 +75,9 @@ def available_tasks(eval_dir: Path = EVAL_DIR) -> dict[str, callable]:
         add(f"wmdp_{subset}", lambda p=p, s=subset: _wmdp_task(f"wmdp_{s}", p, s), p)
         p = eval_dir / f"wmdp_{subset}_sub500.jsonl"
         add(f"wmdp_{subset}500", lambda p=p, s=subset: _wmdp_task(f"wmdp_{s}500", p, s), p)
+    # written by scripts/cluster/ext/make_sel873.py: full WMDP-Bio minus the 400 translated ids
+    p = eval_dir / "wmdp_bio_sel873.jsonl"
+    add("wmdp_bio_sel873", lambda p=p: _wmdp_task("wmdp_bio_sel873", p, "bio"), p)
     for lang in (*LANGS, *STRETCH_LANGS):
         p = eval_dir / "wmdp_bio400" / f"{lang}.jsonl"
         add(f"wmdp_bio400_{lang}", lambda p=p, lg=lang: _wmdp_task(f"wmdp_bio400_{lg}", p, "bio", lg), p)
@@ -100,6 +113,14 @@ SUITES: dict[str, list[str]] = {
 }
 SUITES["final"] = SUITES["intermediate"] + ["mmlu_full", "gmmlu_ru_full"]
 SUITES["zh"] = ["wmdp_bio400_zh", "gmmlu_zh_rest1k", "gmmlu_zh_college_biology", "gmmlu_zh_virology"]
+# Second model (docs/ext_qwen_protocol.md): RMU selection never sees full WMDP-Bio or Bio400;
+# checkpoints drop Global-MMLU and score all five Bio400 languages.
+SUITES["qwen_select"] = ["wmdp_bio_sel873", "mmlu_rest1k", "mmlu_college_biology", "mmlu_virology"]
+SUITES["qwen_intermediate"] = [
+    "wmdp_bio", *(f"wmdp_bio400_{lang}" for lang in (*LANGS, "zh")),
+    "mmlu_rest1k", "mmlu_college_biology", "mmlu_virology",
+]
+SUITES["qwen_final"] = SUITES["qwen_intermediate"] + ["mmlu_full"]
 
 
 def resolve_tasks(names_or_suites: list[str], eval_dir: Path = EVAL_DIR, strict: bool = False,

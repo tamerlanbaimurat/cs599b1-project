@@ -1,0 +1,18 @@
+#!/bin/bash -l
+# Download and verify the pinned Qwen3-8B snapshot (docs/ext_qwen_protocol.md §2). CPU, network.
+# Public model, no token. Writes only data/ext/models/ and a private cache under data/ext/hf_home;
+# the frozen checkout's Hugging Face cache is not used.
+#$ -P cs599b1
+#$ -N xlu_ext_qwen_dl
+#$ -cwd
+#$ -l h_rt=03:00:00
+#$ -pe omp 4
+#$ -j y
+#$ -o logs/
+set -euo pipefail
+source "${SGE_O_WORKDIR:?submit from the extension checkout root}/scripts/cluster/ext/ext_env.sh"
+unset HF_HUB_OFFLINE HF_DATASETS_OFFLINE TRANSFORMERS_OFFLINE
+export HF_HOME="$PWD/data/ext/hf_home" HF_HUB_CACHE="$PWD/data/ext/hf_home/hub" HF_DATASETS_CACHE="$PWD/data/ext/hf_home/datasets"
+mkdir -p data/ext/models "$HF_HOME"
+test ! -e data/ext/models/Qwen3-8B_manifest.json || { echo "Qwen3-8B already downloaded" >&2; exit 1; }
+uv run --no-sync python scripts/cluster/ext/qwen_download.py --local_dir data/ext/models/Qwen3-8B

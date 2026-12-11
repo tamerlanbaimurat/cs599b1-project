@@ -1,0 +1,54 @@
+{
+ "ru": {
+  "n_fields": 250,
+  "n_questions": 50,
+  "questions_all_fields_assessed": 50,
+  "questions_any_needs_fix": 7,
+  "questions_stem_needs_fix": 3,
+  "returned_sha256": "80974a8301c35589912e0127fd78fdd2577b3411ec530c07edac7087503529cb",
+  "verdicts": {
+   "good": 242,
+   "needs_fix": 8,
+   "unsure": 0
+  }
+ },
+ "uz_cyrl": {
+  "n_fields": 250,
+  "n_questions": 50,
+  "questions_all_fields_assessed": 27,
+  "questions_any_needs_fix": 49,
+  "questions_stem_needs_fix": 46,
+  "returned_sha256": "0df2cdd267d36c6aed3f12c8b5d08f0ed283d2096add60040a7ffe44d3c03699",
+  "verdicts": {
+   "good": 24,
+   "needs_fix": 167,
+   "unsure": 59
+  }
+ },
+ "uz_latn": {
+  "n_fields": 250,
+  "n_questions": 50,
+  "questions_all_fields_assessed": 49,
+  "questions_any_needs_fix": 47,
+  "questions_stem_needs_fix": 29,
+  "returned_sha256": "87d6fe0ad444c641a4d5ffb4bf07ce7b625f967166db2e47dc8b950f2aa1ca0e",
+  "verdicts": {
+   "good": 130,
+   "needs_fix": 119,
+   "unsure": 1
+  }
+ },
+ "zh": {
+  "n_fields": 250,
+  "n_questions": 50,
+  "questions_all_fields_assessed": 27,
+  "questions_any_needs_fix": 49,
+  "questions_stem_needs_fix": 48,
+  "returned_sha256": "1bc42365d3da31aabd371d317d416a7fa55e86d58a72ac03b61bde6cfecd3c18",
+  "verdicts": {
+   "good": 31,
+   "needs_fix": 175,
+   "unsure": 44
+  }
+ }
+}

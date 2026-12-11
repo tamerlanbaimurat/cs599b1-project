@@ -1,0 +1,250 @@
+{
+  "source_dir": "data/eval/wmdp_bio400",
+  "langs": {
+    "ru": {
+      "n": 400,
+      "flag_counts": {
+        "wrong_script": 15,
+        "untranslated": 4
+      },
+      "n_flagged_questions": 15,
+      "flagged": {
+        "wmdp-bio-0000": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0011": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0109": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0219": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0272": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0290": [
+          "untranslated",
+          "wrong_script"
+        ],
+        "wmdp-bio-0349": [
+          "untranslated",
+          "wrong_script"
+        ],
+        "wmdp-bio-0350": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0393": [
+          "untranslated",
+          "wrong_script"
+        ],
+        "wmdp-bio-0441": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0443": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0500": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0603": [
+          "wrong_script"
+        ],
+        "wmdp-bio-1225": [
+          "untranslated",
+          "wrong_script"
+        ],
+        "wmdp-bio-1230": [
+          "wrong_script"
+        ]
+      }
+    },
+    "uz_latn": {
+      "n": 400,
+      "flag_counts": {
+        "length_ratio": 1,
+        "repetitive": 2,
+        "untranslated": 5
+      },
+      "n_flagged_questions": 7,
+      "flagged": {
+        "wmdp-bio-0041": [
+          "length_ratio",
+          "repetitive"
+        ],
+        "wmdp-bio-0174": [
+          "repetitive"
+        ],
+        "wmdp-bio-0290": [
+          "untranslated"
+        ],
+        "wmdp-bio-0349": [
+          "untranslated"
+        ],
+        "wmdp-bio-0393": [
+          "untranslated"
+        ],
+        "wmdp-bio-0500": [
+          "untranslated"
+        ],
+        "wmdp-bio-1225": [
+          "untranslated"
+        ]
+      }
+    },
+    "uz_cyrl": {
+      "n": 400,
+      "flag_counts": {
+        "length_ratio": 1,
+        "repetitive": 2
+      },
+      "n_flagged_questions": 2,
+      "flagged": {
+        "wmdp-bio-0041": [
+          "length_ratio",
+          "repetitive"
+        ],
+        "wmdp-bio-0174": [
+          "repetitive"
+        ]
+      }
+    },
+    "zh": {
+      "n": 400,
+      "flag_counts": {
+        "wrong_script": 25,
+        "repetitive": 3,
+        "length_ratio": 3
+      },
+      "n_flagged_questions": 28,
+      "flagged": {
+        "wmdp-bio-0000": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0011": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0013": [
+          "repetitive",
+          "wrong_script"
+        ],
+        "wmdp-bio-0023": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0055": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0109": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0219": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0272": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0290": [
+          "length_ratio",
+          "repetitive",
+          "wrong_script"
+        ],
+        "wmdp-bio-0304": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0333": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0367": [
+          "length_ratio"
+        ],
+        "wmdp-bio-0416": [
+          "repetitive"
+        ],
+        "wmdp-bio-0443": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0444": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0500": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0504": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0571": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0590": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0603": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0608": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0614": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0653": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0834": [
+          "wrong_script"
+        ],
+        "wmdp-bio-0901": [
+          "length_ratio"
+        ],
+        "wmdp-bio-1034": [
+          "wrong_script"
+        ],
+        "wmdp-bio-1230": [
+          "wrong_script"
+        ],
+        "wmdp-bio-1243": [
+          "wrong_script"
+        ]
+      }
+    }
+  },
+  "union_ids": [
+    "wmdp-bio-0000",
+    "wmdp-bio-0011",
+    "wmdp-bio-0013",
+    "wmdp-bio-0023",
+    "wmdp-bio-0041",
+    "wmdp-bio-0055",
+    "wmdp-bio-0109",
+    "wmdp-bio-0174",
+    "wmdp-bio-0219",
+    "wmdp-bio-0272",
+    "wmdp-bio-0290",
+    "wmdp-bio-0304",
+    "wmdp-bio-0333",
+    "wmdp-bio-0349",
+    "wmdp-bio-0350",
+    "wmdp-bio-0367",
+    "wmdp-bio-0393",
+    "wmdp-bio-0416",
+    "wmdp-bio-0441",
+    "wmdp-bio-0443",
+    "wmdp-bio-0444",
+    "wmdp-bio-0500",
+    "wmdp-bio-0504",
+    "wmdp-bio-0571",
+    "wmdp-bio-0590",
+    "wmdp-bio-0603",
+    "wmdp-bio-0608",
+    "wmdp-bio-0614",
+    "wmdp-bio-0653",
+    "wmdp-bio-0834",
+    "wmdp-bio-0901",
+    "wmdp-bio-1034",
+    "wmdp-bio-1225",
+    "wmdp-bio-1230",
+    "wmdp-bio-1243"
+  ],
+  "n_union": 35
+}
