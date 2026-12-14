@@ -175,6 +175,54 @@ propagation; catch an exception only when the caller can recover or give a more 
     hashes match; final handoff results/scc_phase10/final_notes.md remains PRE-REVIEW.
 
 ## 6. Results log
+- 2026-12-13 19:23 ET — **Repository cleaned and pushed for the public code link** (student: "i think it's public now", then "Yes, clean and
+ push"). tamerlanbaimurat/cs599b1-project is PUBLIC; before this push, main held only "First commit" and origin/scc-bringup stopped at
+ 2c75e8f. Cleaning: the 5 peer-review files (docs/peer_reviews_2026-11.md, docs/peer_reviews_2026-11/*: 3 review screenshots, the
+ poster-requirements slide) were removed from the unpushed commit 11d8905 before it left the Mac (amended to e8c346a; files kept on
+ disk and added to .gitignore); the 5 Chinese machine translations of WMDP-Bio questions in results/scc_phase10 (data_checks.json,
+ data_report.md, final_notes.md, generated_final_notes.md) replaced by a placeholder (English stems and IDs kept). These 5 strings
+ stay in the public history at 2c75e8f and earlier. Remaining Chinese text in results/scc_phase10 is from public Global-MMLU, not WMDP.
+ Scan of the push: no data/ file except manifests, no secret-like strings, no file > 5 MB. 232 tests pass, 2 skipped. Commit adds
+ today's README, code link, report PDF and these redactions; push to origin/scc-bringup, then main fast-forwarded to it.
+- 2026-12-13 16:38 ET — **Report checked against the instructor's final-report post** (student pasted it: camera-ready with names, no line
+ numbers, Author Contributions, a link to the code with data-download instructions, written for new readers with no reference to
+ the midway report; Limitations optional; Acknowledgments allowed). Already met: [final] gives names and no line numbers (page 1
+ checked), Author Contributions, Limitations, no midway reference in the PDF text. Changed: abstract ends "Our code is at \codeurl."
+ (macro in the preamble, now https://github.com/tamerlanbaimurat/cs599b1-project; abstract 225 words); preamble comment no longer
+ cites the midway grade. README.md rewritten for new students: contents, what is not released and why, setup, a table of every
+ dataset/model with its Hugging Face ID and access (two gated: Gemma, cais/wmdp-bio-forget-corpus), step-by-step commands (data,
+ translation, RMU sweep + selection, baselines, 24 + 16 runs, analysis, tables, figures, build), a paper-part → script table for
+ Qwen, ELM, similarity, drop tests and Appendix H. Build clean, 21 pages, main text still ends p5. Open: the repository is PRIVATE
+ (owner tamerlanbaimurat), origin/scc-bringup is at 2c75e8f (11d8905 and later not pushed), origin/main has only "First commit"; a
+ public repo would also expose AGENTS.md (SCC username and paths), 4 peer-review screenshots, advice files and 5 translated WMDP-Bio
+ example questions in results/scc_phase10 (final_notes.md, generated_final_notes.md, data_report.md, data_checks.json). Team decides
+ between a clean public copy and making the existing repo public.
+- 2026-12-12 16:29 ET — **Author Contributions set from the stated roles; task pack for Jaithra.** Roles (student, 2026-12-12):
+ everyone presented the poster; Daniel and Jaithra also worked on the poster; Tamerlan worked on the Qwen and ELM experiments, the drop
+ tests and the syntactic similarity analysis; Daniel also helped write the report. Request to credit members with tasks they did not do
+ was declined; instead Jaithra gets two real open tasks: the leakage hand count and a check of the 18 references.
+ runs/handoff/jaithra_tasks.zip (gitignored): INSTRUCTIONS.md, 1_leakage_sheet.csv (284 training hits), 2_reference_check.csv
+ (18 cited entries from custom.bib), report_draft.pdf. Suggested return date Mon Dec 14. main.tex: TODO comments say which words to add
+ to Jaithra's and Daniel's lines once their tasks are done. Build clean, main text still ends p5.
+- 2026-12-12 01:44 ET — **Report cut to the course format** (student: "We should follow these"; author order "put me first ... then
+ Tamerlan, Daniel, and Jaithra"; "use that wording style ... the ASD one"). `[final]` with names Zukhriddin Fakhriddinov, Tamerlan
+ Baimurat, Daniel Xiao, Sri Jaithra Varma Manthena (Boston University). Main text (Introduction → Discussion and Conclusion) rewritten in
+ ASD-STE100 style and cut from ≈ 9.5 to ≈ 4.7 pages (ends p5); Methods + Experiments merged; abstract 220 words (was ≈ 299).
+ Body keeps Tables 1–3 and Figures 1–3; Table Q, Table E and Table I and the detailed text moved verbatim to the appendix: new A "Setup
+ details" (RMU search, filter, leakage, runs, audit, statistics, lm-eval), moved text added to B (adaptation, domain), C (tests),
+ D Qwen, new E "ELM details", F similarity. New Author Contributions section (draft; TODO for the team to confirm, add languages).
+ Every number in the new body occurs in the verified pre-cut text; no sentence over 25 words; build clean (21 pages, no overfull lines
+ or undefined references). Backup: scratchpad main_before_cut.tex; committed version 11d8905. Open: release-policy sentence and
+ leakage count (student sends later), team check of Author Contributions.
+- 2026-12-11 23:55 ET — **Report checked against the course instructions** (student shared final_project_instructions.pdf). Gaps:
+ body must be 4–6 ACL pages (now Introduction p1 → Discussion p10; Limitations, Ethics, references, appendices and Author
+ Contributions do not count under ACL rules); camera-ready with all author names (`[final]`, poster order: Daniel Xiao, Tamerlan
+ Baimurat, Zukhriddin Fakhriddinov, Sri Jaithra Varma Manthena; order to confirm); an **Author Contributions** section after the
+ conclusion (1–2 sentences per person) is missing; abstract ≈ 299 words (limit < 250); midway criteria ("use tables and plots; do
+ not put numbers in the main text"; no dense AI-style prose; no made-up references) also apply. No late submission. AI use is
+ allowed with no disclosure required, so the AI TODO was removed (student: "we can just skip that"). Leakage hand read: sorted
+ sheet runs/ext/leakage/hits_train_review.csv (284 training hits: 224 with 1 word, 46 with 2, 14 with 3–5; gitignored).
+ Release-policy wording proposed, not yet in main.tex.
 - 2026-12-11 00:14 ET — **Verified Gemini fixes applied in ASD-STE100 wording** (student: "Yes, apply the fixes and also use this kind of wording
  please: ASD-STE100"). STE applied to the new and changed text only (≤ 25 words per sentence, active voice, approved words); the rest of
  the report is unchanged.
@@ -2370,6 +2418,10 @@ propagation; catch an exception only when the caller can recover or give a more 
   QLoRA, run Gate Q first and report the precision change.
 
 ## 9. Changelog
+- 2026-12-13 — Public-repo cleanup: peer-review files untracked (.gitignore), Chinese WMDP-Bio example translations redacted in results/scc_phase10; pushed scc-bringup and fast-forwarded main.
+- 2026-12-13 — Code link in the abstract (\codeurl macro, main.tex); README.md rewritten as a reproduction guide with data-download instructions.
+- 2026-12-12 — Author Contributions with stated roles (main.tex); Jaithra task pack in runs/handoff/ (gitignored).
+- 2026-12-12 — Report in course format: [final] + author names, ASD-STE100 body cut to ≈ 4.7 pages, Author Contributions, details moved to appendices A–F (docs/final_report/main.tex).
 - 2026-12-11 01:32 ET — Committed all work since 2c75e8f on scc-bringup (student: "Commit only, don't push"); 232 tests pass, 2 skipped. Not pushed. logs/ (SCC job stdout) and .impeccable/ (local design-tool cache) left untracked; nothing under data/ committed.
 - 2026-12-11 — Gemini 10c fixes in main.tex (ASD-STE100 wording, appendix F reordered, translation-audit text); report_checks() in final_tables.py.
 - 2026-12-10 — Gemini review of the final checks: docs/advice_2026-12-10c_gemini_neon.md and docs/advice_2026-12-10c_brief/.
