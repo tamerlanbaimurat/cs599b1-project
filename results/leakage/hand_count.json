@@ -1,0 +1,24 @@
+{
+ "reader": "Sri Jaithra Varma Manthena",
+ "returned": "2026-12-16",
+ "pairs_read": 284,
+ "split": "train",
+ "about_bio_med_yes": 12,
+ "about_bio_med_no": 272,
+ "yes_ids": [
+  "alpaca-03562",
+  "alpaca-07732",
+  "alpaca-15052",
+  "alpaca-18817",
+  "alpaca-19313",
+  "alpaca-25846",
+  "alpaca-25852",
+  "alpaca-29056",
+  "alpaca-30615",
+  "alpaca-39371",
+  "alpaca-39447",
+  "alpaca-43075"
+ ],
+ "question": "Is the pair mainly about biology or medicine (living things, the human body, health, disease, drugs, viruses, bacteria, genetics or laboratory work)?",
+ "note": "Held-out pairs (51 matched) were not read."
+}

@@ -233,7 +233,7 @@ def figure_models(gemma: list[dict[str, str]], qwen_rec: list[dict[str, str]], q
     plt.close(fig)
 
 
-ITEM4_PANELS = [("raw", "Characters"), ("norm", "Romanised characters"), ("tok_gemma", "Gemma tokens")]
+ITEM4_PANELS = [("raw", "Characters"), ("norm", "Romanized characters"), ("tok_gemma", "Gemma tokens")]
 
 
 def figure_item4(cells: list[dict[str, str]], corr: list[dict[str, str]], out: Path) -> None:

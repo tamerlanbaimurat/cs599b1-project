@@ -455,7 +455,7 @@ def elm_gates(elm_dir: Path, vals: Values) -> str:
     return "\n".join(lines) + "\n"
 
 
-ITEM4_MEASURES = [("raw", "Characters"), ("norm", "Romanised"), ("tok_gemma", "Gemma tokens")]
+ITEM4_MEASURES = [("raw", "Characters"), ("norm", "Romanized"), ("tok_gemma", "Gemma tokens")]
 
 
 def item4_cells(item4_dir: Path, vals: Values) -> str:
